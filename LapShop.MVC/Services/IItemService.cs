@@ -14,5 +14,6 @@ public interface IItemService
 	Task<bool> UpdateAsync(int itemId, TbItem item, CancellationToken cancellationToken);
 	Task<bool> SaveAsync(TbItem item, string userId, CancellationToken cancellationToken = default);
 	Task<bool> DeleteAsync(int id, CancellationToken cancellationToken = default);
+	
 	Task<string> GetImageFileAsync(int itemId, CancellationToken cancellationToken);
 }

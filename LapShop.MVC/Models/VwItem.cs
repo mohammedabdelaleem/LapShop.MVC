@@ -20,7 +20,7 @@ public partial class VwItem
 
     public string CreatedBy { get; set; } = null!;
 
-    public int CurrentState { get; set; }
+    public int CurrentState { get; set; } = 1;
 
     public string? UpdatedBy { get; set; }
 

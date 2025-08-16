@@ -55,7 +55,7 @@ public class CategoryController(
 
 			if (file != null)
 			{
-				category.ImageName = await _fileService.UploadImageAsync(file, "Categories", cancellationToken);
+				category.ImageName = await _fileService.UploadImageAsync(file, "Categories",category.ImageName, cancellationToken);
 			}
 			else
 			{
@@ -70,7 +70,7 @@ public class CategoryController(
 			//edit 
 			if (file != null)
 			{
-				category.ImageName = await _fileService.UploadImageAsync(file, "Categories", cancellationToken);
+				category.ImageName = await _fileService.UploadImageAsync(file, "Categories", category.ImageName, cancellationToken);
 			}
 			else
 			{

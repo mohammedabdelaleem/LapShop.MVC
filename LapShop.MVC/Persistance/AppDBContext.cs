@@ -42,7 +42,9 @@ public partial class AppDBContext : IdentityDbContext<ApplicationUser>
     public virtual DbSet<TbSalesInvoiceItem> TbSalesInvoiceItems { get; set; }
 
     public virtual DbSet<TbSlider> TbSliders { get; set; }
-	public virtual DbSet<TbSettings> Settings { get; set; }
+	public virtual DbSet<TbSettings> TbSettings { get; set; }
+	public virtual DbSet<TbPage> TbPages { get; set; }
+
 
 	public virtual DbSet<TbSupplier> TbSuppliers { get; set; }
 
@@ -204,7 +206,23 @@ public partial class AppDBContext : IdentityDbContext<ApplicationUser>
             entity.Property(e => e.OsName).HasMaxLength(100);
         });
 
-        modelBuilder.Entity<TbPurchaseInvoice>(entity =>
+		modelBuilder.Entity<TbSettings>(entity =>
+		{
+			entity.HasKey(e => e.Id);
+
+            entity.ToTable("TbSettings");
+		
+		});
+
+		modelBuilder.Entity<TbPage>(entity =>
+		{
+			entity.HasKey(e => e.Id);
+
+			entity.Property(e => e.Title).HasMaxLength(150);
+			
+		});
+
+		modelBuilder.Entity<TbPurchaseInvoice>(entity =>
         {
             entity.HasKey(e => e.InvoiceId);
 

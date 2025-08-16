@@ -20,7 +20,7 @@ public partial class TbCategory
 	[ValidateNever]
 	public DateTime CreatedDate { get; set; }
 
-    public int CurrentState { get; set; }
+	public int CurrentState { get; set; } = 1;
 
 	[ValidateNever]
 	public string ImageName { get; set; } = string.Empty;

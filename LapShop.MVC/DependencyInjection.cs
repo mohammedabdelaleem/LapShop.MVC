@@ -40,6 +40,7 @@ public static class DependencyInjection
 		services.AddScoped<ISalesInvoiceItemsService, SalesInvoiceItemsService>();
 		services.AddScoped<ISliderService, SliderService>();
 		services.AddScoped<ISettingsService, SettingsService>();
+		services.AddScoped<IPageService, PageService>();
 
 
 		return services;

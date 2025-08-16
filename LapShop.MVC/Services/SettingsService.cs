@@ -7,7 +7,7 @@ public class SettingsService(AppDBContext context) : ISettingsService
 	private readonly AppDBContext _context = context;
 
 	public async Task<TbSettings> GetAsync(CancellationToken cancellationToken = default)
-		=>await _context.Settings.FirstOrDefaultAsync(cancellationToken)!;
+		=>await _context.TbSettings.FirstOrDefaultAsync(cancellationToken)!;
 
 
 	public async Task<bool> UpdateAsync(TbSettings updatedSettings, CancellationToken cancellationToken)

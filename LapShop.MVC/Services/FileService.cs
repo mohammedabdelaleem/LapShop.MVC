@@ -4,15 +4,31 @@ public class FileService(IWebHostEnvironment webHostEnvironment) : IFileService
 {
 	
 
-	public async Task<string> UploadImageAsync(IFormFile image, string savedFolderName, CancellationToken cancellationToken = default)
+	public async Task<string> UploadImageAsync(IFormFile image, string savedFolderName, string? oldFileName = null, CancellationToken cancellationToken = default)
 	{
-		var uploadedPath = $"{webHostEnvironment.WebRootPath}/Uploads/{savedFolderName}";
-		var fileName = Guid.CreateVersion7().ToString()+$"{Path.GetExtension(image.FileName)}" ;
-		var	path = Path.Combine(uploadedPath, fileName);
+		var uploadedPath = Path.Combine(webHostEnvironment.WebRootPath, "Uploads", savedFolderName);
 
-		using var stream = File.Create(path);
-		await image.CopyToAsync(stream, cancellationToken);	
+		// Ensure folder exists
+		if (!Directory.Exists(uploadedPath))
+			Directory.CreateDirectory(uploadedPath);
 
-		return fileName ;
+		// Delete old file if provided
+		if (!string.IsNullOrEmpty(oldFileName))
+		{
+			var oldFilePath = Path.Combine(uploadedPath, oldFileName);
+			if (File.Exists(oldFilePath))
+				File.Delete(oldFilePath);
+		}
+
+		// Generate new file name
+		var fileName = Guid.NewGuid().ToString() + Path.GetExtension(image.FileName);
+		var path = Path.Combine(uploadedPath, fileName);
+
+		// Save new file
+		await using var stream = File.Create(path);
+		await image.CopyToAsync(stream, cancellationToken);
+
+		return fileName;
 	}
+
 }

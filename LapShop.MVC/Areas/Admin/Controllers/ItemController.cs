@@ -87,7 +87,7 @@ public class ItemController(
 		{
 			if (file != null)
 			{
-				item.ImageName = await _fileService.UploadImageAsync(file, "Items", cancellationToken);
+				item.ImageName = await _fileService.UploadImageAsync(file, "Items", item.ImageName, cancellationToken);
 			}
 			else
 			{
@@ -100,7 +100,7 @@ public class ItemController(
 		{
 			if (file != null)
 			{
-				item.ImageName = await _fileService.UploadImageAsync(file, "Items", cancellationToken);
+				item.ImageName = await _fileService.UploadImageAsync(file, "Items",item.ImageName, cancellationToken);
 			}
 			else
 			{
@@ -117,7 +117,7 @@ public class ItemController(
 
 	public async Task<IActionResult> Delete(int id, CancellationToken cancellationToken = default)
 	{
-		var result = await _itemService.DeleteAsync(id, cancellationToken);
+		await _itemService.DeleteAsync(id, cancellationToken);
 		return RedirectToAction(nameof(List));
 	}
 

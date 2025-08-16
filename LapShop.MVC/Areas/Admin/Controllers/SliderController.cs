@@ -37,7 +37,7 @@ public class SliderController(
 		{
 			if (file != null)
 			{
-				item.ImageName = await _fileService.UploadImageAsync(file, "Sliders", cancellationToken);
+				item.ImageName = await _fileService.UploadImageAsync(file, "Sliders", item.ImageName, cancellationToken);
 			}
 			else
 			{
@@ -50,7 +50,7 @@ public class SliderController(
 		{
 			if (file != null)
 			{
-				item.ImageName = await _fileService.UploadImageAsync(file, "Sliders", cancellationToken);
+				item.ImageName = await _fileService.UploadImageAsync(file, "Sliders", item.ImageName, cancellationToken);
 			}
 			else
 			{
@@ -67,6 +67,7 @@ public class SliderController(
 	public async Task<IActionResult> Delete(int id, CancellationToken cancellationToken = default)
 	{
 		var result = await _sliderService.DeleteAsync(id, cancellationToken);
+		// Todo : delete image also
 		return RedirectToAction(nameof(List));
 	}
 

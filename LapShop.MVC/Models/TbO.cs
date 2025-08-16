@@ -13,7 +13,7 @@ public partial class TbO
 
     public bool ShowInHomePage { get; set; }
 
-    public int CurrentState { get; set; }
+    public int CurrentState { get; set; } = 1;
 
     public DateTime CreatedDate { get; set; }
 

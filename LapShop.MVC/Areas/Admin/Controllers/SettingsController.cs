@@ -39,7 +39,7 @@ public class SettingsController(
 		// logo
 		if (LogoFile != null)
 		{
-			model.Logo = await _fileService.UploadImageAsync(LogoFile, "Settings", cancellationToken);
+			model.Logo = await _fileService.UploadImageAsync(LogoFile, "Settings",model.Logo, cancellationToken);
 		}
 		else
 		{
@@ -50,7 +50,7 @@ public class SettingsController(
 		//MiddleBanner
 		if (MiddleBannerFile != null)
 		{
-			model.MiddleBanner = await _fileService.UploadImageAsync(MiddleBannerFile, "Settings", cancellationToken);
+			model.MiddleBanner = await _fileService.UploadImageAsync(MiddleBannerFile, "Settings", model.MiddleBanner, cancellationToken);
 		}
 		else
 		{
@@ -61,7 +61,7 @@ public class SettingsController(
 		//LastBanner
 		if (LastBannerFile != null)
 		{
-			model.LastBanner = await _fileService.UploadImageAsync(LastBannerFile, "Settings", cancellationToken);
+			model.LastBanner = await _fileService.UploadImageAsync(LastBannerFile, "Settings",model.LastBanner, cancellationToken);
 		}
 		else
 		{

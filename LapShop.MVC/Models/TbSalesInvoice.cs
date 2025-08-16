@@ -21,7 +21,7 @@ public partial class TbSalesInvoice
 
     public DateTime CreatedDate { get; set; }
 
-    public int CurrentState { get; set; }
+    public int CurrentState { get; set; } = 1;
 
     public string? UpdatedBy { get; set; }
 

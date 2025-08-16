@@ -11,7 +11,7 @@ public partial class TbItemType
 
     public string? ImageName { get; set; }
 
-    public int CurrentState { get; set; }
+    public int CurrentState { get; set; } = 1;
 
     public DateTime CreatedDate { get; set; }
 

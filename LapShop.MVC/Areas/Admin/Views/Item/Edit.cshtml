@@ -127,9 +127,11 @@
                             <input asp-for="ScreenSize" type="text" class="form-control" placeholder="@ResAdmin.lblScreenSize">
                             <span  asp-validation-for="ScreenSize"class="text-danger"></span>
                         </div>
+                        
+                        @* Image Display *@
                         <span id="tbImgName"></span>
                         <div id="tbImgSrc">
-                            <img src="/Uploads/Items/@Model.ImageName" style="width:95%; height:300px;" />
+                            <img src="/Uploads/Pages/@Model.ImageName" style="width:95%; height:300px;" />
                         </div>
                     </div>
                 </div>
