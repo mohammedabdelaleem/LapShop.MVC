@@ -3,4 +3,6 @@
 public interface ICartService
 {
 	ShoppingCart Get();
+	Task AddToCart(int itemId, CancellationToken cancellationToken = default);
+	Task SaveOrderAsync(ShoppingCart? cart, CancellationToken cancellationToken = default);
 }
