@@ -11,7 +11,7 @@ public partial class TbSalesInvoiceItem
 
     public int InvoiceId { get; set; }
 
-    public double Qty { get; set; }
+    public int Qty { get; set; }
 
     public decimal InvoicePrice { get; set; }
 

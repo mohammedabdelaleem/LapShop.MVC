@@ -67,6 +67,7 @@ public class SalesInvoiceService(AppDBContext context ,
 
 			await transaction.CommitAsync(cancellationToken);
 
+
 			return true;
 		}
 		catch (Exception ex)
@@ -74,6 +75,15 @@ public class SalesInvoiceService(AppDBContext context ,
 			await transaction.RollbackAsync(cancellationToken);
 			throw new InvalidOperationException("Failed to save sales invoice.", ex);
 		}
+	}
+
+
+	public decimal CalculateTotalAmount(List<TbSalesInvoiceItem> lstItems)
+	{
+		if (lstItems == null || !lstItems.Any())
+			return 0m;
+
+		return lstItems.Sum(x => x.Qty * x.InvoicePrice);
 	}
 
 }

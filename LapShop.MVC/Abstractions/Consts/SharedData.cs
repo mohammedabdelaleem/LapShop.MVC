@@ -9,4 +9,7 @@ public static class SharedData
 		MiddleBanner = 2,
 		LastBanner = 3
 	}
+
+	 public const string StateManagementKey = "Cart";
+
 }

@@ -6,7 +6,7 @@
             <div class="row">
                 <div class="col-sm-6">
                     <div class="page-title">
-                        <h2>customer's login</h2>
+                        <h2>Login</h2>
                     </div>
                 </div>
                 <div class="col-sm-6">
@@ -32,6 +32,7 @@
                     <div class="theme-card">
                         <form asp-controller="Auth" asp-action="Login" method="post" class="theme-form">
 
+                            <div asp-validation-summary="All" class="text-danger mb-3"></div>
                         <input name="returnUrl" value="@ViewBag.ReturnUrl" hidden />
                             
                             <div class="form-group">

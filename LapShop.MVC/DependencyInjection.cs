@@ -12,22 +12,13 @@ public static class DependencyInjection
 
 		services
 			.AddSessionConfig()
-			.AddDatabaseConfig(configuration);
+			.AddDatabaseConfig(configuration)
+			.AddApplicationCookieConfig();
 
 		services.AddIdentity<ApplicationUser, ApplicationRole>()
 				.AddEntityFrameworkStores<AppDBContext>()
 					.AddDefaultTokenProviders(); // optional but common;
 
-		services.ConfigureApplicationCookie(option =>
-		{
-			option.LoginPath = "/Auth/Login";
-			option.AccessDeniedPath = "/Auth/AccessDenied";
-			option.Cookie.Name = "Cookie";
-			option.Cookie.HttpOnly = true;
-			option.ExpireTimeSpan = TimeSpan.FromMinutes(800);
-			option.ReturnUrlParameter = CookieAuthenticationDefaults.ReturnUrlParameter;
-			option.SlidingExpiration = true;
-		});
 
 
 		services.AddScoped<ICategoryService , CategoryService>();
@@ -41,6 +32,8 @@ public static class DependencyInjection
 		services.AddScoped<ISliderService, SliderService>();
 		services.AddScoped<ISettingsService, SettingsService>();
 		services.AddScoped<IPageService, PageService>();
+		services.AddScoped<ICartService, CartService>();
+
 
 
 		return services;
@@ -70,5 +63,20 @@ public static class DependencyInjection
 		return services;
 	}
 
+	private static IServiceCollection AddApplicationCookieConfig(this IServiceCollection services)
+	{
+		services.ConfigureApplicationCookie(option =>
+		{
+			option.LoginPath = "/Auth/Login";
+			option.AccessDeniedPath = "/Auth/AccessDenied";
+			option.Cookie.Name = "Cookie";
+			option.Cookie.HttpOnly = true;
+			option.ExpireTimeSpan = TimeSpan.FromMinutes(800);
+			option.ReturnUrlParameter = CookieAuthenticationDefaults.ReturnUrlParameter;
+			option.SlidingExpiration = true;
+		});
+
+		return services;
+	}
 
 }

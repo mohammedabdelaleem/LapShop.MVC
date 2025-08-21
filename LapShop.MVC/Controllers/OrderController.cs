@@ -2,11 +2,13 @@
 namespace LapShop.MVC.Controllers;
 public class OrderController(
 	IItemService itemService,
-	ISalesInvoiceService salesInvoiceService) : Controller
+	ISalesInvoiceService salesInvoiceService,
+	ICartService cartService) : Controller
 {
 	private readonly IItemService _itemService = itemService;
 	private readonly ISalesInvoiceService _salesInvoiceService = salesInvoiceService;
-	private readonly string _stateManagementKey = "Cart";
+	private readonly ICartService _cartService = cartService;
+	//private readonly string _stateManagementKey = "Cart";
 
 	// session when you need to save the data during the session with the user opening the system [server side]
 	// cookies when you need to save data for a long time, around [10-15] days [client side]
@@ -18,19 +20,10 @@ public class OrderController(
 	// mustn't store sensitive data at cookies 
 
 
+	[Authorize]	
 	public IActionResult Cart()
 	{
-		var cart = HttpContext.Request.Cookies[_stateManagementKey] ?? string.Empty;
-		ShoppingCart shoppingCart;
-
-		if (cart == string.Empty)
-		{
-			shoppingCart = new ShoppingCart();
-		}
-		else
-		{
-			shoppingCart = JsonConvert.DeserializeObject<ShoppingCart>(cart);
-		}
+		ShoppingCart shoppingCart = _cartService.Get();
 
 		return View(nameof(Cart), shoppingCart);
 	}
@@ -41,12 +34,12 @@ public class OrderController(
 		var item = await _itemService.GetAsync(itemId, cancellationToken);
 
 		ShoppingCart cart;
-		if(HttpContext.Request.Cookies[_stateManagementKey] == null)
+		if(HttpContext.Request.Cookies[SharedData.StateManagementKey] == null)
 		{
 			cart = new ShoppingCart();
 		}else
 		{
-			cart = JsonConvert.DeserializeObject<ShoppingCart>(HttpContext.Request.Cookies[_stateManagementKey]);
+			cart = JsonConvert.DeserializeObject<ShoppingCart>(HttpContext.Request.Cookies[SharedData.StateManagementKey]);
 		}
 
 		if(cart.Items.FirstOrDefault(x => x.ItemId == itemId) is { } cartItem )
@@ -71,7 +64,7 @@ public class OrderController(
 
 
 		cart.Total = cart.Items.Sum(x => x.Total);
-		HttpContext.Response.Cookies.Append(_stateManagementKey, JsonConvert.SerializeObject(cart),
+		HttpContext.Response.Cookies.Append(SharedData.StateManagementKey, JsonConvert.SerializeObject(cart),
 			new CookieOptions
 		{
 			Expires = DateTimeOffset.Now.AddDays(7), 
@@ -93,16 +86,18 @@ public class OrderController(
 	public async Task<IActionResult> OrderSuccess()
 	{
 		string sessionCart = string.Empty;
-		if (HttpContext.Request.Cookies[_stateManagementKey] != null)
+		if (HttpContext.Request.Cookies[SharedData.StateManagementKey] != null)
 		{
-			sessionCart = HttpContext.Request.Cookies[_stateManagementKey]!;
+			sessionCart = HttpContext.Request.Cookies[SharedData.StateManagementKey]!;
 		}
 
 		var cart = JsonConvert.DeserializeObject<ShoppingCart>(sessionCart);
-		await SaveOrder(cart);
+		 await SaveOrder(cart);
 
+		// todo: handle response
+		OrderResponse orderResponse = new OrderResponse(new Random().Next(), DateTime.UtcNow, cart.Total);
 
-		return View();
+		return View(orderResponse);
 	}
 
 	private async Task SaveOrder(ShoppingCart? cart, CancellationToken cancellationToken= default)
@@ -135,7 +130,7 @@ public class OrderController(
 
 		}	
 		catch (Exception e){
-		
+			//return new OrderResponse(0,DateTime.MinValue,0);
 		}
 	}
 }
