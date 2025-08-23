@@ -73,6 +73,10 @@
                                     <td>@item.ItemTypeName</td>
                                     <td>@item.SalesPrice</td>
                                     <td>
+
+                                        <a asp-controller="ItemImages" asp-action="List" asp-route-ItemId="@item.ItemId"
+                                           class="btn btn-warning btn-sm">@ResAdmin.lblImages</a>
+
                                         <a asp-controller="Item" asp-action="Details" asp-route-id="@item.ItemId"
                                            class="btn btn-primary btn-sm">@ResGeneral.lblDetails</a>
 

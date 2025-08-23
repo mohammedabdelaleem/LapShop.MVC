@@ -1,5 +1,8 @@
 ﻿
 
+using static System.Net.Mime.MediaTypeNames;
+using System.Threading;
+
 namespace LapShop.MVC.Services;
 
 public class ItemService(AppDBContext context) : IItemService
@@ -131,5 +134,9 @@ public class ItemService(AppDBContext context) : IItemService
 
 	}
 
-
+	public async Task UpdateItemMainImageNameAsync(int itemId, string imageName, CancellationToken cancellationToken=default)
+	{
+		var item = await GetAsync(itemId, cancellationToken);
+		item.ImageName = imageName; // choosen image
+	}
 }

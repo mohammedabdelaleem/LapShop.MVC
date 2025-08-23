@@ -11,5 +11,6 @@ public partial class TbItemImage
 
     public int ItemId { get; set; }
 
+    public bool IsDefault { get; set; }
     public virtual TbItem Item { get; set; } = null!;
 }

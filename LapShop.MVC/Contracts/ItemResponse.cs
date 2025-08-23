@@ -15,6 +15,8 @@ public record ItemResponse
 	    string ItemTypeName,
 	    string OsName,
 		string? HardDisk,
+		string ScreenReslution,
+		string  ScreenSize,
 		DateTime CreatedDate
 
 	);

@@ -97,6 +97,15 @@ namespace LapShop.MVC.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Images.
+        /// </summary>
+        public static string lblImages {
+            get {
+                return ResourceManager.GetString("lblImages", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Item Name.
         /// </summary>
         public static string lblItemName {

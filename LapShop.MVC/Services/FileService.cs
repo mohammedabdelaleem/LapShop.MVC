@@ -5,7 +5,6 @@ namespace LapShop.MVC.Services;
 public class FileService(IWebHostEnvironment webHostEnvironment) : IFileService
 {
 
-
 	public async Task<string> UploadImageAsync(IFormFile image, string savedFolderName,
 					string? oldFileName = null, CancellationToken cancellationToken = default)
 	{
@@ -50,5 +49,20 @@ public class FileService(IWebHostEnvironment webHostEnvironment) : IFileService
 		}
 
 		return uploadedFileNames;
+	}
+
+
+	public bool DeleteImage(string savedFolderName, string fileName)
+	{
+		if (string.IsNullOrEmpty(fileName))
+			return false;
+
+		var filePath = Path.Combine(webHostEnvironment.WebRootPath, "Uploads", savedFolderName, fileName);
+
+		if (!File.Exists(filePath))
+			return false;
+
+		File.Delete(filePath);
+		return true;
 	}
 }

@@ -1,0 +1,46 @@
+﻿@model List<TbItemImage>
+
+@{
+    ViewData["Title"] = "Manage Item Images";
+    var itemId = ViewBag.ItemId;
+}
+
+<h2>Manage Images</h2>
+
+<!-- Upload New Images -->
+<form asp-action="Upload" asp-route-itemId="@itemId" enctype="multipart/form-data" method="post">
+    <input type="file" name="files" multiple />
+    <button type="submit" class="btn btn-primary">Upload</button>
+</form>
+
+<hr />
+
+<div class="row">
+    @foreach (var img in Model)
+    {
+        <div class="col-md-3 mb-3">
+            <div class="card">
+                <img src="~/Uploads/Items/@img.ImageName"
+                     class="card-img-top"
+                     style="height:200px; object-fit:cover;" />
+
+                <div class="card-body text-center">
+                    @if (img.IsDefault)
+                    {
+                        <span class="badge bg-success">Default</span>
+                    }
+                    else
+                    {
+                        <form asp-action="SetDefault" asp-route-imageId="@img.ImageId" asp-route-itemId="@itemId" method="post" class="d-inline">
+                            <button type="submit" class="btn btn-sm btn-outline-success">Set as Default</button>
+                        </form>
+                    }
+
+                    <form asp-action="Delete" asp-route-imageId="@img.ImageId" asp-route-itemId="@itemId" method="post" class="d-inline">
+                        <button type="submit" class="btn btn-sm btn-danger">Delete</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    }
+</div>

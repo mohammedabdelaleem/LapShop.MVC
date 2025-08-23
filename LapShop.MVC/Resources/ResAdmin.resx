@@ -129,6 +129,9 @@
   <data name="lblImage" xml:space="preserve">
     <value>Image</value>
   </data>
+  <data name="lblImages" xml:space="preserve">
+    <value>Images</value>
+  </data>
   <data name="lblItemName" xml:space="preserve">
     <value>Item Name</value>
   </data>

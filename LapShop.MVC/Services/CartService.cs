@@ -4,10 +4,12 @@ namespace LapShop.MVC.Services;
 
 public class CartService(
 	IHttpContextAccessor httpContextAccessor,
-	IItemService itemService) : ICartService
+	IItemService itemService,
+	ISalesInvoiceService salesInvoiceService) : ICartService
 {
 	private readonly IHttpContextAccessor _httpContextAccessor = httpContextAccessor;
 	private readonly IItemService _itemService = itemService;
+	private readonly ISalesInvoiceService _salesInvoiceService = salesInvoiceService;
 
 	public ShoppingCart Get()
 	{
@@ -100,14 +102,14 @@ public class CartService(
 			var salesInvoiceObj = new TbSalesInvoice()
 			{
 				CreatedDate = DateTime.UtcNow,
-				CreatedBy = User.GetUserId()!,
+				CreatedBy = _httpContextAccessor.HttpContext?.User.GetUserId()!,
 				CustomerId = 3,
 				DelivryDate = DateTime.UtcNow.AddDays(5),
 
 				//TbSalesInvoiceItems = lstInvoiceItems, // when adding sales invoice it will adding this list , but this ok when adding new invoice but what if we need to update [comparing 2 lists]
 			};
 
-			await _salesInvoiceService.Save(salesInvoiceObj, lstInvoiceItems, true, User.GetUserId()!, cancellationToken);
+			await _salesInvoiceService.Save(salesInvoiceObj, lstInvoiceItems, true, _httpContextAccessor.HttpContext?.User.GetUserId(), cancellationToken);
 
 		}
 		catch (Exception e)

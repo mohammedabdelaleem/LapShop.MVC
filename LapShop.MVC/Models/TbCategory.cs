@@ -11,7 +11,7 @@ public partial class TbCategory
     [ValidateNever]
     public int CategoryId { get; set; }
 
-	[Required ,Length(3,50,ErrorMessage = "Required Category Name With Length Between 3 and 50")] 
+	[Required ,Length(2,50,ErrorMessage = "Required Category Name With Length Between 3 and 50")] 
     public string CategoryName { get; set; } = null!;
 
 	[ValidateNever]

@@ -365,6 +365,9 @@ namespace LapShop.MVC.Migrations
                         .HasMaxLength(200)
                         .HasColumnType("nvarchar(200)");
 
+                    b.Property<bool>("IsDefault")
+                        .HasColumnType("bit");
+
                     b.Property<int>("ItemId")
                         .HasColumnType("int");
 
@@ -618,10 +621,10 @@ namespace LapShop.MVC.Migrations
                     b.Property<string>("Notes")
                         .HasColumnType("nvarchar(max)");
 
-                    b.Property<double>("Qty")
+                    b.Property<int>("Qty")
                         .ValueGeneratedOnAdd()
-                        .HasColumnType("float")
-                        .HasDefaultValue(1.0);
+                        .HasColumnType("int")
+                        .HasDefaultValue(1);
 
                     b.HasKey("InvoiceItemId");
 

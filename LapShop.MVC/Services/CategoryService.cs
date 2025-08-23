@@ -10,7 +10,7 @@ public class CategoryService(AppDBContext context) : ICategoryService
 	private readonly AppDBContext _context = context;
 
 
-	public async Task<List<CategoryResponse>> GetAllInShortAsync(int size=100 ,CancellationToken cancellationToken = default) =>
+	public async Task<List<CategoryResponse>> GetAllInShortAsync(int size=100 , CancellationToken cancellationToken = default) =>
 			await _context.TbCategories
 		.Where(x => x.CurrentState != 0 && x.ShowInHomePage)
 		.OrderBy(x=>x.CategoryName)

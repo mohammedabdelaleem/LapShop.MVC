@@ -7,6 +7,7 @@ public class ItemController(
 	IItemService itemService,
 	ICategoryService categoryService,
 	IItemTypeService itemTypeService,
+	IItemImagesService itemImagesService,
 	IOsService osService,
 	IFileService fileService
 	) : Controller
@@ -14,6 +15,7 @@ public class ItemController(
 	private readonly IItemService _itemService = itemService;
 	private readonly ICategoryService _categoryService = categoryService;
 	private readonly IItemTypeService _itemTypeService = itemTypeService;
+	private readonly IItemImagesService _itemImagesService = itemImagesService;
 	private readonly IOsService _osService = osService;
 	private readonly IFileService _fileService = fileService;
 
@@ -88,6 +90,7 @@ public class ItemController(
 			if (file != null)
 			{
 				item.ImageName = await _fileService.UploadImageAsync(file, "Items", item.ImageName, cancellationToken);
+			
 			}
 			else
 			{
@@ -110,6 +113,11 @@ public class ItemController(
 			await _itemService.UpdateAsync(item.ItemId, item, cancellationToken);
 		}
 
+		// add image to TbItemImage 
+		//// set Default Image 
+		int imageId =  await _itemImagesService.SaveAsync(item.ItemId, item.ImageName, cancellationToken);
+		await _itemImagesService.SetDefaultAsync(imageId, item.ItemId, cancellationToken);
+
 		return RedirectToAction(nameof(List));
 
 	}
@@ -120,6 +128,8 @@ public class ItemController(
 		await _itemService.DeleteAsync(id, cancellationToken);
 		return RedirectToAction(nameof(List));
 	}
+
+
 
 
 

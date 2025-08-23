@@ -1,0 +1,40 @@
+﻿@model List<TbItemImage>
+
+@{
+    ViewData["Title"] = "Item Images";
+    var defaultImage = Model.FirstOrDefault(i => i.IsDefault);
+    var extraImages = Model.Where(i => !i.IsDefault);
+}
+
+<h2>Item Images</h2>
+
+@if (defaultImage != null)
+{
+    <div class="mb-4">
+        <h5>Main Image</h5>
+        <img src="~/Uploads/Items/@defaultImage.ImageName"
+             class="img-fluid border"
+             style="max-height:300px; object-fit:contain;" />
+    </div>
+}
+
+@if (extraImages.Any())
+{
+    <h5>Other Images</h5>
+    <div class="row">
+        @foreach (var img in extraImages)
+        {
+            <div class="col-md-3 mb-3">
+                <img src="~/Uploads/Items/@img.ImageName"
+                     class="img-thumbnail"
+                     style="height:200px; object-fit:cover;" />
+            </div>
+        }
+    </div>
+}
+else
+{
+    <div class="alert alert-warning">
+        No extra images available.
+    </div>
+}
