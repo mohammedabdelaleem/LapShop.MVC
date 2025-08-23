@@ -12,7 +12,7 @@ public class CategoryService(AppDBContext context) : ICategoryService
 
 	public async Task<List<CategoryResponse>> GetAllInShortAsync(int size=100 ,CancellationToken cancellationToken = default) =>
 			await _context.TbCategories
-		.Where(x => x.CurrentState != 0)
+		.Where(x => x.CurrentState != 0 && x.ShowInHomePage)
 		.OrderBy(x=>x.CategoryName)
 		.Take(size)
 		.ProjectToType<CategoryResponse>()
