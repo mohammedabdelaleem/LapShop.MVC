@@ -1,11 +1,11 @@
-﻿using LapShop.MVC.Models;
-using LapShop.MVC.Services;
-using Microsoft.AspNetCore.Mvc;
+﻿namespace LapShop.MVC.Areas.Admin.Controllers;
 
-namespace LapShop.MVC.Areas.Admin.Controllers;
 
-[Area("Admin")]
-public class ItemImagesController(IItemImagesService itemImagesService, IFileService fileService) : Controller
+[Area(DefaultRoles.Admin)]
+[Authorize(Roles = DefaultRoles.Admin)]
+public class ItemImagesController(
+		IItemImagesService itemImagesService,
+		IFileService fileService) : Controller
 {
 	private readonly IItemImagesService _itemImagesService = itemImagesService;
 	private readonly IFileService _fileService = fileService;
@@ -15,8 +15,8 @@ public class ItemImagesController(IItemImagesService itemImagesService, IFileSer
 	public async Task<IActionResult> List(int itemId, CancellationToken cancellationToken = default)
 	{
 		ViewBag.ItemId = itemId;
-		var images = await _itemImagesService.GetImagesAsync(itemId, cancellationToken);
-		return View(images);
+		var itemImages = await _itemImagesService.GetImagesAsync(itemId, cancellationToken);
+		return View(itemImages);
 	}
 
 	// Upload new images

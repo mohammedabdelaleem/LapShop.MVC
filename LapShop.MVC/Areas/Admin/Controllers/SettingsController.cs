@@ -2,7 +2,9 @@
 
 namespace LapShop.MVC.Areas.Admin.Controllers;
 
+
 [Area(DefaultRoles.Admin)]
+[Authorize(Roles = DefaultRoles.Admin)]
 public class SettingsController(
 	ISettingsService settingsService,
 	IFileService fileService ) : Controller
@@ -21,7 +23,8 @@ public class SettingsController(
 		return View(nameof(Edit) , await _settingsService.GetAsync(cancellationToken));
 	}
 
-
+	[HttpPost]
+	[ValidateAntiForgeryToken]
 	public async Task<IActionResult> Save(
 				TbSettings model ,  
 				IFormFile LogoFile, IFormFile MiddleBannerFile,

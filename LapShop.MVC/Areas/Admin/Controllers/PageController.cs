@@ -1,6 +1,8 @@
 ﻿namespace LapShop.MVC.Areas.Admin.Controllers;
 
+
 [Area(DefaultRoles.Admin)]
+[Authorize(Roles = DefaultRoles.Admin)]
 public class PageController(
 	IPageService pageService,
 	IFileService fileService) : Controller

@@ -12,12 +12,13 @@ public static class DependencyInjection
 
 		services
 			.AddSessionConfig()
-			.AddDatabaseConfig(configuration)
-			.AddApplicationCookieConfig();
+			.AddDatabaseConfig(configuration);
 
 		services.AddIdentity<ApplicationUser, ApplicationRole>()
 				.AddEntityFrameworkStores<AppDBContext>()
-					.AddDefaultTokenProviders(); // optional but common;
+				.AddDefaultTokenProviders();
+
+		services.AddApplicationCookieConfig();
 
 
 
