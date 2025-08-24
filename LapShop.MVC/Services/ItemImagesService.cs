@@ -15,6 +15,7 @@ public class ItemImagesService(
 	{
 		return await _context.TbItemImages
 			.Where(x=>x.ItemId == itemId)
+			.OrderByDescending(x=>x.IsDefault)
 			.ToListAsync(cancellationToken);
 	}
 
@@ -104,7 +105,7 @@ public class ItemImagesService(
 		}
 		catch
 		{
-			// optional: log the error but don't block DB deletion
+			// log the error but don't block DB deletion
 		}
 
 		var itemId = img.ItemId;
@@ -134,7 +135,7 @@ public class ItemImagesService(
 			{
 				// No images left, clear item's ImageName
 				var item = await _itemService.GetAsync(itemId, cancellationToken);
-				item.ImageName = null;
+				item.ImageName = "x.png";  // //null;  // "x.png"
 				await _context.SaveChangesAsync(cancellationToken);
 			}
 		}
