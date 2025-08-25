@@ -35,7 +35,7 @@ public class OrderController(
 	public async Task<IActionResult> AddToCart(int itemId, CancellationToken cancellationToken = default)
 	{
 		await _cartService.AddToCart(itemId, cancellationToken);
-		return RedirectToAction(nameof(Cart));
+		return RedirectToAction(actionName:"Index", controllerName:"Home");
 	}
 
 
@@ -74,7 +74,7 @@ public class OrderController(
 
 	}
 
-	// todo : remove from cart
+	// : remove from cart
 	[HttpPost]
 	[ValidateAntiForgeryToken]	
 	public IActionResult Delete(int itemId) {
