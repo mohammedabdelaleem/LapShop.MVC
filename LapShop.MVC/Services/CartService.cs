@@ -33,16 +33,17 @@ public class CartService(
 		{
 			var item = await _itemService.GetAsync(itemId, cancellationToken);
 
-			ShoppingCart cart;
-			if (_httpContextAccessor.HttpContext.Request.Cookies[SharedData.StateManagementKey] == null)
-			{
-				cart = new ShoppingCart();
-			}
-			else
-			{
-				cart = JsonConvert.DeserializeObject<ShoppingCart>(_httpContextAccessor.HttpContext.Request.Cookies[SharedData.StateManagementKey]);
-			}
+			//ShoppingCart cart;
+			//if (_httpContextAccessor.HttpContext.Request.Cookies[SharedData.StateManagementKey] == null)
+			//{
+			//	cart = new ShoppingCart();
+			//}
+			//else
+			//{
+			//	cart = JsonConvert.DeserializeObject<ShoppingCart>(_httpContextAccessor.HttpContext.Request.Cookies[SharedData.StateManagementKey]);
+			//}
 
+			ShoppingCart cart = Get();
 			if (cart.Items.FirstOrDefault(x => x.ItemId == itemId) is { } cartItem)
 			{
 
@@ -65,19 +66,26 @@ public class CartService(
 			}
 
 
-			cart.Total = cart.Items.Sum(x => x.Total);
-			_httpContextAccessor.HttpContext.Response.Cookies.Append(SharedData.StateManagementKey, JsonConvert.SerializeObject(cart),
-				new CookieOptions
-				{
-					Expires = DateTimeOffset.Now.AddDays(7),
-					HttpOnly = true, // optional for added security
-					Secure = true // optional if you use HTTPS
-				});
+			UpdateCart(cart);
 		}
 		catch (Exception ex)
 		{
 			//log 
 		}
+	}
+
+	public bool UpdateQuantity(int itemId, int quantity, CancellationToken cancellationToken = default)
+	{
+		ShoppingCart cart = Get();
+		if(cart.Items.FirstOrDefault(x=>x.ItemId == itemId) is { } cartItem)
+		{
+			cartItem.Quantity = quantity;
+			cartItem.Total = cartItem.Price * cartItem.Quantity;
+		}
+
+		UpdateCart(cart);
+
+		return true;
 	}
 
 
@@ -117,6 +125,24 @@ public class CartService(
 			//return new OrderResponse(0,DateTime.MinValue,0);
 		}
 	}
+
+	private void UpdateCart(ShoppingCart cart)
+	{
+		//todo
+		// when we remove item image during the app lifecycle 
+		// the shopping cart still has the old one 
+		// so when you need to show the item at the shopping cart unfortionatly the image name not found at the server storage 
+		// when update or remove the item image , i need to update the shopping cart items default image's
+		cart.Total = cart.Items.Sum(x => x.Total);
+		_httpContextAccessor.HttpContext.Response.Cookies.Append(SharedData.StateManagementKey, JsonConvert.SerializeObject(cart),
+					new CookieOptions
+					{
+						Expires = DateTimeOffset.Now.AddDays(7),
+						HttpOnly = true, // optional for added security
+						Secure = true // optional if you use HTTPS
+					});
+	}
+
 
 }
 

@@ -42,7 +42,7 @@
                         {
                             <tr>
                                 <td>
-                                    <a href="#"><img src="~/Uploads/Items/@item.IamgeName" alt="@item.ItemName"></a>
+                                    <a asp-controller="Item" asp-action="Details" asp-route-id="@item.ItemId"><img src="~/Uploads/Items/@item.IamgeName" alt="@item.ItemName"></a>
                                 </td>
                                 <td>
                                     <a asp-controller="Item" asp-action="Details" asp-route-id="@item.ItemId">@item.ItemName</a>
@@ -112,6 +112,19 @@
     </div>
 </section>
 <!--section end-->
+
+@Html.AntiForgeryToken()
+<!--
+    MVC generates a hidden input in your HTML:
+    <input name="__RequestVerificationToken" type="hidden" value="LONG_RANDOM_TOKEN" />
+    When you submit a form or make an AJAX call, you must send this token back to the server.       
+    On the server, because you decorated your action with:
+        [ValidateAntiForgeryToken]
+    MVC checks that the token you sent:
+        Exists, Matches the one issued for the current user/session, Has not been tampered with.
+    If the token is missing or invalid → the request is rejected with 400 Bad Request.
+-->
+
 @section scripts
 {
     <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
@@ -154,7 +167,31 @@
 
             // TODO: Ajax Call To Update The Server Side []
             // Api Call : (itemId , Qty)
-            // update Shopping Cart 
+            // update Shopping Cart
+
+            $.ajax({
+            url: '@Url.Action("UpdateQty", "Order")', // Controller/Action
+            type: "POST",
+                headers: {
+                 "RequestVerificationToken": $('input[name="__RequestVerificationToken"]').val()
+        },
+            data: {
+                 // __RequestVerificationToken: $('input[name="__RequestVerificationToken"]').val(), anti-forgery token
+                 itemId:id,
+                 quantity :quantity 
+            },
+            success: function (response) {
+                if (response.success) {
+                    alert(response.message);
+                } else {
+                    alert("Error: " + response.message);
+                }
+            },
+            error: function (xhr, status, error) {
+                alert("Something went wrong: " + error);
+            }
+        });
+
         }
     </script>
 }

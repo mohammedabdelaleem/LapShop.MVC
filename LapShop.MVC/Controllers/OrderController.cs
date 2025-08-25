@@ -55,4 +55,15 @@ public class OrderController(
 		return View(orderResponse);
 	}
 
+	[HttpPost]
+	[ValidateAntiForgeryToken] /* jQuery AJAX call must also include the Anti-Forgery Token, otherwise MVC will reject the request with a 400 Bad Request.*/
+	public IActionResult UpdateQty(int itemId,int quantity, CancellationToken cancellationToken = default)
+	{
+		var updated = _cartService.UpdateQuantity(itemId, quantity, cancellationToken);
+		return Json(new { success = true, message = "Quantity updated successfully!" });
+
+	}
+
+	// todo : remove from cart
+
 }
