@@ -1,4 +1,6 @@
 ﻿
+using System.Threading;
+
 namespace LapShop.MVC.Controllers;
 
 [Authorize]
@@ -59,11 +61,29 @@ public class OrderController(
 	[ValidateAntiForgeryToken] /* jQuery AJAX call must also include the Anti-Forgery Token, otherwise MVC will reject the request with a 400 Bad Request.*/
 	public IActionResult UpdateQty(int itemId,int quantity, CancellationToken cancellationToken = default)
 	{
+		if(quantity <= 0)
+		{
+			_cartService.Delete(itemId);
+
+			// Return JSON telling JS to refresh the page
+			return Json(new { success = true, refresh = true });
+		}
+
 		var updated = _cartService.UpdateQuantity(itemId, quantity, cancellationToken);
 		return Json(new { success = true, message = "Quantity updated successfully!" });
 
 	}
 
 	// todo : remove from cart
+	[HttpPost]
+	[ValidateAntiForgeryToken]	
+	public IActionResult Delete(int itemId) {
+
+		var deleted = _cartService.Delete(itemId);
+		return Json(new { success = true ,redirectUrl = Url.Action("Cart", "Order") });
+	}
+
 
 }
+
+

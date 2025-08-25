@@ -125,6 +125,15 @@ public class CartService(
 			//return new OrderResponse(0,DateTime.MinValue,0);
 		}
 	}
+	public bool Delete(int itemId)
+	{
+		var cart = Get();
+
+		var cartItem = cart.Items.FirstOrDefault(x => x.ItemId == itemId);
+		cart.Items.Remove(cartItem);
+		UpdateCart(cart);
+		return true;
+	}
 
 	private void UpdateCart(ShoppingCart cart)
 	{
@@ -143,7 +152,7 @@ public class CartService(
 					});
 	}
 
-
+	
 }
 
 
