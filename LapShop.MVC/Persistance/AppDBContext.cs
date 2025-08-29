@@ -47,8 +47,9 @@ public partial class AppDBContext : IdentityDbContext<ApplicationUser>
 
 
 	public virtual DbSet<TbSupplier> TbSuppliers { get; set; }
+	public virtual DbSet<TbReview> TbReviews { get; set; }
 
-    public virtual DbSet<VwItem> VwItems { get; set; }
+	public virtual DbSet<VwItem> VwItems { get; set; }
 
     public virtual DbSet<VwItemCategory> VwItemCategories { get; set; }
 

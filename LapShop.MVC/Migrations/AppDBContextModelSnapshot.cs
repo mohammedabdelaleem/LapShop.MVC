@@ -554,6 +554,35 @@ namespace LapShop.MVC.Migrations
                     b.ToTable("TbPurchaseInvoiceItems");
                 });
 
+            modelBuilder.Entity("LapShop.MVC.Models.TbReview", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<string>("Email")
+                        .HasMaxLength(100)
+                        .HasColumnType("nvarchar(100)");
+
+                    b.Property<string>("Message")
+                        .HasMaxLength(1000)
+                        .HasColumnType("nvarchar(1000)");
+
+                    b.Property<string>("Name")
+                        .HasMaxLength(200)
+                        .HasColumnType("nvarchar(200)");
+
+                    b.Property<string>("Subject")
+                        .HasMaxLength(300)
+                        .HasColumnType("nvarchar(300)");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("TbReviews");
+                });
+
             modelBuilder.Entity("LapShop.MVC.Models.TbSalesInvoice", b =>
                 {
                     b.Property<int>("InvoiceId")
