@@ -22,7 +22,8 @@ public static class DependencyInjection
 
 
 
-		services.AddScoped<ICategoryService , CategoryService>();
+		 #region Adding Custome Services
+		services.AddScoped<ICategoryService, CategoryService>();
 		services.AddScoped<IFileService, FileService>();
 		services.AddScoped<IItemService, ItemService>();
 		services.AddScoped<IItemTypeService, ItemTypeService>();
@@ -34,6 +35,9 @@ public static class DependencyInjection
 		services.AddScoped<ISettingsService, SettingsService>();
 		services.AddScoped<IPageService, PageService>();
 		services.AddScoped<ICartService, CartService>();
+		services.AddScoped<IReviewService, ReviewService>(); 
+		#endregion
+
 
 
 
