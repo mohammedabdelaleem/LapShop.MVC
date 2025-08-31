@@ -79,6 +79,7 @@
                     <h4 class="mb-4 fw-bold">Send us a message</h4>
                     <form class="theme-form" method="post" asp-action="SendReview" asp-controller="Page">
                         <div class="row g-3">
+                            <input hidden asp-for="Id" />
                             <div class="col-md-6">
                                 <label asp-for="Name" class="form-label">Name</label>
                                 <input type="text" class="form-control rounded" asp-for="Name" required>
