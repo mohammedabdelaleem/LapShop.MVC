@@ -7,7 +7,7 @@ public class ReviewService(AppDBContext context) : IReviewService
 
 
 	public async Task<List<TbReview>> GetAllAsync(CancellationToken cancellationToken = default)
-		=>	await _context.TbReviews.ToListAsync(cancellationToken);
+		=>	await _context.TbReviews.ToListAsync(cancellationToken) ;
 
 	public async Task<TbReview> GetAsync(int id, CancellationToken cancellationToken = default)
 	  => await _context.TbReviews.SingleOrDefaultAsync(r => r.Id == id, cancellationToken);

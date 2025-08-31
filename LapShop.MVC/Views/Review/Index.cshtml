@@ -1,0 +1,69 @@
+﻿
+@model List<TbReview>
+
+<!-- breadcrumb start -->
+<div class="breadcrumb-section">
+    <div class="container">
+        <div class="row">
+            <div class="col-sm-6">
+                <div class="page-title">
+                    <h2>review</h2>
+                </div>
+            </div>
+            <div class="col-sm-6">
+                <nav aria-label="breadcrumb" class="theme-breadcrumb">
+                    <ol class="breadcrumb">
+                        <li class="breadcrumb-item"><a href="index.html">Home</a></li>
+                        <li class="breadcrumb-item active" aria-current="page">review</li>
+                    </ol>
+                </nav>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- breadcrumb End -->
+<!-- section start -->
+
+<section class="section-b-space blog-detail-page review-page">
+    <div class="container">
+        <div class="row">
+            <div class="col-sm-12">
+                <ul class="comment-section">
+                    @foreach(var item in Model)
+                    {
+                         <li style="width:100vw">
+                        <div class="media">
+                            <img src="~/Uploads/Items/y.png" alt="Generic placeholder image">
+                            <div class="media-body">
+                                <h6>@item.Name <span>(  @item.Subject )</span></h6>
+                                <p>
+                                    @item.Message
+                                </p>
+                                <ul class="comnt-sec">
+                                    <li>
+                                        <a href="#">
+                                            <i class="fa fa-thumbs-o-up"
+                                               aria-hidden="true"></i><span>(14)</span>
+                                        </a>
+                                    </li>
+                                    <li>
+                                        <a href="#">
+                                            <div class="unlike">
+                                                <i class="fa fa-thumbs-o-down"
+                                                   aria-hidden="true"></i>(2)
+                                            </div>
+                                        </a>
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+                    </li>
+                
+                    }
+                   
+                </ul>
+            </div>
+        </div>
+    </div>
+</section>
+<!-- Section ends -->
