@@ -12,7 +12,7 @@ public class AuthController
 	public IActionResult Register(string returnUrl=null)
 	{
 		ViewBag.ReturnUrl = returnUrl;
-		return View(new RegisterRequest("", "", "",""));
+		return View(new RegisterRequest("", "", "","",""));
 	}
 
 
@@ -35,6 +35,7 @@ public class AuthController
 			LastName = request.LastName,
 			Email = request.Email,
 			UserName = request.Email,
+			PhoneNumber = request.Phone
 		};
 
 		var result = await _userManager.CreateAsync(user, request.Password);
