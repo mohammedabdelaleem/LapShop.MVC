@@ -35,7 +35,9 @@ public static class DependencyInjection
 		services.AddScoped<ISettingsService, SettingsService>();
 		services.AddScoped<IPageService, PageService>();
 		services.AddScoped<ICartService, CartService>();
-		services.AddScoped<IReviewService, ReviewService>(); 
+		services.AddScoped<IReviewService, ReviewService>();
+		services.AddScoped<IUserService, UserService>();
+
 		#endregion
 
 
