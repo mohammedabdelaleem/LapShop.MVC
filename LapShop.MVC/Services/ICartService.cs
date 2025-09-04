@@ -2,10 +2,10 @@
 
 public interface ICartService
 {
-	ShoppingCart Get();
-	Task AddToCart(int itemId, CancellationToken cancellationToken = default);
-	Task SaveOrderAsync(ShoppingCart? cart,string userId, CancellationToken cancellationToken = default);
-	bool UpdateQuantity(int itemId, int quantity, CancellationToken cancellationToken = default);
-	bool Delete(int itemId);
-
+	ShoppingCart Get(string userId);
+	Task AddToCart(int itemId, string userId, CancellationToken cancellationToken = default);
+	Task<int> SaveOrderAsync(ShoppingCart? cart,string userId, CancellationToken cancellationToken = default);
+	bool UpdateQuantity(int itemId, int quantity, string userId, CancellationToken cancellationToken = default);
+	bool Delete(int itemId, string userId);
+	bool ClearCart(string userId);
 }

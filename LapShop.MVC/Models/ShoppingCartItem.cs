@@ -9,5 +9,4 @@ public class ShoppingCartItem
 	public decimal Price { get; set; }
 	public decimal Total { get; set; }
 
-
 }

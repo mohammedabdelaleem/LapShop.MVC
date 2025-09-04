@@ -1,5 +1,4 @@
-﻿
-using System.Threading;
+﻿using System.Threading;
 
 namespace LapShop.MVC.Controllers;
 
@@ -7,88 +6,185 @@ namespace LapShop.MVC.Controllers;
 public class OrderController(
 	IItemService itemService,
 	ISalesInvoiceService salesInvoiceService,
-	ICartService cartService) : Controller
+	ICartService cartService,
+	AppDBContext context 
+	) : Controller
 {
 	private readonly IItemService _itemService = itemService;
 	private readonly ISalesInvoiceService _salesInvoiceService = salesInvoiceService;
 	private readonly ICartService _cartService = cartService;
+	private readonly AppDBContext _context = context;
 
-	#region Session - Cookie - Databae
-	//private readonly string _stateManagementKey = "Cart";
+	#region Session - Cookie - Database
+	// private readonly string _stateManagementKey = "Cart";
 
-	// session when you need to save the data during the session with the user opening the system [server side]
-	// cookies when you need to save data for a long time, around [10-15] days [client side]
-	// DB for Persistent Storing 
+	// session: when you need to save the data during the session with the user opening the system [server side]
+	// cookies: when you need to save data for a long time, around [10-15] days [client side]
+	// DB: for persistent storing 
 
-	// No Login : saved At Cookies
-	// Login : get data from Db And Store it into cookies 
+	// No Login : saved at Cookies
+	// Login : get data from Db and store it into cookies 
 
 	// mustn't store sensitive data at cookies  
 	#endregion
 
 	public IActionResult Cart()
 	{
-		ShoppingCart shoppingCart = _cartService.Get();
+		ShoppingCart shoppingCart = _cartService.Get(User.GetUserId());
 		return View(nameof(Cart), shoppingCart);
 	}
 
 	public async Task<IActionResult> AddToCart(int itemId, CancellationToken cancellationToken = default)
 	{
-		await _cartService.AddToCart(itemId, cancellationToken);
-		return RedirectToAction(actionName:"Index", controllerName:"Home");
+		await _cartService.AddToCart(itemId, User.GetUserId(), cancellationToken);
+		return RedirectToAction(actionName: "Index", controllerName: "Home");
 	}
 
-
-	
-
 	[HttpPost]
-	[ValidateAntiForgeryToken] /* jQuery AJAX call must also include the Anti-Forgery Token, otherwise MVC will reject the request with a 400 Bad Request.*/
+	[ValidateAntiForgeryToken]
 	public IActionResult UpdateQty(int itemId, int quantity, CancellationToken cancellationToken = default)
 	{
 		if (quantity <= 0)
 		{
-			_cartService.Delete(itemId);
-
-			// Return JSON telling JS to refresh the page
+			_cartService.Delete(itemId, User.GetUserId());
 			return Json(new { success = true, refresh = true });
 		}
 
-		var updated = _cartService.UpdateQuantity(itemId, quantity, cancellationToken);
+		var updated = _cartService.UpdateQuantity(itemId, quantity, User.GetUserId(), cancellationToken);
 		return Json(new { success = true, message = "Quantity updated successfully!" });
-
 	}
 
-	// : remove from cart
 	[HttpPost]
 	[ValidateAntiForgeryToken]
 	public IActionResult Delete(int itemId)
 	{
-
-		var deleted = _cartService.Delete(itemId);
+		var deleted = _cartService.Delete(itemId, User.GetUserId());
 		return Json(new { success = true, redirectUrl = Url.Action("Cart", "Order") });
 	}
 
+	public IActionResult Checkout()
+	{
+		var userId = User.GetUserId();
+		var cart = _cartService.Get(userId);
+
+		var model = new OrderVm
+		{
+			Cart = cart
+		};
+
+		return View(model);
+	}
+
+	// Place order from checkout
+	[HttpPost]
+	public async Task<IActionResult> PlaceOrder(OrderVm model, CancellationToken cancellationToken)
+	{
+		var userId = User.GetUserId();
+		var cart = _cartService.Get(userId);
+
+		if (cart.Items.Count == 0)
+		{
+			ModelState.AddModelError("", "Your cart is empty!");
+			return View("Checkout", model);
+		}
+
+		// 1. Build invoice object
+		var salesInvoiceObj = new TbSalesInvoice
+		{
+			InvoiceDate = DateTime.UtcNow,
+			DelivryDate = DateTime.UtcNow.AddDays(5),
+			Notes = model.Notes,
+			UserId = userId,
+			CreatedBy = userId,
+			CreatedDate = DateTime.UtcNow,
+			Address=model.Address,
+			Phone = model.Phone,
+			UserName = model.CustomerName
+		};
+
+		// 2. Build invoice items
+		var lstInvoiceItems = cart.Items.Select(i => new TbSalesInvoiceItem
+		{
+			ItemId = i.ItemId,
+			Qty = i.Quantity,
+			InvoicePrice = i.Price
+		}).ToList();
+
+		// 3. Save using your service
+		await _salesInvoiceService.Save(salesInvoiceObj, lstInvoiceItems, true, userId, cancellationToken);
+
+		// 4. Clear cart
+		_cartService.ClearCart(userId);
+
+		// 5. Redirect to OrderSuccess with real invoice ID
+		return RedirectToAction("OrderSuccess", new { id = salesInvoiceObj.InvoiceId });
+	}
+
+	// Show blank order form (not from cart)
+	[HttpGet]
+	public IActionResult Create()
+	{
+		return View(new OrderVm());
+	}
+
+	// Handle form submit
+	[HttpPost]
+	public async Task<IActionResult> Create(OrderVm model, CancellationToken cancellationToken)
+	{
+		if (!ModelState.IsValid)
+			return View(model);
+
+		var userId = User.GetUserId();
+		var cart = _cartService.Get(userId);
+
+		// Save the order via cart service
+		var invoiceId = await _cartService.SaveOrderAsync(cart, userId, cancellationToken);
+
+		
+		// Redirect to success page
+		return RedirectToAction("OrderSuccess", new { id = invoiceId });
+	}
+
+	// Show success page with invoice details
+	[Authorize]
+	public async Task<IActionResult> OrderSuccess(int id, CancellationToken cancellationToken = default)
+	{
+		// Load invoice with items and user
+		var invoice = await _context.TbSalesInvoices
+			.Include(i => i.TbSalesInvoiceItems)
+			.Include(i => i.User)
+			.FirstOrDefaultAsync(i => i.InvoiceId == id, cancellationToken);
+
+		if (invoice == null)
+			return NotFound();
+
+		return View(invoice); 
+	}
 
 	[Authorize]
-	public async Task<IActionResult> OrderSuccess(CancellationToken cancellationToken = default)
+	public async Task<IActionResult> MyOrders(CancellationToken cancellationToken = default)
 	{
-		var cart = _cartService.Get();
-		await _cartService.SaveOrderAsync(cart,this.User.GetUserId(), cancellationToken);
+		var userId = User.GetUserId();
 
-		// todo: after making order we need to clear the cart
-		// todo: handle response
-		OrderResponse orderResponse = new OrderResponse(new Random().Next(), DateTime.UtcNow, cart.Total);
+		var orders = await _salesInvoiceService
+			.GetAllByUserIdAsync(userId, cancellationToken);
 
-		return View(orderResponse);
+		return View(orders);
 	}
 
-
-	public IActionResult MyOrders()
+	[Authorize]
+	public async Task<IActionResult> OrderDetails(int id, CancellationToken cancellationToken = default)
 	{
-		return View();
+		var userId = User.GetUserId();
+
+		var order = await _salesInvoiceService.GetByIdAsync(id, cancellationToken);
+
+		if (order == null || order.UserId != userId)
+			return NotFound();
+
+		return View(order);
 	}
+
 
 
 }
-
-

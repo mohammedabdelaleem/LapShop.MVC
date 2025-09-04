@@ -85,5 +85,22 @@ public class SalesInvoiceService(AppDBContext context ,
 
 		return lstItems.Sum(x => x.Qty * x.InvoicePrice);
 	}
+	public async Task<List<TbSalesInvoice>> GetAllByUserIdAsync(string userId, CancellationToken cancellationToken = default)
+	{
+		return await _context.TbSalesInvoices
+			.Include(i => i.TbSalesInvoiceItems)
+			.Where(i => i.UserId == userId)
+			.OrderByDescending(i => i.InvoiceDate)
+			.ToListAsync(cancellationToken);
+	}
+
+	public async Task<TbSalesInvoice?> GetByIdAsync(int id, CancellationToken cancellationToken = default)
+	{
+		return await _context.TbSalesInvoices
+			.Include(i => i.TbSalesInvoiceItems)
+			.ThenInclude(item => item.Item) // include navigation if you have it
+			.FirstOrDefaultAsync(i => i.InvoiceId == id, cancellationToken);
+	}
+
 
 }

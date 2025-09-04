@@ -1,5 +1,55 @@
-﻿@*
-    For more information on enabling MVC for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=397860
-*@
+﻿@model IEnumerable<TbSalesInvoice>
+
 @{
+    ViewData["Title"] = "My Orders";
+}
+
+<h2>My Orders</h2>
+
+@if (!Model.Any())
+{
+    <p>You haven’t placed any orders yet.</p>
+}
+else
+{
+    <table class="table table-striped">
+        <thead>
+            <tr>
+                <th>Invoice ID</th>
+                <th>Date</th>
+                <th>Delivery Date</th>
+                <th>Total</th>
+                <th>Status</th>
+                <th>Details</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var order in Model)
+            {
+                <tr>
+                    <td>@order.InvoiceId</td>
+                    <td>@order.InvoiceDate.ToString("yyyy-MM-dd")</td>
+                    <td>@order.DelivryDate.ToString("yyyy-MM-dd")</td>
+                    <td>@order.TbSalesInvoiceItems.Sum(i => i.Qty * i.InvoicePrice)</td>
+                    <td>
+                        @if (order.CurrentState == 1)
+                        {
+                            <span class="badge bg-warning">Pending</span>
+                        }
+                        else if (order.CurrentState == 2)
+                        {
+                            <span class="badge bg-success">Completed</span>
+                        }
+                        else
+                        {
+                            <span class="badge bg-secondary">Unknown</span>
+                        }
+                    </td>
+                    <td>
+                        <a asp-action="OrderDetails" asp-route-id="@order.InvoiceId" class="btn btn-sm btn-primary">View</a>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
 }

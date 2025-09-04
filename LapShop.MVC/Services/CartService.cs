@@ -1,6 +1,4 @@
-﻿using System.Threading;
-
-namespace LapShop.MVC.Services;
+﻿namespace LapShop.MVC.Services;
 
 public class CartService(
 	IHttpContextAccessor httpContextAccessor,
@@ -11,62 +9,57 @@ public class CartService(
 	private readonly IItemService _itemService = itemService;
 	private readonly ISalesInvoiceService _salesInvoiceService = salesInvoiceService;
 
-	public ShoppingCart Get()
+	// Helper to build unique cookie key per user
+	private string GetCartKey(string userId)
 	{
-		var cart =  _httpContextAccessor.HttpContext.Request.Cookies[SharedData.StateManagementKey] ?? string.Empty;
+		return $"{SharedData.StateManagementKey}_{userId}";
+	}
+
+	public ShoppingCart Get(string userId)
+	{
+		var key = GetCartKey(userId);
+		var cart = _httpContextAccessor.HttpContext.Request.Cookies[key] ?? string.Empty;
 		ShoppingCart shoppingCart;
 
 		if (cart == string.Empty)
 		{
-			shoppingCart = new ShoppingCart();
+			shoppingCart = new ShoppingCart { UserId = userId };
 		}
 		else
 		{
-			shoppingCart = JsonConvert.DeserializeObject<ShoppingCart>(cart);
+			shoppingCart = JsonConvert.DeserializeObject<ShoppingCart>(cart)!;
+			shoppingCart.UserId = userId; // ensure userId is set
 		}
 		return shoppingCart;
 	}
 
-	public async Task AddToCart(int itemId, CancellationToken cancellationToken=default)
+	public async Task AddToCart(int itemId, string userId, CancellationToken cancellationToken = default)
 	{
 		try
 		{
 			var item = await _itemService.GetAsync(itemId, cancellationToken);
 
-			//ShoppingCart cart;
-			//if (_httpContextAccessor.HttpContext.Request.Cookies[SharedData.StateManagementKey] == null)
-			//{
-			//	cart = new ShoppingCart();
-			//}
-			//else
-			//{
-			//	cart = JsonConvert.DeserializeObject<ShoppingCart>(_httpContextAccessor.HttpContext.Request.Cookies[SharedData.StateManagementKey]);
-			//}
-
-			ShoppingCart cart = Get();
+			ShoppingCart cart = Get(userId);
 			if (cart.Items.FirstOrDefault(x => x.ItemId == itemId) is { } cartItem)
 			{
-
 				cartItem.Quantity++;
 				cartItem.Total = cartItem.Price * cartItem.Quantity;
 			}
 			else
 			{
 				cart.Items.Add(
-			new ShoppingCartItem()
-			{
-				ItemId = itemId,
-				ItemName = item.ItemName,
-				IamgeName = item.ImageName,
-				Quantity = 1,
-				Price = item.SalesPrice,
-				Total = item.SalesPrice,  // Qty = 1 at first 
-			});
-
+					new ShoppingCartItem()
+					{
+						ItemId = itemId,
+						ItemName = item.ItemName,
+						IamgeName = item.ImageName,
+						Quantity = 1,
+						Price = item.SalesPrice,
+						Total = item.SalesPrice,  // Qty = 1 at first 
+					});
 			}
 
-
-			UpdateCart(cart);
+			UpdateCart(cart, userId);
 		}
 		catch (Exception ex)
 		{
@@ -74,26 +67,25 @@ public class CartService(
 		}
 	}
 
-	public bool UpdateQuantity(int itemId, int quantity, CancellationToken cancellationToken = default)
+	public bool UpdateQuantity(int itemId, int quantity, string userId, CancellationToken cancellationToken = default)
 	{
-		ShoppingCart cart = Get();
-		if(cart.Items.FirstOrDefault(x=>x.ItemId == itemId) is { } cartItem)
+		ShoppingCart cart = Get(userId);
+		if (cart.Items.FirstOrDefault(x => x.ItemId == itemId) is { } cartItem)
 		{
 			cartItem.Quantity = quantity;
 			cartItem.Total = cartItem.Price * cartItem.Quantity;
 		}
 
-		UpdateCart(cart);
+		UpdateCart(cart, userId);
 
 		return true;
 	}
 
-
-	public async Task SaveOrderAsync(ShoppingCart? cart, string userId, CancellationToken cancellationToken = default)
+	public async Task<int> SaveOrderAsync(ShoppingCart? cart, string userId, CancellationToken cancellationToken = default)
 	{
 		try
 		{
-
+		
 			// fill sales invoice items List
 			// order details
 			var lstInvoiceItems = new List<TbSalesInvoiceItem>();
@@ -113,47 +105,87 @@ public class CartService(
 				CreatedDate = DateTime.UtcNow,
 				CreatedBy = _httpContextAccessor.HttpContext?.User.GetUserId()!,
 				UserId = userId,
-				DelivryDate = DateTime.UtcNow.AddDays(5),
+				DelivryDate = DateTime.UtcNow.AddDays(5),				
 
 				//TbSalesInvoiceItems = lstInvoiceItems, // when adding sales invoice it will adding this list , but this ok when adding new invoice but what if we need to update [comparing 2 lists]
 			};
 
 			await _salesInvoiceService.Save(salesInvoiceObj, lstInvoiceItems, true, _httpContextAccessor.HttpContext?.User.GetUserId(), cancellationToken);
 
+			
+			// clear cart after ckecking out the order 
+			ClearCart(userId);
+			return salesInvoiceObj.InvoiceId;
 		}
 		catch (Exception e)
 		{
-			//return new OrderResponse(0,DateTime.MinValue,0);
+			return -1;
 		}
 	}
-	public bool Delete(int itemId)
+
+	public bool Delete(int itemId, string userId)
 	{
-		var cart = Get();
+		var cart = Get(userId);
 
 		var cartItem = cart.Items.FirstOrDefault(x => x.ItemId == itemId);
 		cart.Items.Remove(cartItem);
-		UpdateCart(cart);
+		UpdateCart(cart, userId);
 		return true;
 	}
 
-	private void UpdateCart(ShoppingCart cart)
+	public bool ClearCart(string userId)
+	{
+		try
+		{
+			var key = GetCartKey(userId);
+
+			// reset cart
+			var emptyCart = new ShoppingCart
+			{
+				UserId = userId,
+				Items = [],
+				Total = 0
+			};
+
+			// overwrite cookie with empty cart
+			_httpContextAccessor.HttpContext.Response.Cookies.Append(
+				key,
+				JsonConvert.SerializeObject(emptyCart),
+				new CookieOptions
+				{
+					Expires = DateTimeOffset.Now.AddDays(7),
+					HttpOnly = true, // optional for added security
+					Secure = true // optional if you use HTTPS
+				});
+
+			return true;
+		}
+		catch (Exception ex)
+		{
+			//log 
+			return false;
+		}
+	}
+
+	private void UpdateCart(ShoppingCart cart, string userId)
 	{
 		//todo
 		// when we remove item image during the app lifecycle 
 		// the shopping cart still has the old one 
 		// so when you need to show the item at the shopping cart unfortionatly the image name not found at the server storage 
 		// when update or remove the item image , i need to update the shopping cart items default image's
+
 		cart.Total = cart.Items.Sum(x => x.Total);
-		_httpContextAccessor.HttpContext.Response.Cookies.Append(SharedData.StateManagementKey, JsonConvert.SerializeObject(cart),
-					new CookieOptions
-					{
-						Expires = DateTimeOffset.Now.AddDays(7),
-						HttpOnly = true, // optional for added security
-						Secure = true // optional if you use HTTPS
-					});
+		var key = GetCartKey(userId);
+
+		_httpContextAccessor.HttpContext.Response.Cookies.Append(
+			key,
+			JsonConvert.SerializeObject(cart),
+			new CookieOptions
+			{
+				Expires = DateTimeOffset.Now.AddDays(7),
+				HttpOnly = true, // optional for added security
+				Secure = true // optional if you use HTTPS
+			});
 	}
-
-	
 }
-
-

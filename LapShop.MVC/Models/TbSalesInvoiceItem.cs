@@ -14,7 +14,7 @@ public partial class TbSalesInvoiceItem
     public int Qty { get; set; }
 
     public decimal InvoicePrice { get; set; }
-
+    public decimal Total {  get; set; }
     public string? Notes { get; set; }
 
     public virtual TbSalesInvoice Invoice { get; set; } = null!;

@@ -10,4 +10,8 @@ public interface ISalesInvoiceService
 
 	 Task<bool> Delete(int id, CancellationToken cancellationToken = default);
 	decimal CalculateTotalAmount(List<TbSalesInvoiceItem> lstItems);
+
+	Task<List<TbSalesInvoice>> GetAllByUserIdAsync(string userId, CancellationToken cancellationToken = default);
+	Task<TbSalesInvoice?> GetByIdAsync(int id, CancellationToken cancellationToken = default);
+
 }

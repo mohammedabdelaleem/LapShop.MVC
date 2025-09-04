@@ -1,51 +1,64 @@
-﻿@model OrderResponse
+﻿@model LapShop.MVC.Models.TbSalesInvoice
 
 @{
     ViewData["Title"] = "Order Success";
 }
 
-<div class="container py-5">
-    <div class="row justify-content-center">
-        <div class="col-lg-8 text-center">
+<div class="container mt-4">
+    <div class="alert alert-success">
+        <h2 class="mb-0">🎉 Order Placed Successfully!</h2>
+        <p class="mb-0">Thank you, @Model.User?.UserName. Your order has been recorded.</p>
+    </div>
 
-            <!-- Success Icon -->
-            <div class="mb-4">
-                <svg xmlns="http://www.w3.org/2000/svg" width="90" height="90" fill="green" class="bi bi-check-circle-fill" viewBox="0 0 16 16">
-                    <path d="M16 8A8 8 0 1 1 0 8a8 8 0 0 1 16 0zM6.97 10.97l-3.5-3.5
-                             1.414-1.414L6.97 8.142l4.646-4.647
-                             1.414 1.414-6.06 6.06z" />
-                </svg>
-            </div>
+    <div class="card shadow-sm mt-4">
+        <div class="card-body">
+            <h4 class="card-title">Invoice Details</h4>
+            <hr />
 
-            <!-- Title -->
-            <h2 class="fw-bold text-success">Thank You! 🎉</h2>
-            <p class="lead text-muted">Your order has been placed successfully.</p>
-
-            <!-- Order Details (Dynamic) -->
-            <div class="card shadow-sm my-4">
-                <div class="card-body text-start">
-                    <h5 class="card-title">Order Summary</h5>
-                    <ul class="list-group list-group-flush">
-                        <li class="list-group-item"><strong>Order ID:</strong> @Model.OrderId</li>
-                        <li class="list-group-item"><strong>Date:</strong> @Model.Date.ToString("MMMM dd, yyyy")</li>
-                        <li class="list-group-item"><strong>Total:</strong> $@Model.TotalAmount</li>
-                        <li class="list-group-item"><strong>Payment Method:</strong> Stripe</li>
-                    </ul>
+            <div class="row mb-3">
+                <div class="col-md-6">
+                    <p><strong>Invoice No:</strong> @Model.InvoiceId</p>
+                    <p><strong>Date:</strong> @Model.InvoiceDate.ToString("dd/MM/yyyy")</p>
+                    <p><strong>Delivery Date:</strong> @Model.DelivryDate.ToString("dd/MM/yyyy")</p>
+                </div>
+                <div class="col-md-6">
+                    <p><strong>Customer:</strong> @Model.User?.UserName</p>
+                    <p><strong>Notes:</strong> @Model.Notes</p>
                 </div>
             </div>
 
-            <!-- Next Steps -->
-            <!-- ToDo -->
-            <p class="text-muted">We’ve sent you a confirmation email with your order details.</p>
+            <h5>Items</h5>
+            <table class="table table-bordered">
+                <thead class="table-light">
+                    <tr>
+                        <th>Item ID</th>
+                        <th>Quantity</th>
+                        <th>Price</th>
+                        <th>Total</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var item in Model.TbSalesInvoiceItems)
+                    {
+                        <tr>
+                            <td>@item.ItemId</td>
+                            <td>@item.Qty</td>
+                            <td>@item.InvoicePrice.ToString("C")</td>
+                            <td>@(item.Qty * item.InvoicePrice).ToString("C")</td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
 
-            <!-- Buttons -->
-            <div class="d-flex justify-content-center gap-3">
-                <a asp-controller="Home" asp-action="Index" class="btn btn-primary">
-                    <i class="bi bi-house"></i> Continue Shopping
-                </a>
-                <a asp-controller="Orders" asp-action="Details" asp-route-id="@Model.OrderId" class="btn btn-outline-success">
-                    <i class="bi bi-receipt"></i> View Order
-                </a>
+            <div class="text-end">
+                <h5 class="fw-bold">
+                    Grand Total:
+                    @Model.TbSalesInvoiceItems.Sum(i => i.Qty * i.InvoicePrice).ToString("C")
+                </h5>
+            </div>
+            <div class="row cart-buttons mt-3   p-3 w-50">
+                <div class="col-6"><a asp-controller="Home" asp-action="Index" class="btn btn-solid">continue shopping</a></div>
+                <div class="col-6"><a asp-controller="Order" asp-action="MyOrders" class="btn btn-solid">My Orders</a></div>
             </div>
         </div>
     </div>
