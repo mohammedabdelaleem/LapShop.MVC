@@ -117,17 +117,17 @@ public partial class TbItem
 	public virtual TbO? Os { get; set; }
 
 	[ValidateNever]
-	public virtual ICollection<TbItemDiscount> TbItemDiscounts { get; set; } = new List<TbItemDiscount>();
+	public virtual ICollection<TbItemDiscount> TbItemDiscounts { get; set; } = [];
 
 	[ValidateNever]
-	public virtual ICollection<TbItemImage> TbItemImages { get; set; } = new List<TbItemImage>();
+	public virtual ICollection<TbItemImage> TbItemImages { get; set; } = [];
 
 	[ValidateNever]
-	public virtual ICollection<TbPurchaseInvoiceItem> TbPurchaseInvoiceItems { get; set; } = new List<TbPurchaseInvoiceItem>();
+	public virtual ICollection<TbPurchaseInvoiceItem> TbPurchaseInvoiceItems { get; set; } = [];
 
 	[ValidateNever]
-	public virtual ICollection<TbSalesInvoiceItem> TbSalesInvoiceItems { get; set; } = new List<TbSalesInvoiceItem>();
+	public virtual ICollection<TbSalesInvoiceItem> TbSalesInvoiceItems { get; set; } = [];
 
 	[ValidateNever]
-	public virtual ICollection<TbCustomer> Customers { get; set; } = new List<TbCustomer>();
+	public virtual ICollection<ApplicationUser> Users { get; set; } = [];
 }

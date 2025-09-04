@@ -30,14 +30,14 @@ public class SalesInvoiceService(AppDBContext context ,
 	}
 
 	public async Task<bool> Save(
-		TbSalesInvoice item,
-		List<TbSalesInvoiceItem> lstItems,
+		TbSalesInvoice salesInvoiceObj,
+		List<TbSalesInvoiceItem> lstSalesInvoiceItems,
 		bool isNew,
 		string userId,
 		CancellationToken cancellationToken = default)
 	{
-		if (lstItems == null || lstItems.Count == 0)
-			throw new ArgumentException("Invoice must have at least one item.", nameof(lstItems));
+		if (lstSalesInvoiceItems == null || lstSalesInvoiceItems.Count == 0)
+			throw new ArgumentException("Invoice must have at least one item.", nameof(lstSalesInvoiceItems));
 
 		if (string.IsNullOrWhiteSpace(userId))
 			throw new ArgumentException("User ID is required.", nameof(userId));
@@ -46,24 +46,24 @@ public class SalesInvoiceService(AppDBContext context ,
 
 		try
 		{
-			item.CurrentState = 1;
+			salesInvoiceObj.CurrentState = 1;
 
 			if (isNew)
 			{
-				item.CreatedBy = userId; // Or Guid.Parse(userId) if property type is Guid
-				item.CreatedDate = DateTime.UtcNow;
-				await _context.TbSalesInvoices.AddAsync(item, cancellationToken);
+				salesInvoiceObj.CreatedBy = userId; // Or Guid.Parse(userId) if property type is Guid
+				salesInvoiceObj.CreatedDate = DateTime.UtcNow;
+				await _context.TbSalesInvoices.AddAsync(salesInvoiceObj, cancellationToken);
 			}
 			else
 			{
-				item.UpdatedBy = userId;
-				item.UpdatedDate = DateTime.UtcNow;
-				_context.TbSalesInvoices.Update(item);
+				salesInvoiceObj.UpdatedBy = userId;
+				salesInvoiceObj.UpdatedDate = DateTime.UtcNow;
+				_context.TbSalesInvoices.Update(salesInvoiceObj);
 			}
 
 			await _context.SaveChangesAsync(cancellationToken);
 
-			await _salesInvoiceItemsService.Save(lstItems, item.InvoiceId, true, cancellationToken);
+			await _salesInvoiceItemsService.Save(lstSalesInvoiceItems, salesInvoiceObj.InvoiceId, true, cancellationToken);
 
 			await transaction.CommitAsync(cancellationToken);
 

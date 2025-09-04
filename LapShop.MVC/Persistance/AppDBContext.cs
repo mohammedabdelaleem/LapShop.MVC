@@ -21,7 +21,7 @@ public partial class AppDBContext : IdentityDbContext<ApplicationUser>
 
     public virtual DbSet<TbCategory> TbCategories { get; set; }
 
-    public virtual DbSet<TbCustomer> TbCustomers { get; set; }
+    //public virtual DbSet<TbCustomer> TbCustomers { get; set; }
 
     public virtual DbSet<TbItem> TbItems { get; set; }
 
@@ -86,14 +86,14 @@ public partial class AppDBContext : IdentityDbContext<ApplicationUser>
         {
             entity.HasKey(e => e.BusinessInfoId);
 
-            entity.ToTable("TbBusinessInfo");
+           entity.ToTable("TbBusinessInfo");
 
-            entity.HasIndex(e => e.CutomerId, "IX_TbBusinessInfo_CutomerId").IsUnique();
+        //    entity.HasIndex(e => e.CutomerId, "IX_TbBusinessInfo_CutomerId").IsUnique();
 
             entity.Property(e => e.Budget).HasColumnType("decimal(8, 2)");
             entity.Property(e => e.BusinessCardNumber).HasMaxLength(20);
 
-            entity.HasOne(d => d.Cutomer).WithOne(p => p.TbBusinessInfo).HasForeignKey<TbBusinessInfo>(d => d.CutomerId);
+        //    entity.HasOne(d => d.Cutomer).WithOne(p => p.TbBusinessInfo).HasForeignKey<TbBusinessInfo>(d => d.CutomerId);
         });
 
         modelBuilder.Entity<TbCashTransacion>(entity =>
@@ -115,12 +115,12 @@ public partial class AppDBContext : IdentityDbContext<ApplicationUser>
             entity.Property(e => e.ImageName).HasDefaultValue("");
         });
 
-        modelBuilder.Entity<TbCustomer>(entity =>
-        {
-            entity.HasKey(e => e.CustomerId);
+        //modelBuilder.Entity<TbCustomer>(entity =>
+        //{
+        //    entity.HasKey(e => e.CustomerId);
 
-            entity.Property(e => e.CustomerName).HasMaxLength(100);
-        });
+        //    entity.Property(e => e.CustomerName).HasMaxLength(100);
+        //});
 
         modelBuilder.Entity<TbItem>(entity =>
         {
@@ -152,17 +152,17 @@ public partial class AppDBContext : IdentityDbContext<ApplicationUser>
                 .HasForeignKey(d => d.OsId)
                 .HasConstraintName("FK_TbItems_TbOs");
 
-            entity.HasMany(d => d.Customers).WithMany(p => p.Items)
-                .UsingEntity<Dictionary<string, object>>(
-                    "TbCustomerItem",
-                    r => r.HasOne<TbCustomer>().WithMany().HasForeignKey("CustomerId"),
-                    l => l.HasOne<TbItem>().WithMany().HasForeignKey("ItemId"),
-                    j =>
-                    {
-                        j.HasKey("ItemId", "CustomerId");
-                        j.ToTable("TbCustomerItems");
-                        j.HasIndex(new[] { "CustomerId" }, "IX_TbCustomerItems_CustomerId");
-                    });
+            //entity.HasMany(d => d.Customers).WithMany(p => p.Items)
+            //    .UsingEntity<Dictionary<string, object>>(
+            //        "TbCustomerItem",
+            //        r => r.HasOne<TbCustomer>().WithMany().HasForeignKey("CustomerId"),
+            //        l => l.HasOne<TbItem>().WithMany().HasForeignKey("ItemId"),
+            //        j =>
+            //        {
+            //            j.HasKey("ItemId", "CustomerId");
+            //            j.ToTable("TbCustomerItems");
+            //            j.HasIndex(new[] { "CustomerId" }, "IX_TbCustomerItems_CustomerId");
+            //        });
         });
 
         modelBuilder.Entity<TbItemDiscount>(entity =>

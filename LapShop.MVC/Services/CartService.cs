@@ -89,12 +89,13 @@ public class CartService(
 	}
 
 
-	public async Task SaveOrderAsync(ShoppingCart? cart, CancellationToken cancellationToken = default)
+	public async Task SaveOrderAsync(ShoppingCart? cart, string userId, CancellationToken cancellationToken = default)
 	{
 		try
 		{
 
 			// fill sales invoice items List
+			// order details
 			var lstInvoiceItems = new List<TbSalesInvoiceItem>();
 			foreach (var cartItem in cart?.Items!)
 			{
@@ -111,7 +112,7 @@ public class CartService(
 			{
 				CreatedDate = DateTime.UtcNow,
 				CreatedBy = _httpContextAccessor.HttpContext?.User.GetUserId()!,
-				CustomerId = 3,
+				UserId = userId,
 				DelivryDate = DateTime.UtcNow.AddDays(5),
 
 				//TbSalesInvoiceItems = lstInvoiceItems, // when adding sales invoice it will adding this list , but this ok when adding new invoice but what if we need to update [comparing 2 lists]

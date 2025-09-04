@@ -79,6 +79,9 @@ namespace LapShop.MVC.Migrations
                     b.Property<string>("SecurityStamp")
                         .HasColumnType("nvarchar(max)");
 
+                    b.Property<int?>("TbItemItemId")
+                        .HasColumnType("int");
+
                     b.Property<bool>("TwoFactorEnabled")
                         .HasColumnType("bit");
 
@@ -95,6 +98,8 @@ namespace LapShop.MVC.Migrations
                         .IsUnique()
                         .HasDatabaseName("UserNameIndex")
                         .HasFilter("[NormalizedUserName] IS NOT NULL");
+
+                    b.HasIndex("TbItemItemId");
 
                     b.ToTable("AspNetUsers", (string)null);
 
@@ -135,16 +140,15 @@ namespace LapShop.MVC.Migrations
                         .HasMaxLength(20)
                         .HasColumnType("nvarchar(20)");
 
-                    b.Property<int>("CutomerId")
-                        .HasColumnType("int");
-
                     b.Property<string>("OfficePhone")
                         .HasColumnType("nvarchar(max)");
 
+                    b.Property<string>("UserId")
+                        .HasColumnType("nvarchar(450)");
+
                     b.HasKey("BusinessInfoId");
 
-                    b.HasIndex(new[] { "CutomerId" }, "IX_TbBusinessInfo_CutomerId")
-                        .IsUnique();
+                    b.HasIndex("UserId");
 
                     b.ToTable("TbBusinessInfo", (string)null);
                 });
@@ -212,23 +216,6 @@ namespace LapShop.MVC.Migrations
                     b.HasKey("CategoryId");
 
                     b.ToTable("TbCategories");
-                });
-
-            modelBuilder.Entity("LapShop.MVC.Models.TbCustomer", b =>
-                {
-                    b.Property<int>("CustomerId")
-                        .ValueGeneratedOnAdd()
-                        .HasColumnType("int");
-
-                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("CustomerId"));
-
-                    b.Property<string>("CustomerName")
-                        .HasMaxLength(100)
-                        .HasColumnType("nvarchar(100)");
-
-                    b.HasKey("CustomerId");
-
-                    b.ToTable("TbCustomers");
                 });
 
             modelBuilder.Entity("LapShop.MVC.Models.TbItem", b =>
@@ -602,9 +589,6 @@ namespace LapShop.MVC.Migrations
                     b.Property<int>("CurrentState")
                         .HasColumnType("int");
 
-                    b.Property<int>("CustomerId")
-                        .HasColumnType("int");
-
                     b.Property<DateTime>("DelivryDate")
                         .HasColumnType("datetime");
 
@@ -625,7 +609,12 @@ namespace LapShop.MVC.Migrations
                     b.Property<DateTime?>("UpdatedDate")
                         .HasColumnType("datetime2");
 
+                    b.Property<string>("UserId")
+                        .HasColumnType("nvarchar(450)");
+
                     b.HasKey("InvoiceId");
+
+                    b.HasIndex("UserId");
 
                     b.ToTable("TbSalesInvoices");
                 });
@@ -1085,21 +1074,6 @@ namespace LapShop.MVC.Migrations
                     b.ToTable("AspNetUserTokens", (string)null);
                 });
 
-            modelBuilder.Entity("TbCustomerItem", b =>
-                {
-                    b.Property<int>("ItemId")
-                        .HasColumnType("int");
-
-                    b.Property<int>("CustomerId")
-                        .HasColumnType("int");
-
-                    b.HasKey("ItemId", "CustomerId");
-
-                    b.HasIndex(new[] { "CustomerId" }, "IX_TbCustomerItems_CustomerId");
-
-                    b.ToTable("TbCustomerItems", (string)null);
-                });
-
             modelBuilder.Entity("LapShop.MVC.Models.ApplicationRole", b =>
                 {
                     b.HasBaseType("Microsoft.AspNetCore.Identity.IdentityRole");
@@ -1133,15 +1107,20 @@ namespace LapShop.MVC.Migrations
                         });
                 });
 
+            modelBuilder.Entity("LapShop.MVC.Models.ApplicationUser", b =>
+                {
+                    b.HasOne("LapShop.MVC.Models.TbItem", null)
+                        .WithMany("Users")
+                        .HasForeignKey("TbItemItemId");
+                });
+
             modelBuilder.Entity("LapShop.MVC.Models.TbBusinessInfo", b =>
                 {
-                    b.HasOne("LapShop.MVC.Models.TbCustomer", "Cutomer")
-                        .WithOne("TbBusinessInfo")
-                        .HasForeignKey("LapShop.MVC.Models.TbBusinessInfo", "CutomerId")
-                        .OnDelete(DeleteBehavior.Restrict)
-                        .IsRequired();
+                    b.HasOne("LapShop.MVC.Models.ApplicationUser", "User")
+                        .WithMany()
+                        .HasForeignKey("UserId");
 
-                    b.Navigation("Cutomer");
+                    b.Navigation("User");
                 });
 
             modelBuilder.Entity("LapShop.MVC.Models.TbItem", b =>
@@ -1225,6 +1204,15 @@ namespace LapShop.MVC.Migrations
                     b.Navigation("Item");
                 });
 
+            modelBuilder.Entity("LapShop.MVC.Models.TbSalesInvoice", b =>
+                {
+                    b.HasOne("LapShop.MVC.Models.ApplicationUser", "User")
+                        .WithMany()
+                        .HasForeignKey("UserId");
+
+                    b.Navigation("User");
+                });
+
             modelBuilder.Entity("LapShop.MVC.Models.TbSalesInvoiceItem", b =>
                 {
                     b.HasOne("LapShop.MVC.Models.TbSalesInvoice", "Invoice")
@@ -1295,29 +1283,9 @@ namespace LapShop.MVC.Migrations
                         .IsRequired();
                 });
 
-            modelBuilder.Entity("TbCustomerItem", b =>
-                {
-                    b.HasOne("LapShop.MVC.Models.TbCustomer", null)
-                        .WithMany()
-                        .HasForeignKey("CustomerId")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired();
-
-                    b.HasOne("LapShop.MVC.Models.TbItem", null)
-                        .WithMany()
-                        .HasForeignKey("ItemId")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired();
-                });
-
             modelBuilder.Entity("LapShop.MVC.Models.TbCategory", b =>
                 {
                     b.Navigation("TbItems");
-                });
-
-            modelBuilder.Entity("LapShop.MVC.Models.TbCustomer", b =>
-                {
-                    b.Navigation("TbBusinessInfo");
                 });
 
             modelBuilder.Entity("LapShop.MVC.Models.TbItem", b =>
@@ -1329,6 +1297,8 @@ namespace LapShop.MVC.Migrations
                     b.Navigation("TbPurchaseInvoiceItems");
 
                     b.Navigation("TbSalesInvoiceItems");
+
+                    b.Navigation("Users");
                 });
 
             modelBuilder.Entity("LapShop.MVC.Models.TbItemType", b =>

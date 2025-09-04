@@ -13,7 +13,7 @@ public partial class TbBusinessInfo
 
     public decimal Budget { get; set; }
 
-    public int CutomerId { get; set; }
-
-    public virtual TbCustomer Cutomer { get; set; } = null!;
+    public string UserId { get; set; }
+    
+    public virtual ApplicationUser User { get; set; } = null!;
 }

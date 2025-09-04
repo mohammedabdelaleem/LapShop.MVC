@@ -15,7 +15,6 @@ public partial class TbSalesInvoice
 
     public string? Notes { get; set; }
 
-    public int CustomerId { get; set; }
 
     public string CreatedBy { get; set; } = null!;
 
@@ -26,6 +25,7 @@ public partial class TbSalesInvoice
     public string? UpdatedBy { get; set; }
 
     public DateTime? UpdatedDate { get; set; }
-
-    public virtual ICollection<TbSalesInvoiceItem> TbSalesInvoiceItems { get; set; } = new List<TbSalesInvoiceItem>();
+	public string UserId { get; set; }
+    public virtual ApplicationUser User { get; set; }
+	public virtual ICollection<TbSalesInvoiceItem> TbSalesInvoiceItems { get; set; } = new List<TbSalesInvoiceItem>();
 }

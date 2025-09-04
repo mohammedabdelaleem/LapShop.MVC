@@ -39,29 +39,13 @@ public class OrderController(
 	}
 
 
-	public IActionResult MyOrders()
-	{
-		return View();
-	}
-
-
-	[Authorize]
-	public async Task<IActionResult> OrderSuccess(CancellationToken cancellationToken = default)
-	{
-		var cart = _cartService.Get();
-		await _cartService.SaveOrderAsync(cart, cancellationToken);
-
-		// todo: handle response
-		OrderResponse orderResponse = new OrderResponse(new Random().Next(), DateTime.UtcNow, cart.Total);
-
-		return View(orderResponse);
-	}
+	
 
 	[HttpPost]
 	[ValidateAntiForgeryToken] /* jQuery AJAX call must also include the Anti-Forgery Token, otherwise MVC will reject the request with a 400 Bad Request.*/
-	public IActionResult UpdateQty(int itemId,int quantity, CancellationToken cancellationToken = default)
+	public IActionResult UpdateQty(int itemId, int quantity, CancellationToken cancellationToken = default)
 	{
-		if(quantity <= 0)
+		if (quantity <= 0)
 		{
 			_cartService.Delete(itemId);
 
@@ -76,11 +60,32 @@ public class OrderController(
 
 	// : remove from cart
 	[HttpPost]
-	[ValidateAntiForgeryToken]	
-	public IActionResult Delete(int itemId) {
+	[ValidateAntiForgeryToken]
+	public IActionResult Delete(int itemId)
+	{
 
 		var deleted = _cartService.Delete(itemId);
-		return Json(new { success = true ,redirectUrl = Url.Action("Cart", "Order") });
+		return Json(new { success = true, redirectUrl = Url.Action("Cart", "Order") });
+	}
+
+
+	[Authorize]
+	public async Task<IActionResult> OrderSuccess(CancellationToken cancellationToken = default)
+	{
+		var cart = _cartService.Get();
+		await _cartService.SaveOrderAsync(cart,this.User.GetUserId(), cancellationToken);
+
+		// todo: after making order we need to clear the cart
+		// todo: handle response
+		OrderResponse orderResponse = new OrderResponse(new Random().Next(), DateTime.UtcNow, cart.Total);
+
+		return View(orderResponse);
+	}
+
+
+	public IActionResult MyOrders()
+	{
+		return View();
 	}
 
 
