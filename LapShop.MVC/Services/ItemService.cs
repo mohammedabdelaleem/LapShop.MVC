@@ -28,20 +28,45 @@ public class ItemService(AppDBContext context) : IItemService
 				.ToListAsync(cancellationToken);
 	}
 
-	public async Task<List<ItemResponse>> GetRelatedItems(int itemId, int size = 10, CancellationToken cancellationToken = default)
+	public async Task<List<ItemResponse>> GetRelatedItems(
+	int itemId,
+	int priceRangeMin = 100,
+	int priceRangeMax = 500,
+	int size = 10,
+	CancellationToken cancellationToken = default)
 	{
 		var item = await GetAsync(itemId, cancellationToken);
+		if (item == null) return [];
+
+		// Define dynamic price range based on current item's price
+		var minPrice = (int)item.SalesPrice - priceRangeMin;
+		var maxPrice = (int)item.SalesPrice + priceRangeMax;
 
 		return await _context.VwItems
-			.Where(x=>
-						(x.SalesPrice >= item!.SalesPrice-100 && x.SalesPrice <= item.SalesPrice + 100) 
-						&& 
-						 x.CurrentState ==1		
-				  )
+			.Where(x =>
+				x.SalesPrice >= minPrice &&
+				x.SalesPrice <= maxPrice &&
+				x.Id != itemId &&
+				x.CategoryId == item.CategoryId &&
+				x.CurrentState == 1
+			)
+			.OrderBy(x => Guid.NewGuid()) // randomize related items
 			.ProjectToType<ItemResponse>()
 			.Take(size)
 			.ToListAsync(cancellationToken);
 	}
+
+	public async Task<List<ItemResponse>> GetLatestItems(
+		int size=15,
+		CancellationToken cancellationToken = default)
+				=> await _context.VwItems
+						.Where(x => x.CurrentState == 1) 
+						.OrderByDescending(x => x.CreatedDate)
+						.Take(size)
+						.ProjectToType<ItemResponse>()
+						.ToListAsync(cancellationToken);
+	
+
 	public async Task<ItemResponse?> GetItemResponseAsync(int id, CancellationToken cancellationToken = default)
 		=> await _context.VwItems
 		.Where(x => x.Id == id && x.CurrentState != 0)
