@@ -20,7 +20,7 @@ public class ItemTypeService(AppDBContext context) : IItemTypeService
 			=> await _context.TbItemTypes.Where(x => x.CurrentState != 0).ToListAsync(cancellationToken);
 
 	public async Task<TbItemType> GetAsync(int id, CancellationToken cancellationToken = default) 
-			=> await _context.TbItemTypes.SingleOrDefaultAsync(x => x.ItemTypeId == id && x.CurrentState != 0, cancellationToken);
+			=> await _context.TbItemTypes.SingleOrDefaultAsync(x => x.Id == id && x.CurrentState != 0, cancellationToken);
 
 	public async Task AddAsync(TbItemType itemType, CancellationToken cancellationToken)
 	{
@@ -34,7 +34,7 @@ public class ItemTypeService(AppDBContext context) : IItemTypeService
 
 	public async Task<bool> UpdateAsync(int itemTypeId, TbItemType updatedCategory, CancellationToken cancellationToken)
 	{
-		if (itemTypeId != updatedCategory.ItemTypeId || updatedCategory == null)
+		if (itemTypeId != updatedCategory.Id || updatedCategory == null)
 			return false;
 
 		var itemTypeDB = await GetAsync(itemTypeId, cancellationToken);

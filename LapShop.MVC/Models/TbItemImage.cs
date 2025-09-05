@@ -5,7 +5,7 @@ namespace LapShop.MVC.Models;
 
 public partial class TbItemImage
 {
-    public int ImageId { get; set; }
+    public int Id { get; set; }
 
     public string ImageName { get; set; } = null!;
 

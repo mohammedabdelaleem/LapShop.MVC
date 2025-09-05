@@ -20,7 +20,7 @@ public class OsService(AppDBContext context) : IOsService
 			=> await _context.TbOs.Where(x => x.CurrentState != 0).ToListAsync(cancellationToken);
 
 	public async Task<TbO> GetAsync(int id, CancellationToken cancellationToken = default)
-			=> await _context.TbOs.SingleOrDefaultAsync(x => x.OsId == id && x.CurrentState != 0, cancellationToken);
+			=> await _context.TbOs.SingleOrDefaultAsync(x => x.Id == id && x.CurrentState != 0, cancellationToken);
 
 	public async Task AddAsync(TbO os, CancellationToken cancellationToken)
 	{
@@ -34,7 +34,7 @@ public class OsService(AppDBContext context) : IOsService
 
 	public async Task<bool> UpdateAsync(int osId, TbO updatedCategory, CancellationToken cancellationToken)
 	{
-		if (osId != updatedCategory.OsId || updatedCategory == null)
+		if (osId != updatedCategory.Id || updatedCategory == null)
 			return false;
 
 		var osDB = await GetAsync(osId, cancellationToken);

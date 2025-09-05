@@ -5,7 +5,7 @@ namespace LapShop.MVC.Models;
 
 public partial class TbO
 {
-    public int OsId { get; set; }
+    public int Id { get; set; }
 
     public string OsName { get; set; } = null!;
 

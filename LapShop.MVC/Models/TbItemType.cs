@@ -5,7 +5,7 @@ namespace LapShop.MVC.Models;
 
 public partial class TbItemType
 {
-    public int ItemTypeId { get; set; }
+    public int Id { get; set; }
 
     public string ItemTypeName { get; set; } = null!;
 

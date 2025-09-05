@@ -1,5 +1,7 @@
 ﻿namespace LapShop.MVC.Services;
 
+// cart is temporarly 
+// when user make an order we grap the cart item from temp(cart) to DB (persistant: Order == SalesInvoice) Table
 public class CartService(
 	IHttpContextAccessor httpContextAccessor,
 	IItemService itemService,
@@ -81,7 +83,9 @@ public class CartService(
 		return true;
 	}
 
-	public async Task<int> SaveOrderAsync(ShoppingCart? cart, string userId, CancellationToken cancellationToken = default)
+
+	// when saving an order we need address, username , phone,..
+	public async Task<int> SaveOrderAsync(ShoppingCart? cart, OrderVm model, string userId, CancellationToken cancellationToken = default)
 	{
 		try
 		{
@@ -105,17 +109,22 @@ public class CartService(
 				CreatedDate = DateTime.UtcNow,
 				CreatedBy = _httpContextAccessor.HttpContext?.User.GetUserId()!,
 				UserId = userId,
-				DelivryDate = DateTime.UtcNow.AddDays(5),				
+				InvoiceDate = DateTime.UtcNow,
+				DelivryDate = DateTime.UtcNow.AddDays(5),		//////
+				Address = model.Address,
+				Phone = model.Phone,
+				Notes = model.Notes,
+				UserName = model.CustomerName,
 
 				//TbSalesInvoiceItems = lstInvoiceItems, // when adding sales invoice it will adding this list , but this ok when adding new invoice but what if we need to update [comparing 2 lists]
 			};
 
-			await _salesInvoiceService.Save(salesInvoiceObj, lstInvoiceItems, true, _httpContextAccessor.HttpContext?.User.GetUserId(), cancellationToken);
+			await _salesInvoiceService.SaveAsync(salesInvoiceObj, lstInvoiceItems, true, userId, cancellationToken);
 
 			
 			// clear cart after ckecking out the order 
 			ClearCart(userId);
-			return salesInvoiceObj.InvoiceId;
+			return salesInvoiceObj.Id;
 		}
 		catch (Exception e)
 		{
@@ -183,7 +192,7 @@ public class CartService(
 			JsonConvert.SerializeObject(cart),
 			new CookieOptions
 			{
-				Expires = DateTimeOffset.Now.AddDays(7),
+				Expires = DateTimeOffset.Now.AddDays(10),
 				HttpOnly = true, // optional for added security
 				Secure = true // optional if you use HTTPS
 			});

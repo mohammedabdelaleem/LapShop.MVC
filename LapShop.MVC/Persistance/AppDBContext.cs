@@ -84,7 +84,7 @@ public partial class AppDBContext : IdentityDbContext<ApplicationUser>
     
         modelBuilder.Entity<TbBusinessInfo>(entity =>
         {
-            entity.HasKey(e => e.BusinessInfoId);
+            entity.HasKey(e => e.Id);
 
            entity.ToTable("TbBusinessInfo");
 
@@ -98,7 +98,7 @@ public partial class AppDBContext : IdentityDbContext<ApplicationUser>
 
         modelBuilder.Entity<TbCashTransacion>(entity =>
         {
-            entity.HasKey(e => e.CashTransactionId);
+            entity.HasKey(e => e.Id);
 
             entity.ToTable("TbCashTransacion");
 
@@ -108,7 +108,7 @@ public partial class AppDBContext : IdentityDbContext<ApplicationUser>
 
         modelBuilder.Entity<TbCategory>(entity =>
         {
-            entity.HasKey(e => e.CategoryId);
+            entity.HasKey(e => e.Id);
 
             entity.Property(e => e.CategoryName).HasMaxLength(100);
             entity.Property(e => e.CreatedBy).HasDefaultValue("");
@@ -124,7 +124,7 @@ public partial class AppDBContext : IdentityDbContext<ApplicationUser>
 
         modelBuilder.Entity<TbItem>(entity =>
         {
-            entity.HasKey(e => e.ItemId);
+            entity.HasKey(e => e.Id);
 
             entity.HasIndex(e => e.ItemTypeId, "IX_TbItems_ItemTypeId");
 
@@ -167,7 +167,7 @@ public partial class AppDBContext : IdentityDbContext<ApplicationUser>
 
         modelBuilder.Entity<TbItemDiscount>(entity =>
         {
-            entity.HasKey(e => e.ItemDiscountId);
+            entity.HasKey(e => e.Id);
 
             entity.ToTable("TbItemDiscount");
 
@@ -183,7 +183,7 @@ public partial class AppDBContext : IdentityDbContext<ApplicationUser>
 
         modelBuilder.Entity<TbItemImage>(entity =>
         {
-            entity.HasKey(e => e.ImageId);
+            entity.HasKey(e => e.Id);
 
             entity.Property(e => e.ImageName).HasMaxLength(200);
 
@@ -195,14 +195,14 @@ public partial class AppDBContext : IdentityDbContext<ApplicationUser>
 
         modelBuilder.Entity<TbItemType>(entity =>
         {
-            entity.HasKey(e => e.ItemTypeId);
+            entity.HasKey(e => e.Id);
 
             entity.Property(e => e.ItemTypeName).HasMaxLength(100);
         });
 
         modelBuilder.Entity<TbO>(entity =>
         {
-            entity.HasKey(e => e.OsId);
+            entity.HasKey(e => e.Id);
 
             entity.Property(e => e.OsName).HasMaxLength(100);
         });
@@ -225,7 +225,7 @@ public partial class AppDBContext : IdentityDbContext<ApplicationUser>
 
 		modelBuilder.Entity<TbPurchaseInvoice>(entity =>
         {
-            entity.HasKey(e => e.InvoiceId);
+            entity.HasKey(e => e.Id);
 
             entity.Property(e => e.InvoiceDate)
                 .HasDefaultValueSql("(getdate())")
@@ -239,9 +239,9 @@ public partial class AppDBContext : IdentityDbContext<ApplicationUser>
 
         modelBuilder.Entity<TbPurchaseInvoiceItem>(entity =>
         {
-            entity.HasKey(e => e.InvoiceItemId);
+            entity.HasKey(e => e.Id);
 
-            entity.Property(e => e.InvoiceItemId).ValueGeneratedNever();
+            entity.Property(e => e.Id).ValueGeneratedNever();
             entity.Property(e => e.InvoicePrice).HasColumnType("decimal(8, 4)");
             entity.Property(e => e.Qty).HasDefaultValue(1.0);
 
@@ -258,7 +258,7 @@ public partial class AppDBContext : IdentityDbContext<ApplicationUser>
 
         modelBuilder.Entity<TbSalesInvoice>(entity =>
         {
-            entity.HasKey(e => e.InvoiceId);
+            entity.HasKey(e => e.Id);
 
             entity.Property(e => e.CreatedBy).HasDefaultValue("");
             entity.Property(e => e.DelivryDate).HasColumnType("datetime");
@@ -269,7 +269,7 @@ public partial class AppDBContext : IdentityDbContext<ApplicationUser>
 
         modelBuilder.Entity<TbSalesInvoiceItem>(entity =>
         {
-            entity.HasKey(e => e.InvoiceItemId);
+            entity.HasKey(e => e.Id);
 
             entity.Property(e => e.InvoicePrice).HasColumnType("decimal(8, 2)");
             entity.Property(e => e.Qty).HasDefaultValue(1.0);
@@ -287,7 +287,7 @@ public partial class AppDBContext : IdentityDbContext<ApplicationUser>
 
         modelBuilder.Entity<TbSlider>(entity =>
         {
-            entity.HasKey(e => e.SliderId);
+            entity.HasKey(e => e.Id);
 
             entity.ToTable("TbSlider");
 
@@ -298,7 +298,7 @@ public partial class AppDBContext : IdentityDbContext<ApplicationUser>
 
         modelBuilder.Entity<TbSupplier>(entity =>
         {
-            entity.HasKey(e => e.SupplierId).HasName("PK_TbSupplier");
+            entity.HasKey(e => e.Id).HasName("PK_TbSupplier");
 
             entity.Property(e => e.SupplierName).HasMaxLength(100);
         });

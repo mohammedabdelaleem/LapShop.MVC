@@ -34,7 +34,7 @@ public class ItemImagesService(
 
 			await _context.AddAsync(itemImage, cancellationToken);
 			await _context.SaveChangesAsync(cancellationToken);
-			return itemImage.ImageId;
+			return itemImage.Id;
 		}
 		catch (Exception e)
 		{
@@ -78,10 +78,10 @@ public class ItemImagesService(
 			.ToListAsync(cancellationToken);
 
 		foreach (var img in images)
-			img.IsDefault = img.ImageId == imageId;
+			img.IsDefault = img.Id == imageId;
 
 		// update Item's main image in one go
-		await _itemService.UpdateItemMainImageNameAsync(itemId, images.First(i => i.ImageId == imageId).ImageName, cancellationToken);
+		await _itemService.UpdateItemMainImageNameAsync(itemId, images.First(i => i.Id == imageId).ImageName, cancellationToken);
 
 		await _context.SaveChangesAsync(cancellationToken);
 		return true;
@@ -92,7 +92,7 @@ public class ItemImagesService(
 	{
 		//  Find the image
 		var img = await _context.TbItemImages
-			.Where(x => x.ImageId == imageId)
+			.Where(x => x.Id == imageId)
 			.SingleOrDefaultAsync(cancellationToken);
 
 		if (img == null)

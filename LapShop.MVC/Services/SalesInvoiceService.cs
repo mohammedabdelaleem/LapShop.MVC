@@ -13,7 +13,7 @@ public class SalesInvoiceService(AppDBContext context ,
 
 	public  async Task<List<VwSalesInvoice>> GetAll(CancellationToken cancellationToken=default)=>await _context.VwSalesInvoices.ToListAsync(cancellationToken);
 
-	public async Task<TbSalesInvoice?> Get(int id, CancellationToken cancellationToken = default)=> await _context.TbSalesInvoices.Where(x => x.InvoiceId == id).SingleOrDefaultAsync(cancellationToken);
+	public async Task<TbSalesInvoice?> Get(int id, CancellationToken cancellationToken = default)=> await _context.TbSalesInvoices.Where(x => x.Id == id).SingleOrDefaultAsync(cancellationToken);
 
 	public async Task<bool> Delete(int id, CancellationToken cancellationToken = default)
 	{
@@ -29,7 +29,7 @@ public class SalesInvoiceService(AppDBContext context ,
 
 	}
 
-	public async Task<bool> Save(
+	public async Task<bool> SaveAsync(
 		TbSalesInvoice salesInvoiceObj,
 		List<TbSalesInvoiceItem> lstSalesInvoiceItems,
 		bool isNew,
@@ -63,7 +63,7 @@ public class SalesInvoiceService(AppDBContext context ,
 
 			await _context.SaveChangesAsync(cancellationToken);
 
-			await _salesInvoiceItemsService.Save(lstSalesInvoiceItems, salesInvoiceObj.InvoiceId, true, cancellationToken);
+			await _salesInvoiceItemsService.SaveAsync(lstSalesInvoiceItems, salesInvoiceObj.Id, true, cancellationToken);
 
 			await transaction.CommitAsync(cancellationToken);
 
@@ -99,7 +99,7 @@ public class SalesInvoiceService(AppDBContext context ,
 		return await _context.TbSalesInvoices
 			.Include(i => i.TbSalesInvoiceItems)
 			.ThenInclude(item => item.Item) // include navigation if you have it
-			.FirstOrDefaultAsync(i => i.InvoiceId == id, cancellationToken);
+			.FirstOrDefaultAsync(i => i.Id == id, cancellationToken);
 	}
 
 

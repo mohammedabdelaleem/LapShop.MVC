@@ -85,7 +85,7 @@ public class ItemController(
 		}
 
 
-		if (item.ItemId == 0)
+		if (item.Id == 0)
 		{
 			if (file != null)
 			{
@@ -107,16 +107,16 @@ public class ItemController(
 			}
 			else
 			{
-				item.ImageName = await _itemService.GetImageFileAsync(item.ItemId, cancellationToken);
+				item.ImageName = await _itemService.GetImageFileAsync(item.Id, cancellationToken);
 			}
 
-			await _itemService.UpdateAsync(item.ItemId, item, cancellationToken);
+			await _itemService.UpdateAsync(item.Id, item, cancellationToken);
 		}
 
 		// add image to TbItemImage 
 		//// set Default Image 
-		int imageId =  await _itemImagesService.SaveAsync(item.ItemId, item.ImageName, cancellationToken);
-		await _itemImagesService.SetDefaultAsync(imageId, item.ItemId, cancellationToken);
+		int imageId =  await _itemImagesService.SaveAsync(item.Id, item.ImageName, cancellationToken);
+		await _itemImagesService.SetDefaultAsync(imageId, item.Id, cancellationToken);
 
 		return RedirectToAction(nameof(List));
 

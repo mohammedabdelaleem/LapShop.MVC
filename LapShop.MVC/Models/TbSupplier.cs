@@ -5,7 +5,7 @@ namespace LapShop.MVC.Models;
 
 public partial class TbSupplier
 {
-    public int SupplierId { get; set; }
+    public int Id { get; set; }
 
     public string SupplierName { get; set; } = null!;
 

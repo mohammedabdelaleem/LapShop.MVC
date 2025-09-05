@@ -35,7 +35,7 @@ public class SliderController(
 			return View(nameof(Edit), item);
 
 
-		if(item.SliderId == 0)
+		if(item.Id == 0)
 		{
 			if (file != null)
 			{
@@ -56,10 +56,10 @@ public class SliderController(
 			}
 			else
 			{
-				item.ImageName = await _sliderService.GetImageFileAsync(item.SliderId, cancellationToken);
+				item.ImageName = await _sliderService.GetImageFileAsync(item.Id, cancellationToken);
 			}
 
-			await _sliderService.UpdateAsync(item.SliderId ,item, cancellationToken);
+			await _sliderService.UpdateAsync(item.Id ,item, cancellationToken);
 		}
 
 		return RedirectToAction(nameof(List));

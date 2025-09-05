@@ -5,7 +5,7 @@ namespace LapShop.MVC.Models;
 
 public partial class TbCashTransacion
 {
-    public int CashTransactionId { get; set; }
+    public int Id { get; set; }
 
     public int CustomerId { get; set; }
 

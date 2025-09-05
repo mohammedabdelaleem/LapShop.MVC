@@ -15,7 +15,7 @@ public class SliderService(AppDBContext context) : ISliderService
 			=> await _context.TbSliders.Where(x => x.CurrentState != 0).ToListAsync(cancellationToken);
 
 	public async Task<TbSlider?> GetAsync(int id, CancellationToken cancellationToken = default) 
-			=> await _context.TbSliders.SingleOrDefaultAsync(x => x.SliderId == id && x.CurrentState != 0, cancellationToken);
+			=> await _context.TbSliders.SingleOrDefaultAsync(x => x.Id == id && x.CurrentState != 0, cancellationToken);
 
 	public async Task AddAsync(TbSlider slider, CancellationToken cancellationToken)
 	{
@@ -29,7 +29,7 @@ public class SliderService(AppDBContext context) : ISliderService
 
 	public async Task<bool> UpdateAsync(int sliderId, TbSlider updatedSlider, CancellationToken cancellationToken)
 	{
-		if (sliderId != updatedSlider.SliderId || updatedSlider == null)
+		if (sliderId != updatedSlider.Id || updatedSlider == null)
 			return false;
 
 		var sliderDB = await GetAsync(sliderId, cancellationToken);

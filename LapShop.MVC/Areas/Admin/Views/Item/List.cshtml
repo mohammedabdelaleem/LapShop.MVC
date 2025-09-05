@@ -27,7 +27,7 @@
                         <div class="form-group col-md-6 mb-3">
                             <label for="categorySelect" class="form-label">Filter by Category:</label>
                             <select id="categorySelect" class="form-control"
-                                    asp-items="@(new SelectList(ViewBag.Categories, "CategoryId", "CategoryName", ViewBag.SelectedCategoryId ?? "0"))"
+                                    asp-items="@(new SelectList(ViewBag.Categories, "Id", "CategoryName", ViewBag.SelectedCategoryId ?? "0"))"
                                     onchange="Search()">
                                 <option  selected value="0">-- All --</option>
                             </select>
@@ -36,7 +36,7 @@
                         <div class="form-group col-md-6 mb-3">
                             <label for="typeSelect" class="form-label">Filter by Item Type:</label>
                             <select id="typeSelect" class="form-control"
-                                    asp-items="@(new SelectList(ViewBag.ItemTypes, "ItemTypeId", "ItemTypeName", ViewBag.SelectedItemTypeId ?? "0"))"
+                                    asp-items="@(new SelectList(ViewBag.ItemTypes, "Id", "ItemTypeName", ViewBag.SelectedItemTypeId ?? "0"))"
                                     onchange="Search()">
                                 <option selected value="0">-- All --</option>
                             </select>
@@ -74,16 +74,16 @@
                                     <td>@item.SalesPrice</td>
                                     <td>
 
-                                        <a asp-controller="ItemImages" asp-action="List" asp-route-ItemId="@item.ItemId"
+                                        <a asp-controller="ItemImages" asp-action="List" asp-route-ItemId="@item.Id"
                                            class="btn btn-warning btn-sm">@ResAdmin.lblImages</a>
 
-                                        <a asp-controller="Item" asp-action="Details" asp-route-id="@item.ItemId" asp-area=""
+                                        <a asp-controller="Item" asp-action="Details" asp-route-id="@item.Id" asp-area=""
                                            class="btn btn-primary btn-sm">@ResGeneral.lblDetails</a>
 
-                                        <a asp-controller="Item" asp-action="Edit" asp-route-id="@item.ItemId"
+                                        <a asp-controller="Item" asp-action="Edit" asp-route-id="@item.Id"
                                            class="btn btn-info btn-sm">@ResGeneral.lblEdit</a>
 
-                                        <a asp-controller="Item" asp-action="Delete" asp-route-id="@item.ItemId"
+                                        <a asp-controller="Item" asp-action="Delete" asp-route-id="@item.Id"
                                            class="btn btn-danger btn-sm"
                                            onclick="return confirm('Are you sure?');">@ResGeneral.lblDelete</a>
                                     </td>

@@ -6,7 +6,7 @@ namespace LapShop.MVC.Models;
 public partial class TbItem
 {
 	[ValidateNever]
-	public int ItemId { get; set; }
+	public int Id { get; set; }
 
 
 	[Required(ErrorMessage = "Item name is required.")]

@@ -49,7 +49,7 @@ public class CategoryController(
 			return View(nameof(Edit), category);
 		}
 
-		if (category.CategoryId == 0)
+		if (category.Id == 0)
 		{
 			//add new 
 
@@ -74,9 +74,9 @@ public class CategoryController(
 			}
 			else
 			{
-				category.ImageName = await _categoryService.GetImageFileAsync(category.CategoryId, cancellationToken);
+				category.ImageName = await _categoryService.GetImageFileAsync(category.Id, cancellationToken);
 			}
-			await _categoryService.UpdateAsync(category.CategoryId, category, cancellationToken);
+			await _categoryService.UpdateAsync(category.Id, category, cancellationToken);
 		}
 
 		return RedirectToAction(nameof(List));

@@ -79,7 +79,7 @@ namespace LapShop.MVC.Migrations
                     b.Property<string>("SecurityStamp")
                         .HasColumnType("nvarchar(max)");
 
-                    b.Property<int?>("TbItemItemId")
+                    b.Property<int?>("TbItemId")
                         .HasColumnType("int");
 
                     b.Property<bool>("TwoFactorEnabled")
@@ -99,7 +99,7 @@ namespace LapShop.MVC.Migrations
                         .HasDatabaseName("UserNameIndex")
                         .HasFilter("[NormalizedUserName] IS NOT NULL");
 
-                    b.HasIndex("TbItemItemId");
+                    b.HasIndex("TbItemId");
 
                     b.ToTable("AspNetUsers", (string)null);
 
@@ -127,11 +127,11 @@ namespace LapShop.MVC.Migrations
 
             modelBuilder.Entity("LapShop.MVC.Models.TbBusinessInfo", b =>
                 {
-                    b.Property<int>("BusinessInfoId")
+                    b.Property<int>("Id")
                         .ValueGeneratedOnAdd()
                         .HasColumnType("int");
 
-                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("BusinessInfoId"));
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
 
                     b.Property<decimal>("Budget")
                         .HasColumnType("decimal(8, 2)");
@@ -146,7 +146,7 @@ namespace LapShop.MVC.Migrations
                     b.Property<string>("UserId")
                         .HasColumnType("nvarchar(450)");
 
-                    b.HasKey("BusinessInfoId");
+                    b.HasKey("Id");
 
                     b.HasIndex("UserId");
 
@@ -155,11 +155,11 @@ namespace LapShop.MVC.Migrations
 
             modelBuilder.Entity("LapShop.MVC.Models.TbCashTransacion", b =>
                 {
-                    b.Property<int>("CashTransactionId")
+                    b.Property<int>("Id")
                         .ValueGeneratedOnAdd()
                         .HasColumnType("int");
 
-                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("CashTransactionId"));
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
 
                     b.Property<DateTime>("CashDate")
                         .HasColumnType("datetime");
@@ -170,18 +170,18 @@ namespace LapShop.MVC.Migrations
                     b.Property<int>("CustomerId")
                         .HasColumnType("int");
 
-                    b.HasKey("CashTransactionId");
+                    b.HasKey("Id");
 
                     b.ToTable("TbCashTransacion", (string)null);
                 });
 
             modelBuilder.Entity("LapShop.MVC.Models.TbCategory", b =>
                 {
-                    b.Property<int>("CategoryId")
+                    b.Property<int>("Id")
                         .ValueGeneratedOnAdd()
                         .HasColumnType("int");
 
-                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("CategoryId"));
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
 
                     b.Property<string>("CategoryName")
                         .IsRequired()
@@ -213,18 +213,18 @@ namespace LapShop.MVC.Migrations
                     b.Property<DateTime?>("UpdatedDate")
                         .HasColumnType("datetime2");
 
-                    b.HasKey("CategoryId");
+                    b.HasKey("Id");
 
                     b.ToTable("TbCategories");
                 });
 
             modelBuilder.Entity("LapShop.MVC.Models.TbItem", b =>
                 {
-                    b.Property<int>("ItemId")
+                    b.Property<int>("Id")
                         .ValueGeneratedOnAdd()
                         .HasColumnType("int");
 
-                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("ItemId"));
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
 
                     b.Property<int>("CategoryId")
                         .HasColumnType("int");
@@ -305,7 +305,7 @@ namespace LapShop.MVC.Migrations
                         .HasMaxLength(50)
                         .HasColumnType("nvarchar(50)");
 
-                    b.HasKey("ItemId");
+                    b.HasKey("Id");
 
                     b.HasIndex("CategoryId");
 
@@ -318,11 +318,11 @@ namespace LapShop.MVC.Migrations
 
             modelBuilder.Entity("LapShop.MVC.Models.TbItemDiscount", b =>
                 {
-                    b.Property<int>("ItemDiscountId")
+                    b.Property<int>("Id")
                         .ValueGeneratedOnAdd()
                         .HasColumnType("int");
 
-                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("ItemDiscountId"));
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
 
                     b.Property<decimal>("DiscountPercent")
                         .HasColumnType("decimal(18, 2)");
@@ -333,7 +333,7 @@ namespace LapShop.MVC.Migrations
                     b.Property<int>("ItemId")
                         .HasColumnType("int");
 
-                    b.HasKey("ItemDiscountId");
+                    b.HasKey("Id");
 
                     b.HasIndex(new[] { "ItemId" }, "IX_TbItemDiscount_ItemId");
 
@@ -342,11 +342,11 @@ namespace LapShop.MVC.Migrations
 
             modelBuilder.Entity("LapShop.MVC.Models.TbItemImage", b =>
                 {
-                    b.Property<int>("ImageId")
+                    b.Property<int>("Id")
                         .ValueGeneratedOnAdd()
                         .HasColumnType("int");
 
-                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("ImageId"));
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
 
                     b.Property<string>("ImageName")
                         .HasMaxLength(200)
@@ -358,7 +358,7 @@ namespace LapShop.MVC.Migrations
                     b.Property<int>("ItemId")
                         .HasColumnType("int");
 
-                    b.HasKey("ImageId");
+                    b.HasKey("Id");
 
                     b.HasIndex("ItemId");
 
@@ -367,11 +367,11 @@ namespace LapShop.MVC.Migrations
 
             modelBuilder.Entity("LapShop.MVC.Models.TbItemType", b =>
                 {
-                    b.Property<int>("ItemTypeId")
+                    b.Property<int>("Id")
                         .ValueGeneratedOnAdd()
                         .HasColumnType("int");
 
-                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("ItemTypeId"));
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
 
                     b.Property<string>("CreatedBy")
                         .HasColumnType("nvarchar(max)");
@@ -395,18 +395,18 @@ namespace LapShop.MVC.Migrations
                     b.Property<DateTime?>("UpdatedDate")
                         .HasColumnType("datetime2");
 
-                    b.HasKey("ItemTypeId");
+                    b.HasKey("Id");
 
                     b.ToTable("TbItemTypes");
                 });
 
             modelBuilder.Entity("LapShop.MVC.Models.TbO", b =>
                 {
-                    b.Property<int>("OsId")
+                    b.Property<int>("Id")
                         .ValueGeneratedOnAdd()
                         .HasColumnType("int");
 
-                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("OsId"));
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
 
                     b.Property<string>("CreatedBy")
                         .HasColumnType("nvarchar(max)");
@@ -433,7 +433,7 @@ namespace LapShop.MVC.Migrations
                     b.Property<DateTime?>("UpdatedDate")
                         .HasColumnType("datetime2");
 
-                    b.HasKey("OsId");
+                    b.HasKey("Id");
 
                     b.ToTable("TbOs");
                 });
@@ -486,11 +486,11 @@ namespace LapShop.MVC.Migrations
 
             modelBuilder.Entity("LapShop.MVC.Models.TbPurchaseInvoice", b =>
                 {
-                    b.Property<int>("InvoiceId")
+                    b.Property<int>("Id")
                         .ValueGeneratedOnAdd()
                         .HasColumnType("int");
 
-                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("InvoiceId"));
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
 
                     b.Property<DateTime>("InvoiceDate")
                         .ValueGeneratedOnAdd()
@@ -503,7 +503,7 @@ namespace LapShop.MVC.Migrations
                     b.Property<int>("SupplierId")
                         .HasColumnType("int");
 
-                    b.HasKey("InvoiceId");
+                    b.HasKey("Id");
 
                     b.HasIndex("SupplierId");
 
@@ -512,7 +512,7 @@ namespace LapShop.MVC.Migrations
 
             modelBuilder.Entity("LapShop.MVC.Models.TbPurchaseInvoiceItem", b =>
                 {
-                    b.Property<int>("InvoiceItemId")
+                    b.Property<int>("Id")
                         .HasColumnType("int");
 
                     b.Property<int>("InvoiceId")
@@ -532,7 +532,7 @@ namespace LapShop.MVC.Migrations
                         .HasColumnType("float")
                         .HasDefaultValue(1.0);
 
-                    b.HasKey("InvoiceItemId");
+                    b.HasKey("Id");
 
                     b.HasIndex("InvoiceId");
 
@@ -572,11 +572,11 @@ namespace LapShop.MVC.Migrations
 
             modelBuilder.Entity("LapShop.MVC.Models.TbSalesInvoice", b =>
                 {
-                    b.Property<int>("InvoiceId")
+                    b.Property<int>("Id")
                         .ValueGeneratedOnAdd()
                         .HasColumnType("int");
 
-                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("InvoiceId"));
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
 
                     b.Property<string>("Address")
                         .HasColumnType("nvarchar(max)");
@@ -624,7 +624,7 @@ namespace LapShop.MVC.Migrations
                     b.Property<string>("UserName")
                         .HasColumnType("nvarchar(max)");
 
-                    b.HasKey("InvoiceId");
+                    b.HasKey("Id");
 
                     b.HasIndex("UserId");
 
@@ -633,11 +633,11 @@ namespace LapShop.MVC.Migrations
 
             modelBuilder.Entity("LapShop.MVC.Models.TbSalesInvoiceItem", b =>
                 {
-                    b.Property<int>("InvoiceItemId")
+                    b.Property<int>("Id")
                         .ValueGeneratedOnAdd()
                         .HasColumnType("int");
 
-                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("InvoiceItemId"));
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
 
                     b.Property<int>("InvoiceId")
                         .HasColumnType("int");
@@ -659,7 +659,7 @@ namespace LapShop.MVC.Migrations
                     b.Property<decimal>("Total")
                         .HasColumnType("decimal(18,2)");
 
-                    b.HasKey("InvoiceItemId");
+                    b.HasKey("Id");
 
                     b.HasIndex("InvoiceId");
 
@@ -716,11 +716,11 @@ namespace LapShop.MVC.Migrations
 
             modelBuilder.Entity("LapShop.MVC.Models.TbSlider", b =>
                 {
-                    b.Property<int>("SliderId")
+                    b.Property<int>("Id")
                         .ValueGeneratedOnAdd()
                         .HasColumnType("int");
 
-                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("SliderId"));
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
 
                     b.Property<string>("CreatedBy")
                         .HasColumnType("nvarchar(max)");
@@ -750,24 +750,24 @@ namespace LapShop.MVC.Migrations
                     b.Property<DateTime?>("UpdatedDate")
                         .HasColumnType("datetime2");
 
-                    b.HasKey("SliderId");
+                    b.HasKey("Id");
 
                     b.ToTable("TbSlider", (string)null);
                 });
 
             modelBuilder.Entity("LapShop.MVC.Models.TbSupplier", b =>
                 {
-                    b.Property<int>("SupplierId")
+                    b.Property<int>("Id")
                         .ValueGeneratedOnAdd()
                         .HasColumnType("int");
 
-                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("SupplierId"));
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
 
                     b.Property<string>("SupplierName")
                         .HasMaxLength(100)
                         .HasColumnType("nvarchar(100)");
 
-                    b.HasKey("SupplierId")
+                    b.HasKey("Id")
                         .HasName("PK_TbSupplier");
 
                     b.ToTable("TbSuppliers");
@@ -1126,7 +1126,7 @@ namespace LapShop.MVC.Migrations
                 {
                     b.HasOne("LapShop.MVC.Models.TbItem", null)
                         .WithMany("Users")
-                        .HasForeignKey("TbItemItemId");
+                        .HasForeignKey("TbItemId");
                 });
 
             modelBuilder.Entity("LapShop.MVC.Models.TbBusinessInfo", b =>

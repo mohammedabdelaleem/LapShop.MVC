@@ -3,7 +3,7 @@
 
 public record ItemResponse
     (
-		int ItemId,
+		int Id,
 		string ItemName,
 		decimal PurchasePrice,
 		decimal SalesPrice,

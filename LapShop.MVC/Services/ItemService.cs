@@ -23,6 +23,7 @@ public class ItemService(AppDBContext context) : IItemService
 					)
 				.OrderByDescending(x=>x.CreatedDate)
 				.Take(size)
+				
 				.ProjectToType<ItemResponse>()
 				.ToListAsync(cancellationToken);
 	}
@@ -43,13 +44,13 @@ public class ItemService(AppDBContext context) : IItemService
 	}
 	public async Task<ItemResponse?> GetItemResponseAsync(int id, CancellationToken cancellationToken = default)
 		=> await _context.VwItems
-		.Where(x => x.ItemId == id && x.CurrentState != 0)
+		.Where(x => x.Id == id && x.CurrentState != 0)
 		.ProjectToType<ItemResponse>()
 		.FirstOrDefaultAsync(cancellationToken);
 
 	public async Task<TbItem?> GetAsync(int id, CancellationToken cancellationToken = default)
 		=> await _context.TbItems
-		.FirstOrDefaultAsync(x => x.ItemId == id && x.CurrentState != 0,cancellationToken);
+		.FirstOrDefaultAsync(x => x.Id == id && x.CurrentState != 0,cancellationToken);
 
 	public async Task AddAsync(TbItem item, CancellationToken cancellationToken)
 	{
@@ -63,7 +64,7 @@ public class ItemService(AppDBContext context) : IItemService
 
 	public async Task<bool> UpdateAsync(int itemId, TbItem updateditem, CancellationToken cancellationToken)
 	{
-		if (updateditem == null || itemId != updateditem.ItemId )
+		if (updateditem == null || itemId != updateditem.Id )
 			return false;
 
 		var itemDB = await GetAsync(itemId, cancellationToken);
@@ -86,7 +87,7 @@ public class ItemService(AppDBContext context) : IItemService
 	{
 		try
 		{
-			if (item.ItemId == 0)
+			if (item.Id == 0)
 			{
 				item.CurrentState = 1;
 				item.CreatedBy = userId;
@@ -96,7 +97,7 @@ public class ItemService(AppDBContext context) : IItemService
 			else
 			{
 			
-				if(await GetAsync(item.ItemId, cancellationToken) is not { } itemDB)
+				if(await GetAsync(item.Id, cancellationToken) is not { } itemDB)
 					return false;
 
 				item.Adapt(itemDB);

@@ -35,12 +35,12 @@
 					}
 					else
 					{
-						<form asp-action="SetDefault" asp-route-imageId="@img.ImageId" asp-route-itemId="@itemId" method="post" class="d-inline">
+						<form asp-action="SetDefault" asp-route-imageId="@img.Id" asp-route-itemId="@itemId" method="post" class="d-inline">
 							<button type="submit" class="btn btn-sm btn-outline-success">Set as Default</button>
 						</form>
 					}
 
-					<form asp-action="Delete" asp-route-imageId="@img.ImageId" asp-route-itemId="@itemId" method="post" class="d-inline">
+					<form asp-action="Delete" asp-route-imageId="@img.Id" asp-route-itemId="@itemId" method="post" class="d-inline">
 						<button type="submit" class="btn btn-sm btn-danger">Delete</button>
 					</form>
 				</div>

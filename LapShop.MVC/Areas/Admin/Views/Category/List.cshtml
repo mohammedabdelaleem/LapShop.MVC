@@ -45,11 +45,11 @@
                                             <td class="col-md-8">@cat.CategoryName</td>
                                             <td class="col-md-4" style="margin:0px;padding:0px;">
                                                 <a style="height:max-content"
-                                                   asp-controller="Category" asp-action="Edit" asp-route-id="@cat.CategoryId"
+                                                   asp-controller="Category" asp-action="Edit" asp-route-id="@cat.Id"
                                                    class="btn btn-info btn-fw">@ResGeneral.lblEdit</a>
 
 
-                                                <a asp-controller="Category" asp-action="Delete" asp-route-id="@cat.CategoryId"
+                                                <a asp-controller="Category" asp-action="Delete" asp-route-id="@cat.Id"
                                                    class="btn btn-danger btn-fw"
                                                    onclick="return confirm('Are you sure?');">@ResGeneral.lblDelete</a>
                                             </td>

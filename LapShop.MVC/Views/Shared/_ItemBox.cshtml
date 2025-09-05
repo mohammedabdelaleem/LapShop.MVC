@@ -2,14 +2,14 @@
 
 <div class="img-wrapper">
     <div class="front">
-        <a asp-controller="Item" asp-action="Details" asp-route-id="@Model.ItemId">
+        <a asp-controller="Item" asp-action="Details" asp-route-id="@Model.Id">
             <img src="~/Uploads/Items/@Model.ImageName"
                  class="img-fluid blur-up lazyload bg-img" alt="">
         </a>
     </div>
     <div class="cart-info cart-wrap">
         <a asp-controller="Order" asp-action="AddToCart"
-           asp-route-itemId="@Model.ItemId"
+           asp-route-itemId="@Model.Id"
            title="Add to Wishlist" tabindex="0">
             <i class="ti-heart"
                aria-hidden="true"></i>
@@ -23,7 +23,7 @@
         </a>
     </div>
     <a asp-controller="Order" asp-action="AddToCart"
-       asp-route-itemId="@Model.ItemId" class="add-button">
+       asp-route-itemId="@Model.Id" class="add-button">
         add to
         cart
     </a>

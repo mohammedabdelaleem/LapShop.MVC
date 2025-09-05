@@ -17,7 +17,7 @@
 
             <div class="row mb-3">
                 <div class="col-md-6">
-                    <p><strong>Invoice No:</strong> @Model.InvoiceId</p>
+                    <p><strong>Invoice No:</strong> @Model.Id</p>
                     <p><strong>Date:</strong> @Model.InvoiceDate.ToString("dd/MM/yyyy")</p>
                     <p><strong>Delivery Date:</strong> @Model.DelivryDate.ToString("dd/MM/yyyy")</p>
                 </div>
@@ -44,7 +44,7 @@
                             <td>@item.ItemId</td>
                             <td>@item.Qty</td>
                             <td>@item.InvoicePrice.ToString("C")</td>
-                            <td>@(item.Qty * item.InvoicePrice).ToString("C")</td>
+                            <td>@((item.Qty * item.InvoicePrice).ToString("C"))</td>
                         </tr>
                     }
                 </tbody>

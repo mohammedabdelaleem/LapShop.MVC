@@ -5,7 +5,7 @@ namespace LapShop.MVC.Models;
 
 public partial class TbBusinessInfo
 {
-    public int BusinessInfoId { get; set; }
+    public int Id { get; set; }
 
     public string? BusinessCardNumber { get; set; }
 

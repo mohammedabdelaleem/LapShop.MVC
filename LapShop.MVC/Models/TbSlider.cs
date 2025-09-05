@@ -7,7 +7,7 @@ namespace LapShop.MVC.Models;
 public partial class TbSlider
 {
 	[ValidateNever]
-    public int SliderId { get; set; }
+    public int Id { get; set; }
 
     public string? Title { get; set; }
 

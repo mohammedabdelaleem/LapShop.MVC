@@ -2,50 +2,67 @@
 using LapShop.MVC.Persistance;
 
 namespace LapShop.MVC.Services;
+// don't forget 
+	// order : sales Invoice
+	// order details : sales Invoice items
 
 public class SalesInvoiceItemsService(AppDBContext context) : ISalesInvoiceItemsService
 {
 	private readonly AppDBContext _context = context;
 
-	public async Task<List<TbSalesInvoiceItem>> GetSalesInvoiceId(int id, CancellationToken	cancellationToken=default)=>await _context.TbSalesInvoiceItems
-				.Where(x=>x.InvoiceId == id)
-				.ToListAsync(cancellationToken);
+	public async Task<List<TbSalesInvoiceItem>> GetSalesInvoiceItemsForSalesInvoiceId(int id, CancellationToken	cancellationToken=default)
+			=>await _context.TbSalesInvoiceItems
+						.Where(x=>x.InvoiceId == id)
+						.ToListAsync(cancellationToken);
+
 
 	// dealing With 2 Lists
-	public async Task<bool> Save(IList<TbSalesInvoiceItem> items, int salesInvoiceId, bool isNew, CancellationToken cancellationToken = default)
+	public async Task<bool> SaveAsync(IList<TbSalesInvoiceItem> items, int salesInvoiceId, bool isNew, CancellationToken cancellationToken = default)
 	{
 		// get those which sales invoice id = comming sales invoice 
 		List<TbSalesInvoiceItem> dbSalesInvoiceItems =
-			await GetSalesInvoiceId(items[0].InvoiceId);
+			await GetSalesInvoiceItemsForSalesInvoiceId(salesInvoiceId, cancellationToken);
 
 
 
-		foreach (var interfaceItems in items)
+		foreach (var newItem in items)
 		{
-			var dbObject = await _context.TbSalesInvoiceItems
-						   .Where(x => x.InvoiceItemId == interfaceItems.InvoiceItemId)
+			var existingItemDb = await _context.TbSalesInvoiceItems
+						   .Where(x => x.Id == newItem.Id)
 						   .FirstOrDefaultAsync(cancellationToken);
 
-			if (dbObject != null)
+			if (existingItemDb != null)
 			{
-				_context.Update(dbObject);
+				newItem.Adapt(existingItemDb);
+
+				// Make sure IDs are not overridden
+				existingItemDb.InvoiceId = salesInvoiceId;
+				//existingItemDb.Id = existingItemDb.Id; // keep primary key ====> mapster
+
+				//_context.Update(existingItemDb);
+				/*
+				 
+				    When you load an entity via EF Core (FirstOrDefaultAsync), it’s already being tracked.
+					After Adapt, EF knows it’s modified, so you don’t need to call _context.Update(existingItemDb).
+					⚠️ Calling Update can mark all properties as modified, even those that didn’t change.
+                    Remove it, unless you’re working with detached entities. 
+
+				 * */
 			}
 			else
 			{
-				interfaceItems.InvoiceId = salesInvoiceId;
-				_context.TbSalesInvoiceItems.Add(interfaceItems);
+				newItem.InvoiceId = salesInvoiceId;
+			await	_context.TbSalesInvoiceItems.AddAsync(newItem, cancellationToken);
 			}
 		}
 
 
-		foreach (var item in dbSalesInvoiceItems)
+		// Delete missing items
+		foreach (var dbItem in dbSalesInvoiceItems)
 		{
-			var interfaceObject = items.Where(x => x.InvoiceItemId == item.InvoiceItemId)
-										.FirstOrDefault();
-
-			if (interfaceObject == null)
+			if (!items.Any(x => x.Id == dbItem.Id))
 			{
-				_context.Remove(item);
+				_context.TbSalesInvoiceItems.Remove(dbItem);
 			}
 		}
 

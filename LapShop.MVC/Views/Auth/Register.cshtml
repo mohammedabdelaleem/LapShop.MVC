@@ -30,7 +30,7 @@
                 <div class="theme-card">
                     <form method="post" asp-controller="Auth" asp-action="Register"
                         class="theme-form">
-                        <div asp-validation-summary="All" class="text-danger"></div>
+                        <div asp-validation-summary="All" class="text-danger mb-3"></div>
 
                         <input name="returnUrl" value="@ViewBag.ReturnUrl" hidden />
 
@@ -49,28 +49,27 @@
                             </div>
                         </div>
                         <div class="form-row">
-                            <div class="col-md-6">
+                            <div class="col-md-4">
                                 <label asp-for="Email"></label>
                                 <input asp-for="Email" type="email" class="form-control" id="email" placeholder="Email" required>
                                 <span asp-validation-for="Email" class="text-danger"></span>
 
                             </div>
-                            <div class="col-md-6">
+                            <div class="col-md-4">
                                 <label asp-for="Password"></label>
                                 <input asp-for="Password" type="password" class="form-control" id="review"
                                        placeholder="Enter your password" required="">
                                 <span asp-validation-for="Password" class="text-danger"></span>
+                                </div>
+                                    <div class="col-md-4">
+                                        <label asp-for="Phone"></label>
+                                        <input asp-for="Phone" type="number" class="form-control" id="phone" placeholder="Enter Your Phone" required>
+                                        <span asp-validation-for="Phone" class="text-danger"></span>
+                                </div>
                             </div>
                             <button type="submit" class="btn btn-solid">create Account</button>
-                        </div>
 
-                        <div class="form-row">
-                            <div class="col-md-12">
-                                <label asp-for="Phone"></label>
-                                <input asp-for="Phone" type="number" class="form-control" id="phone" placeholder="Enter Your Phone" required>
-                                <span asp-validation-for="Phone" class="text-danger"></span>
-                            </div>
-                            </div>
+                       
                     </form>
                 </div>
             </div>

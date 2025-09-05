@@ -23,7 +23,10 @@
                     <textarea asp-for="Notes" class="form-control"></textarea>
                 </div>
 
-                <button type="submit" class="btn btn-success">Confirm Order</button>
+                <div class="row cart-buttons">
+                    <button type="submit" class="btn btn-success col-4">Confirm Order</button>
+                    <div class="col-6"><a asp-controller="Home" asp-action="Index" class="btn btn-solid">continue shopping</a></div>
+                </div>
             </form>
         </div>
 

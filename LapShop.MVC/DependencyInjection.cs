@@ -1,5 +1,7 @@
 ﻿using LapShop.MVC.Persistance;
+using MapsterMapper;
 using Microsoft.AspNetCore.Authentication.Cookies;
+using System.Reflection;
 
 namespace LapShop.MVC;
 
@@ -12,7 +14,8 @@ public static class DependencyInjection
 
 		services
 			.AddSessionConfig()
-			.AddDatabaseConfig(configuration);
+			.AddDatabaseConfig(configuration).
+			AddMappsterrConfig();
 
 		services.AddIdentity<ApplicationUser, ApplicationRole>()
 				.AddEntityFrameworkStores<AppDBContext>()
@@ -86,4 +89,13 @@ public static class DependencyInjection
 		return services;
 	}
 
+	private static IServiceCollection AddMappsterrConfig(this IServiceCollection services)
+	{
+		var mappingConfigurations = TypeAdapterConfig.GlobalSettings;
+		mappingConfigurations.Scan(Assembly.GetExecutingAssembly());
+
+		services.AddSingleton<IMapper>(new Mapper(mappingConfigurations));
+
+		return services;
+	}
 }

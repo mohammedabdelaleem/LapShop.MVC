@@ -5,7 +5,7 @@ namespace LapShop.MVC.Models;
 
 public partial class TbSalesInvoice
 {
-    public int InvoiceId { get; set; }
+    public int Id { get; set; }
 
     public DateTime InvoiceDate { get; set; }
 

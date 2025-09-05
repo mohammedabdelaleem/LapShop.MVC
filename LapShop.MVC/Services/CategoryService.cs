@@ -23,7 +23,7 @@ public class CategoryService(AppDBContext context) : ICategoryService
 			=> await _context.TbCategories.Where(x => x.CurrentState != 0).ToListAsync(cancellationToken);
 
 	public async Task<TbCategory> GetAsync(int id, CancellationToken cancellationToken = default) 
-		=> await _context.TbCategories.SingleOrDefaultAsync(x => x.CategoryId == id && x.CurrentState !=0, cancellationToken);
+		=> await _context.TbCategories.SingleOrDefaultAsync(x => x.Id == id && x.CurrentState !=0, cancellationToken);
 
 	public async Task AddAsync(TbCategory category, CancellationToken cancellationToken)
 	{
@@ -37,7 +37,7 @@ public class CategoryService(AppDBContext context) : ICategoryService
 
 	public async Task<bool> UpdateAsync(int categoryId, TbCategory updatedCategory, CancellationToken cancellationToken)
 	{
-		if (categoryId != updatedCategory.CategoryId || updatedCategory == null)
+		if (categoryId != updatedCategory.Id || updatedCategory == null)
 			return false;
 
 		var categoryDB = await GetAsync(categoryId, cancellationToken);

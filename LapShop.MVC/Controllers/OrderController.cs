@@ -88,62 +88,43 @@ public class OrderController(
 			return View("Checkout", model);
 		}
 
-		// 1. Build invoice object
-		var salesInvoiceObj = new TbSalesInvoice
-		{
-			InvoiceDate = DateTime.UtcNow,
-			DelivryDate = DateTime.UtcNow.AddDays(5),
-			Notes = model.Notes,
-			UserId = userId,
-			CreatedBy = userId,
-			CreatedDate = DateTime.UtcNow,
-			Address=model.Address,
-			Phone = model.Phone,
-			UserName = model.CustomerName
-		};
 
-		// 2. Build invoice items
-		var lstInvoiceItems = cart.Items.Select(i => new TbSalesInvoiceItem
-		{
-			ItemId = i.ItemId,
-			Qty = i.Quantity,
-			InvoicePrice = i.Price
-		}).ToList();
-
-		// 3. Save using your service
-		await _salesInvoiceService.Save(salesInvoiceObj, lstInvoiceItems, true, userId, cancellationToken);
+	int invoiceId = await _cartService.SaveOrderAsync(cart, model, userId, cancellationToken);
 
 		// 4. Clear cart
 		_cartService.ClearCart(userId);
 
 		// 5. Redirect to OrderSuccess with real invoice ID
-		return RedirectToAction("OrderSuccess", new { id = salesInvoiceObj.InvoiceId });
-	}
-
-	// Show blank order form (not from cart)
-	[HttpGet]
-	public IActionResult Create()
-	{
-		return View(new OrderVm());
-	}
-
-	// Handle form submit
-	[HttpPost]
-	public async Task<IActionResult> Create(OrderVm model, CancellationToken cancellationToken)
-	{
-		if (!ModelState.IsValid)
-			return View(model);
-
-		var userId = User.GetUserId();
-		var cart = _cartService.Get(userId);
-
-		// Save the order via cart service
-		var invoiceId = await _cartService.SaveOrderAsync(cart, userId, cancellationToken);
-
-		
-		// Redirect to success page
+		// Show success page with invoice details
 		return RedirectToAction("OrderSuccess", new { id = invoiceId });
 	}
+
+	#region create blank order : 
+	//// Show blank order form (not from cart)
+	//[HttpGet]
+	//public IActionResult Create()
+	//{
+	//	return View(new OrderVm());
+	//}
+
+	//[HttpPost]
+	//public async Task<IActionResult> Create(OrderVm model, CancellationToken cancellationToken)
+	//{
+	//	if (!ModelState.IsValid)
+	//		return View(model);
+
+	//	var userId = User.GetUserId();
+	//	var cart = _cartService.Get(userId);
+
+	//	// Save the order via cart service
+	//	var invoiceId = await _cartService.SaveOrderAsync(cart, userId, cancellationToken);
+
+
+	//	// Redirect to success page
+	//	return RedirectToAction("OrderSuccess", new { id = invoiceId });
+	//}
+
+	#endregion
 
 	// Show success page with invoice details
 	[Authorize]
@@ -153,7 +134,7 @@ public class OrderController(
 		var invoice = await _context.TbSalesInvoices
 			.Include(i => i.TbSalesInvoiceItems)
 			.Include(i => i.User)
-			.FirstOrDefaultAsync(i => i.InvoiceId == id, cancellationToken);
+			.FirstOrDefaultAsync(i => i.Id == id, cancellationToken);
 
 		if (invoice == null)
 			return NotFound();
