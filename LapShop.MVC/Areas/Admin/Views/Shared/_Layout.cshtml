@@ -1,4 +1,8 @@
-﻿
+﻿@using Microsoft.AspNetCore.Identity
+@using LapShop.MVC.Models
+@inject SignInManager<ApplicationUser> _signInManager
+
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -23,12 +27,22 @@
 
 
 	<link rel="stylesheet" href="//cdnjs.cloudflare.com/ajax/libs/toastr.js/latest/css/toastr.min.css">
+	<style>
+		.bottom-navbar .nav-link {
+			padding: 0.6rem 1rem; /* smaller padding */
+			font-size: 0.95rem; /* clean text size */
+		}
 
+			.bottom-navbar .nav-link i {
+				vertical-align: middle;
+			}
+
+	</style>
 	@RenderSection("styles", false)
 
 </head>
 <body>
-	<partial name="_Toaster" />
+	@* <partial name="_Toaster" /> *@
 	<div class="container-scroller">
 		<!-- partial:partials/_horizontal-navbar.html -->
 		<div class="horizontal-menu">
@@ -184,52 +198,106 @@
 			</nav>
 			<nav class="bottom-navbar">
 				<div class="container">
+					<ul class="nav page-navigation align-items-center">
 
-					<ul class="nav page-navigation">
+						<!-- Dashboard -->
 						<li class="nav-item">
-							<a class="nav-link" href="/admin/Home">
-								<i class="mdi mdi-home menu-icon"></i>
-								<span class="menu-title">Dashboard</span>
+							<a class="nav-link d-flex align-items-center" asp-area="admin" asp-controller="Home" asp-action="Index">
+								<i class="mdi mdi-view-dashboard fs-4 me-2"></i>
+								<span>Dashboard</span>
 							</a>
 						</li>
 
+						<!-- Users -->
 						<li class="nav-item">
-							<a class="nav-link" asp-area="admin" asp-controller="Category" asp-action="List">
-								<i class="mdi mdi-home menu-icon"></i>
-								<span class="menu-title">Categories</span>
+							<a class="nav-link d-flex align-items-center" asp-area="admin" asp-controller="User" asp-action="List">
+								<i class="mdi mdi-account-group fs-4 me-2"></i>
+								<span>Users</span>
 							</a>
 						</li>
 
+						<!-- Categories -->
 						<li class="nav-item">
-							<a class="nav-link" asp-area="admin" asp-controller="Item" asp-action="List">
-								<i class="mdi mdi-home menu-icon"></i>
-								<span class="menu-title">Items</span>
+							<a class="nav-link d-flex align-items-center" asp-area="admin" asp-controller="Category" asp-action="List">
+								<i class="mdi mdi-tag-multiple fs-4 me-2"></i>
+								<span>Categories</span>
 							</a>
 						</li>
 
+						<!-- Items -->
 						<li class="nav-item">
-							<a class="nav-link" asp-area="admin" asp-controller="Slider" asp-action="List">
-								<i class="mdi mdi-home menu-icon"></i>
-								<span class="menu-title">Sliders</span>
+							<a class="nav-link d-flex align-items-center" asp-area="admin" asp-controller="Item" asp-action="List">
+								<i class="mdi mdi-package-variant fs-4 me-2"></i>
+								<span>Items</span>
 							</a>
 						</li>
 
+						<!-- Sliders -->
 						<li class="nav-item">
-							<a class="nav-link" asp-area="admin" asp-controller="Settings" asp-action="List">
-								<i class="mdi mdi-home menu-icon"></i>
-								<span class="menu-title">Settings</span>
+							<a class="nav-link d-flex align-items-center" asp-area="admin" asp-controller="Slider" asp-action="List">
+								<i class="mdi mdi-image-multiple fs-4 me-2"></i>
+								<span>Sliders</span>
 							</a>
 						</li>
 
+						<!-- Settings -->
 						<li class="nav-item">
-							<a class="nav-link" asp-area="admin" asp-controller="Page" asp-action="List">
-								<i class="mdi mdi-home menu-icon"></i>
-								<span class="menu-title">Pages</span>
+							<a class="nav-link d-flex align-items-center" asp-area="admin" asp-controller="Settings" asp-action="List">
+								<i class="mdi mdi-cog fs-4 me-2"></i>
+								<span>Settings</span>
 							</a>
 						</li>
+
+						<!-- Pages -->
+						<li class="nav-item">
+							<a class="nav-link d-flex align-items-center" asp-area="admin" asp-controller="Page" asp-action="List">
+								<i class="mdi mdi-file-document-outline fs-4 me-2"></i>
+								<span>Pages</span>
+							</a>
+						</li>
+
+						<!-- My Account -->
+						<li class="nav-item dropdown ms-auto">
+							<a class="nav-link dropdown-toggle d-flex align-items-center" href="#" id="accountDropdown"
+							   role="button" data-bs-toggle="dropdown" aria-expanded="false">
+								<i class="fa fa-user fs-4 me-2"></i>
+								<span>My Account</span>
+							</a>
+							<ul class="dropdown-menu dropdown-menu-end" aria-labelledby="accountDropdown">
+								@if (_signInManager.IsSignedIn(User))
+								{
+									<li>
+										<a class="dropdown-item d-flex align-items-center" asp-area="" asp-controller="Auth" asp-action="Logout">
+											<i class="fa fa-sign-out-alt me-2"></i> Logout
+										</a>
+									</li>
+									<li>
+										<a class="dropdown-item d-flex align-items-center" asp-area="" asp-controller="Order" asp-action="MyOrders">
+											<i class="fa fa-shopping-bag me-2"></i> My Orders
+										</a>
+									</li>
+								}
+								else
+								{
+									<li>
+										<a class="dropdown-item d-flex align-items-center" asp-area="" asp-controller="Auth" asp-action="Register">
+											<i class="fa fa-user-plus me-2"></i> Register
+										</a>
+									</li>
+									<li>
+										<a class="dropdown-item d-flex align-items-center" asp-area="" asp-controller="Auth" asp-action="Login">
+											<i class="fa fa-sign-in-alt me-2"></i> Login
+										</a>
+									</li>
+								}
+							</ul>
+						</li>
+
 					</ul>
 				</div>
 			</nav>
+
+
 		</div>
 
 
@@ -261,7 +329,6 @@
 		<!-- page-body-wrapper ends -->
 	</div>
 	<!-- container-scroller -->
-
 	<!-- plugins:js -->
 	<script src="~/lib/jquery/dist/jquery.min.js"></script>
 

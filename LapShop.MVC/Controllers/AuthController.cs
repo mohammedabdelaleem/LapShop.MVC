@@ -83,24 +83,55 @@ public class AuthController
 
 	[HttpPost]
 	[ValidateAntiForgeryToken]
-	public async Task<IActionResult> Login(LoginRequest request, string returnUrl=null, CancellationToken cancellationToken=default)
+	public async Task<IActionResult> Login(LoginRequest request, string returnUrl = null, CancellationToken cancellationToken = default)
 	{
 		if (!ModelState.IsValid)
 			return View(request);
 
-		if(await _userManager.FindByEmailAsync(request.Email) is not { } user)
+		var user = await _userManager.FindByEmailAsync(request.Email);
+		if (user == null)
 		{
 			ModelState.AddModelError(string.Empty, "Invalid login attempt.");
 			return View(request);
 		}
 
-		var loginResult = await _signInManager.PasswordSignInAsync(user.UserName!, request.Password, true, true);
+		// Ensure lockout is enabled for this user
+		if (!user.LockoutEnabled)
+		{
+			await _userManager.SetLockoutEnabledAsync(user, true);
+		}
+
+		var loginResult = await _signInManager.PasswordSignInAsync(
+			user.UserName!,
+			request.Password,
+			isPersistent: true,   // Keep the user logged in
+			lockoutOnFailure: true // Count failed attempts toward lockout
+		);
 
 		if (loginResult.Succeeded)
 		{
 			return string.IsNullOrEmpty(returnUrl) ? Redirect("~/") : Redirect(returnUrl);
 		}
 
+		if (loginResult.IsLockedOut)
+		{
+			ModelState.AddModelError(string.Empty, "Your account has been locked. Please try again later.");
+			return View(request);
+		}
+
+		if (loginResult.IsNotAllowed)
+		{
+			ModelState.AddModelError(string.Empty, "You are not allowed to login. Please confirm your email or contact support.");
+			return View(request);
+		}
+
+		if (loginResult.RequiresTwoFactor)
+		{
+			// redirect to 2FA page if you support 2FA
+			return RedirectToAction("SendCode", new { ReturnUrl = returnUrl, RememberMe = true });
+		}
+
+		// Default: invalid login
 		ModelState.AddModelError(string.Empty, "Invalid login attempt.");
 		return View(request);
 	}

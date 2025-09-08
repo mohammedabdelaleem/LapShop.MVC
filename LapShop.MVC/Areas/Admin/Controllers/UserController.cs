@@ -11,14 +11,14 @@ public class UserController(
 	private readonly UserManager<ApplicationUser> _userManager = userManager;
 	private readonly RoleManager<ApplicationRole> _roleManager = roleManager;
 
-	public async Task<IActionResult> Index(CancellationToken cancellationToken=default)
+	public async Task<IActionResult> List(CancellationToken cancellationToken=default)
 	{
 
 		var model = new List< UserRolesVm>();
 		
 
-		// all users 
-	var users =	await _userManager.Users.ToListAsync(cancellationToken);
+		// all users without { me [login user] }
+	var users =	await _userManager.Users.Where(x=>x.Id != User.GetUserId()).ToListAsync(cancellationToken);
 
 		foreach (var user in users)
 		{
@@ -51,7 +51,37 @@ public class UserController(
 			await _userManager.RemoveFromRoleAsync(user, request.RoleName);	
 		}
 		
-		return RedirectToAction(nameof(Index));
+		return RedirectToAction(nameof(List));
 
 	}
-}
+
+
+		public async Task<IActionResult> LockUnlock(string id)
+		{
+			if (string.IsNullOrEmpty(id))
+				return NotFound();
+
+			var user = await _userManager.FindByIdAsync(id);
+			if (user == null)
+				return NotFound();
+
+			if (user.LockoutEnd != null && user.LockoutEnd > DateTime.UtcNow)
+			{
+				//  Unlock
+				user.LockoutEnd = DateTime.UtcNow;
+				TempData["success"] = "User unlocked successfully";
+			}
+			else
+			{
+				//  Lock for 100 years 
+				user.LockoutEnd = DateTime.UtcNow.AddYears(100);
+				TempData["success"] = "User locked successfully";
+			}
+
+			await _userManager.UpdateAsync(user);
+			return RedirectToAction(nameof(List));
+	}
+	}
+
+
+
