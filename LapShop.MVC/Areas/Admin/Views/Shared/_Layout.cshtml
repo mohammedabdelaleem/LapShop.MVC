@@ -21,10 +21,14 @@
 	<!-- End layout styles -->
 	<link rel="shortcut icon" href="~/Admin/images/favicon.png" />
 
+
+	<link rel="stylesheet" href="//cdnjs.cloudflare.com/ajax/libs/toastr.js/latest/css/toastr.min.css">
+
 	@RenderSection("styles", false)
 
 </head>
 <body>
+	<partial name="_Toaster" />
 	<div class="container-scroller">
 		<!-- partial:partials/_horizontal-navbar.html -->
 		<div class="horizontal-menu">
@@ -259,6 +263,8 @@
 	<!-- container-scroller -->
 
 	<!-- plugins:js -->
+	<script src="~/lib/jquery/dist/jquery.min.js"></script>
+
 	<script src="~/Admin/vendors/js/vendor.bundle.base.js"></script>
 	<!-- endinject -->
 	<!-- Plugin js for this page -->
@@ -276,7 +282,11 @@
 	<!-- Custom js for this page -->
 	<script src="~/Admin/js/dashboard.js"></script>
 	<!-- End custom js for this page -->
+
+	<script src="//cdnjs.cloudflare.com/ajax/libs/toastr.js/latest/js/toastr.min.js"></script>
+
 	@RenderSection("scripts", false)
 
+	<partial name="_Toaster" />
 </body>
 </html>

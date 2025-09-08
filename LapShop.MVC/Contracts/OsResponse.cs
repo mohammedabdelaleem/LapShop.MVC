@@ -2,7 +2,7 @@
 
 public record OsResponse
 (
-	int OsId,
+	int Id,
 	string OsName
 );
 

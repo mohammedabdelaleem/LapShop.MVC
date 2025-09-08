@@ -98,7 +98,6 @@ public class ItemService(AppDBContext context) : IItemService
 
 		itemDB!.UpdatedDate = DateTime.UtcNow;
 		itemDB.UpdatedBy = "1";
-		//_context.Entry(itemDB).State = EntityState.Modified;
 
 		if (itemDB.ImageName == null)
 			itemDB.ImageName = string.Empty;

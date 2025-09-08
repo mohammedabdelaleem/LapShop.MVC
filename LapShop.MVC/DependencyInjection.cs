@@ -23,9 +23,9 @@ public static class DependencyInjection
 
 		services.AddApplicationCookieConfig();
 
+		services.AddRazorPages().AddRazorRuntimeCompilation();
 
-
-		 #region Adding Custome Services
+		#region Adding Custome Services
 		services.AddScoped<ICategoryService, CategoryService>();
 		services.AddScoped<IFileService, FileService>();
 		services.AddScoped<IItemService, ItemService>();

@@ -35,19 +35,19 @@
 
                         <div class="form-group">
                             <label for="exampleInputUsername1">@ResAdmin.lblCategoryName</label>
-                            <select class="form-control" asp-for="CategoryId" asp-items="@(new SelectList(ViewBag.Categories,"CategoryId","CategoryName", Model.CategoryId))"></select>
+                            <select class="form-control" asp-for="CategoryId" asp-items="@(new SelectList(ViewBag.Categories,"Id","CategoryName", Model.CategoryId))"></select>
                             <span asp-validation-for="CategoryId"class="text-danger"></span>
                         </div>
 
                         <div class="form-group">
                             <label for="exampleInputUsername1">@ResAdmin.lblItemType</label>
-                            <select class="form-control" asp-for="ItemTypeId" asp-items="@(new SelectList(ViewBag.ItemTypes,"ItemTypeId","ItemTypeName", Model.ItemTypeId))"></select>
+                            <select class="form-control" asp-for="ItemTypeId" asp-items="@(new SelectList(ViewBag.ItemTypes,"Id","ItemTypeName", Model.ItemTypeId))"></select>
                             <span asp-validation-for="ItemTypeId"class="text-danger"></span>
                         </div>
 
                         <div class="form-group">
                             <label for="exampleInputUsername1">@ResAdmin.lblOs</label>
-                            <select class="form-control" asp-for="OsId" asp-items="@(new SelectList(ViewBag.Os,"OsId","OsName", Model.OsId))"></select>
+                            <select class="form-control" asp-for="OsId" asp-items="@(new SelectList(ViewBag.Os,"Id","OsName", Model.OsId))"></select>
                             <span asp-validation-for="ItemTypeId"class="text-danger"></span>
                         </div>
 

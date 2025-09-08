@@ -2,7 +2,7 @@
 
 public record CategoryResponse
 (
-	int CategoryId ,
+	int Id ,
 	string CategoryName, 
 	string ImageName
 	);

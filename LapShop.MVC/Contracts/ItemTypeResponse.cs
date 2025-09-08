@@ -2,6 +2,6 @@
 
 public record ItemTypeResponse
 (
-	int ItemTypeId,
+	int Id,
 	string ItemTypeName
 );

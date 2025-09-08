@@ -1,4 +1,6 @@
-﻿namespace LapShop.MVC.Areas.Admin.Controllers;
+﻿using Microsoft.AspNetCore.Http.HttpResults;
+
+namespace LapShop.MVC.Areas.Admin.Controllers;
 
 
 [Area(DefaultRoles.Admin)]
@@ -29,6 +31,7 @@ public class ItemController(
 		ViewBag.SelectedItemTypeId = null;
 
 		var result = await _itemService.GetAllItemsDataAsync(size: 100, cancellationToken: cancellationToken);
+		
 		return View(result);
 	}
 
@@ -98,6 +101,7 @@ public class ItemController(
 			}
 
 			await _itemService.AddAsync(item, cancellationToken);
+			TempData["success"] = "Item Has Created Successfuly";
 		}
 		else
 		{
@@ -111,6 +115,8 @@ public class ItemController(
 			}
 
 			await _itemService.UpdateAsync(item.Id, item, cancellationToken);
+			TempData["success"] = "Item Has Updated Successfuly";
+
 		}
 
 		// add image to TbItemImage 
@@ -126,6 +132,7 @@ public class ItemController(
 	public async Task<IActionResult> Delete(int id, CancellationToken cancellationToken = default)
 	{
 		await _itemService.DeleteAsync(id, cancellationToken);
+		TempData["success"] = "Item Has Deleted Successfuly";
 		return RedirectToAction(nameof(List));
 	}
 

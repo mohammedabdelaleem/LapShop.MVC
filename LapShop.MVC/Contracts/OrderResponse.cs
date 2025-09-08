@@ -2,7 +2,7 @@
 
 public record OrderResponse
 (
-	int OrderId,
+	int Id,
 	DateTime Date,
 	decimal TotalAmount
 	);
