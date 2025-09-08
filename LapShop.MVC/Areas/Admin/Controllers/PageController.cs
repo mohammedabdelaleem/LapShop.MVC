@@ -58,7 +58,8 @@ public class PageController(
 			{
 				page.ImageName = "x.png";
 			}
-	}
+			TempData["success"] = "Item Has Created Successfuly"; // we can set this after saving into db
+		}
 		else
 		{
 			if (file != null)
@@ -69,9 +70,9 @@ public class PageController(
 			{
 				page.ImageName = await _pageService.GetImageFileAsync(page.Id, cancellationToken);
 			}
+			TempData["success"] = "Item Has Updated Successfuly";
 		}
-
-		await _pageService.SaveAsync(page, "2", cancellationToken);
+		await _pageService.SaveAsync(page, this.User.GetUserId(), cancellationToken);
 		return RedirectToAction(nameof(List));
 	}
 
@@ -80,6 +81,7 @@ public class PageController(
 	public async Task<IActionResult> Delete(int id, CancellationToken cancellationToken = default)
 	{
 		await _pageService.DeleteAsync(id, cancellationToken);
+		TempData["success"] = "Item Has Deleted Successfuly";
 		return RedirectToAction(nameof(List));
 	}
 

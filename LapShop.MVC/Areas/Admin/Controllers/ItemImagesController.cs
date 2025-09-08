@@ -32,6 +32,7 @@ public class ItemImagesController(
 			await _itemImagesService.SaveAsync(itemId, uploadedNames, cancellationToken);
 		}
 
+		TempData["success"] = "Item Image(s) Have Uploaded Successfuly";
 		return RedirectToAction(nameof(List), new { itemId });
 	}
 
@@ -40,6 +41,8 @@ public class ItemImagesController(
 	public async Task<IActionResult> SetDefault(int imageId, int itemId, CancellationToken cancellationToken = default)
 	{
 		await _itemImagesService.SetDefaultAsync(imageId, itemId, cancellationToken);
+
+		TempData["success"] = "Item Has Set Default Successfuly";
 		return RedirectToAction(nameof(List), new { itemId });
 	}
 
@@ -48,6 +51,8 @@ public class ItemImagesController(
 	public async Task<IActionResult> Delete(int imageId, int itemId, CancellationToken cancellationToken = default)
 	{
 		await _itemImagesService.DeleteAsync(imageId, cancellationToken);
+		TempData["success"] = "Item Has Deleted Successfuly";
+
 		return RedirectToAction(nameof(List), new { itemId });
 	}
 }

@@ -45,8 +45,9 @@ public class SliderController(
 			{
 				item.ImageName = "x.png";
 			}
-
 			await _sliderService.AddAsync(item, cancellationToken);
+			TempData["success"] = "Item Has Created Successfuly";
+
 		}
 		else
 		{
@@ -60,6 +61,8 @@ public class SliderController(
 			}
 
 			await _sliderService.UpdateAsync(item.Id ,item, cancellationToken);
+			TempData["success"] = "Item Has Updated Successfuly";
+
 		}
 
 		return RedirectToAction(nameof(List));
@@ -70,6 +73,8 @@ public class SliderController(
 	{
 		var result = await _sliderService.DeleteAsync(id, cancellationToken);
 		// Todo : delete image also
+
+		TempData["success"] = "Item Has Deleted Successfuly";
 		return RedirectToAction(nameof(List));
 	}
 

@@ -74,6 +74,8 @@ public class SettingsController(
 
 		await _settingsService.UpdateAsync(model, cancellationToken);
 
+		TempData["success"] = "Settings Have Updated Successfuly";
+
 		return RedirectToAction(nameof(List));
 
 

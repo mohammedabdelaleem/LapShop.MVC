@@ -33,12 +33,6 @@ public class CategoryController(
 
 	}
 
-	public async Task<IActionResult> Delete(int id, CancellationToken cancellationToken = default)
-	{
-		var result = await _categoryService.DeleteAsync(id, cancellationToken);
-		return RedirectToAction(nameof(List));
-	}
-
 
 	[HttpPost]
 	[ValidateAntiForgeryToken]
@@ -63,6 +57,8 @@ public class CategoryController(
 			}
 
 			await _categoryService.AddAsync(category, cancellationToken);
+			TempData["success"] = "Category Has Created Successfuly";
+
 		}
 
 		else
@@ -77,7 +73,17 @@ public class CategoryController(
 				category.ImageName = await _categoryService.GetImageFileAsync(category.Id, cancellationToken);
 			}
 			await _categoryService.UpdateAsync(category.Id, category, cancellationToken);
+			TempData["success"] = "Category Has Updated Successfuly";
+
 		}
+
+		return RedirectToAction(nameof(List));
+	}
+
+	public async Task<IActionResult> Delete(int id, CancellationToken cancellationToken = default)
+	{
+		var result = await _categoryService.DeleteAsync(id, cancellationToken);
+		TempData["success"] = "Category Has Deleted Successfuly";
 
 		return RedirectToAction(nameof(List));
 	}

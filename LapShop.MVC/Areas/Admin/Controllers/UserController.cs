@@ -1,6 +1,4 @@
-﻿using Microsoft.AspNetCore.Mvc;
-using System.Threading.Tasks;
-
+﻿
 namespace LapShop.MVC.Areas.Admin.Controllers;
 
 [Area(DefaultRoles.Admin)]
