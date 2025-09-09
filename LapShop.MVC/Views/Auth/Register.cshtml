@@ -1,4 +1,4 @@
-﻿@model RegisterRequest
+﻿@model RegisterVm
 
 <!-- breadcrumb start -->
 <div class="breadcrumb-section">
@@ -29,45 +29,68 @@
                 <h3>create account</h3>
                 <div class="theme-card">
                     <form method="post" asp-controller="Auth" asp-action="Register"
-                        class="theme-form">
+                    class="theme-form">
                         <div asp-validation-summary="All" class="text-danger mb-3"></div>
 
                         <input name="returnUrl" value="@ViewBag.ReturnUrl" hidden />
 
                         <div class="form-row">
                             <div class="col-md-6">
-                                <label asp-for="FirstName" ></label>
-                                <input asp-for="FirstName" type="text" class="form-control" id="fname" placeholder="First Name" required>
-                                       <span asp-validation-for="FirstName" class="text-danger"></span>
+                                <label asp-for="@Model.RegisterReq.FirstName" ></label>
+                                <input asp-for="@Model.RegisterReq.FirstName" type="text" class="form-control" id="fname" placeholder="First Name" required>
+                                <span asp-validation-for="@Model.RegisterReq.FirstName" class="text-danger"></span>
                             </div>
                             <div class="col-md-6">
-                                <label asp-for="LastName">Last Name</label>
-                                <input asp-for="LastName" type="text" class="form-control"  placeholder="Last Name"
-                                       required>
-                                <span asp-validation-for="LastName" class="text-danger"></span>
+                                <label asp-for="@Model.RegisterReq.LastName">Last Name</label>
+                                <input asp-for="@Model.RegisterReq.LastName" type="text" class="form-control" placeholder="Last Name"
+                                required>
+                                <span asp-validation-for="@Model.RegisterReq.LastName" class="text-danger"></span>
 
                             </div>
                         </div>
                         <div class="form-row">
                             <div class="col-md-4">
-                                <label asp-for="Email"></label>
-                                <input asp-for="Email" type="email" class="form-control" id="email" placeholder="Email" required>
-                                <span asp-validation-for="Email" class="text-danger"></span>
+                                <label asp-for="@Model.RegisterReq.Email"></label>
+                                <input asp-for="@Model.RegisterReq.Email" type="email" class="form-control" id="email" placeholder="Email" required>
+                                <span asp-validation-for="@Model.RegisterReq.Email" class="text-danger"></span>
 
                             </div>
                             <div class="col-md-4">
-                                <label asp-for="Password"></label>
-                                <input asp-for="Password" type="password" class="form-control" id="review"
-                                       placeholder="Enter your password" required="">
-                                <span asp-validation-for="Password" class="text-danger"></span>
-                                </div>
-                                    <div class="col-md-4">
-                                        <label asp-for="Phone"></label>
-                                        <input asp-for="Phone" type="number" class="form-control" id="phone" placeholder="Enter Your Phone" required>
-                                        <span asp-validation-for="Phone" class="text-danger"></span>
+                                <label asp-for="@Model.RegisterReq.Password"></label>
+                                <input asp-for="@Model.RegisterReq.Password" type="password" class="form-control" id="review"
+                                placeholder="Enter your password" required="">
+                                <span asp-validation-for="@Model.RegisterReq.Password" class="text-danger"></span>
+                            </div>
+                            <div class="col-md-4">
+                                <label asp-for="@Model.RegisterReq.Phone"></label>
+                                <input asp-for="@Model.RegisterReq.Phone" type="number" class="form-control" id="phone" placeholder="Enter Your Phone" required>
+                                <span asp-validation-for="@Model.RegisterReq.Phone" class="text-danger"></span>
+                            </div>
+                        </div>
+
+                        @if (User.IsInRole(DefaultRoles.Admin))
+                        {
+                            <div class="form-row mt-3">
+                                <div class="col-md-12">
+                                    <label class="d-block font-weight-bold">Select Role</label>
+                                    @foreach (var role in Model.Roles)
+                                    {
+                                        <div class="form-check form-check-inline">
+                                            <input class="form-check-input"
+                                                   type="radio"
+                                                   name="RegisterReq.Role"
+                                                   value="@role.Name"
+                                                   id="role_@role.Id"
+                                                   required />
+                                            <label class="form-check-label" for="role_@role.Id">@role.Name</label>
+                                        </div>
+                                    }
+                                    <span asp-validation-for="@Model.RegisterReq.Role" class="text-danger"></span>
                                 </div>
                             </div>
-                            <button type="submit" class="btn btn-solid">create Account</button>
+                        }
+
+                        <button type="submit" class="btn btn-solid">create Account</button>
 
                        
                     </form>

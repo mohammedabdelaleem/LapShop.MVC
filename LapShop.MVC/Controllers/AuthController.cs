@@ -1,4 +1,6 @@
-﻿namespace LapShop.MVC.Controllers;
+﻿using System.Threading.Tasks;
+
+namespace LapShop.MVC.Controllers;
 
 public class AuthController
 	(UserManager<ApplicationUser> userManager,
@@ -9,58 +11,85 @@ public class AuthController
 	private readonly SignInManager<ApplicationUser> _signInManager = signInManager;
 	private readonly RoleManager<ApplicationRole> _roleManager = roleManager;
 
-	public IActionResult Register(string returnUrl=null)
+	public async Task<IActionResult> Register(string returnUrl=null)
 	{
 		ViewBag.ReturnUrl = returnUrl;
-		return View(new RegisterRequest("", "", "","",""));
+
+		var registerRequestVm = new RegisterVm
+		{
+			Roles = await _roleManager.Roles.Where(x => !x.IsDeleted).ToListAsync()
+		};
+
+		return View( registerRequestVm);
 	}
 
 
 	[HttpPost]
 	[ValidateAntiForgeryToken]
-	public async Task<IActionResult> Register(RegisterRequest request, string returnUrl = null, CancellationToken cancellationToken = default)
+	public async Task<IActionResult> Register(RegisterVm model, string returnUrl = null, CancellationToken cancellationToken = default)
 	{
 		if (!ModelState.IsValid)
-			return View(nameof(Register), request);
-
-		if (await _userManager.Users.AnyAsync(x => x.Email == request.Email, cancellationToken))
 		{
-			ModelState.AddModelError("Email.Duplicate", "This Email Is Found");
-			return View(nameof(Register), request);
+			model.Roles = await _roleManager.Roles.Where(x => !x.IsDeleted).ToListAsync(cancellationToken);
+			return View(model);
 		}
 
-		var user = new ApplicationUser()
+		if (await _userManager.Users.AnyAsync(x => x.Email == model.RegisterReq.Email, cancellationToken))
 		{
-			FirstName = request.FirstName,
-			LastName = request.LastName,
-			Email = request.Email,
-			UserName = request.Email,
-			PhoneNumber = request.Phone
+			ModelState.AddModelError("Email.Duplicate", "This Email Is Found");
+			model.Roles = await _roleManager.Roles.Where(x => !x.IsDeleted).ToListAsync(cancellationToken);
+			return View(model);
+		}
+
+		// create new user
+		var user = new ApplicationUser
+		{
+			FirstName = model.RegisterReq.FirstName,
+			LastName = model.RegisterReq.LastName,
+			Email = model.RegisterReq.Email,
+			UserName = model.RegisterReq.Email,
+			PhoneNumber = model.RegisterReq.Phone
 		};
 
-		var result = await _userManager.CreateAsync(user, request.Password);
+		var result = await _userManager.CreateAsync(user, model.RegisterReq.Password);
 
 		if (result.Succeeded)
 		{
-			// auto login 
-			await _signInManager.SignInAsync(user, isPersistent: true);
-
-			// add to role 
-			if (!await _roleManager.RoleExistsAsync(DefaultRoles.Member))
+			// auto login if not admin <...........super............>
+			if (!User.IsInRole(DefaultRoles.Admin))
 			{
-				await _roleManager.CreateAsync(new ApplicationRole { Name = DefaultRoles.Member});
+				await _signInManager.SignInAsync(user, isPersistent: true);
 			}
 
-			var roleResult = await _userManager.AddToRoleAsync(user, DefaultRoles.Member);
+			// Assign role: if admin selected one → use it, otherwise fallback to DefaultRoles.Member
+			var selectedRole = !string.IsNullOrWhiteSpace(model.RegisterReq.Role)
+				? model.RegisterReq.Role
+				: DefaultRoles.Member;
+
+			// ensure role exists
+			if (!await _roleManager.RoleExistsAsync(selectedRole))
+			{
+				await _roleManager.CreateAsync(new ApplicationRole { Name = selectedRole });
+			}
+
+			var roleResult = await _userManager.AddToRoleAsync(user, selectedRole);
 			if (!roleResult.Succeeded)
 			{
 				foreach (var error in roleResult.Errors)
 					ModelState.AddModelError("", error.Description);
+
+				model.Roles = await _roleManager.Roles.Where(x => !x.IsDeleted).ToListAsync(cancellationToken);
+				return View(model);
 			}
 
-			// redirect to the place where you came form
+			// redirect
 			if (!string.IsNullOrEmpty(returnUrl))
 				return Redirect(returnUrl);
+
+			if (User.IsInRole(DefaultRoles.Admin))
+			{
+				return RedirectToAction("List", "User",new {area= DefaultRoles.Admin });
+			}
 
 			return RedirectToAction("Index", "Home");
 		}
@@ -70,9 +99,9 @@ public class AuthController
 			ModelState.AddModelError("", error.Description);
 		}
 
-		return View(request);
+		model.Roles = await _roleManager.Roles.Where(x => !x.IsDeleted).ToListAsync(cancellationToken);
+		return View(model);
 	}
-
 
 
 	public IActionResult Login(string returnUrl=null)
