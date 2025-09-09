@@ -1,7 +1,4 @@
-﻿using Microsoft.AspNetCore.Http.HttpResults;
-
-namespace LapShop.MVC.Areas.Admin.Controllers;
-
+﻿namespace LapShop.MVC.Areas.Admin.Controllers;
 
 [Area(DefaultRoles.Admin)]
 [Authorize(Roles = DefaultRoles.Admin)]
@@ -30,8 +27,8 @@ public class ItemController(
 		ViewBag.SelectedCategoryId = null;
 		ViewBag.SelectedItemTypeId = null;
 
-		var result = await _itemService.GetAllItemsDataAsync(size: 100, cancellationToken: cancellationToken);
-		
+		List<ItemResponse> result = await _itemService.GetAllItemsDataAsync(size: 100, cancellationToken: cancellationToken);
+
 		return View(result);
 	}
 
@@ -93,7 +90,7 @@ public class ItemController(
 			if (file != null)
 			{
 				item.ImageName = await _fileService.UploadImageAsync(file, "Items", item.ImageName, cancellationToken);
-			
+
 			}
 			else
 			{
@@ -107,7 +104,7 @@ public class ItemController(
 		{
 			if (file != null)
 			{
-				item.ImageName = await _fileService.UploadImageAsync(file, "Items",item.ImageName, cancellationToken);
+				item.ImageName = await _fileService.UploadImageAsync(file, "Items", item.ImageName, cancellationToken);
 			}
 			else
 			{
@@ -121,23 +118,43 @@ public class ItemController(
 
 		// add image to TbItemImage 
 		//// set Default Image 
-		int imageId =  await _itemImagesService.SaveAsync(item.Id, item.ImageName, cancellationToken);
+		int imageId = await _itemImagesService.SaveAsync(item.Id, item.ImageName, cancellationToken);
 		await _itemImagesService.SetDefaultAsync(imageId, item.Id, cancellationToken);
 
 		return RedirectToAction(nameof(List));
 
 	}
 
+	#region normal delete
 
+	//public async Task<IActionResult> Delete(int id, CancellationToken cancellationToken = default)
+	//{
+
+	//	await _itemService.DeleteAsync(id, cancellationToken);
+	//	TempData["success"] = "Item Has Deleted Successfuly";
+	//	return RedirectToAction(nameof(List));
+	//}
+
+	#endregion
+
+
+	#region delete using sweet alert	
+
+	[HttpPost]
+	[ValidateAntiForgeryToken]
 	public async Task<IActionResult> Delete(int id, CancellationToken cancellationToken = default)
 	{
-		await _itemService.DeleteAsync(id, cancellationToken);
-		TempData["success"] = "Item Has Deleted Successfuly";
-		return RedirectToAction(nameof(List));
+		bool successed = await _itemService.DeleteAsync(id, cancellationToken);
+
+		if (successed)
+		
+			return Json(new {success =  true, message = "Item Deleted Successfully"});
+		
+
+		return Json(new { success = false, message = "Error While Deleting The Item" });
+
 	}
-
-
-
-
+	
+	#endregion
 
 }

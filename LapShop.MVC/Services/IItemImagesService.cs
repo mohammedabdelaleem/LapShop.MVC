@@ -7,5 +7,7 @@ public interface IItemImagesService
 	Task<bool> SaveAsync(int itemId, List<string> images, CancellationToken cancellationToken = default);
 	Task<bool> SetDefaultAsync(int imageId, int itemId, CancellationToken cancellationToken = default);
 	Task<bool> DeleteAsync(int imageId, CancellationToken cancellationToken = default);
+	Task<bool> DeleteAllAsync(int itemId, CancellationToken cancellationToken = default);
+
 }
 

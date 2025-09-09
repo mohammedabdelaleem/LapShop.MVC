@@ -5,9 +5,11 @@ using System.Threading;
 
 namespace LapShop.MVC.Services;
 
-public class ItemService(AppDBContext context) : IItemService
+public class ItemService(AppDBContext context,
+	ItemImagesService itemImagesService) : IItemService
 {
 	private readonly AppDBContext _context = context;
+	private readonly ItemImagesService _itemImagesService = itemImagesService;
 
 	public async Task<List<TbItem>> GetAllAsync(CancellationToken cancellationToken = default)
 			=> await _context.TbItems.Where(x => x.CurrentState != 0).ToListAsync(cancellationToken);
@@ -145,7 +147,11 @@ public class ItemService(AppDBContext context) : IItemService
 	{
 		var model = await GetAsync(id, cancellationToken);
 		model!.CurrentState = 0;
-		
+
+
+		// delete all images for it 
+		await _itemImagesService.DeleteAllAsync(id, cancellationToken);
+
 		await _context.SaveChangesAsync(cancellationToken);
 		return true;
 	}
