@@ -6,10 +6,11 @@ using System.Threading;
 namespace LapShop.MVC.Services;
 
 public class ItemService(AppDBContext context,
-	ItemImagesService itemImagesService) : IItemService
+	IFileService fileService
+	 ) : IItemService
 {
 	private readonly AppDBContext _context = context;
-	private readonly ItemImagesService _itemImagesService = itemImagesService;
+	private readonly IFileService _fileService = fileService;
 
 	public async Task<List<TbItem>> GetAllAsync(CancellationToken cancellationToken = default)
 			=> await _context.TbItems.Where(x => x.CurrentState != 0).ToListAsync(cancellationToken);
@@ -142,6 +143,34 @@ public class ItemService(AppDBContext context,
 		}
 	}
 
+	public async Task<bool> DeleteAllImagesForItemIdAsync(int itemId, CancellationToken cancellationToken = default)
+	{
+		var itemImages = await _context.TbItemImages
+			.Where(x => x.ItemId == itemId)
+			.ToListAsync(cancellationToken);
+
+		if (!itemImages.Any())
+			return true;
+
+		// delete files first 
+		foreach (var img in itemImages)
+		{
+			try
+			{
+				_fileService.DeleteImage("Items", img.ImageName);
+			}
+			catch (Exception ex)
+			{
+				// log ex here, but don’t block execution
+			}
+		}
+
+		// delete from db
+		_context.TbItemImages.RemoveRange(itemImages);
+		await _context.SaveChangesAsync(cancellationToken);
+
+		return true;
+	}
 
 	public async Task<bool> DeleteAsync(int id, CancellationToken cancellationToken = default)
 	{
@@ -150,12 +179,13 @@ public class ItemService(AppDBContext context,
 
 
 		// delete all images for it 
-		await _itemImagesService.DeleteAllAsync(id, cancellationToken);
+		await DeleteAllImagesForItemIdAsync(id, cancellationToken);
 
 		await _context.SaveChangesAsync(cancellationToken);
 		return true;
 	}
 
+	
 	public async Task<string> GetImageFileAsync(int itemId, CancellationToken cancellationToken)
 	{
 		var item = await GetAsync(itemId, cancellationToken);

@@ -143,33 +143,6 @@ public class ItemImagesService(
 		return true;
 	}
 
-	public async Task<bool> DeleteAllAsync(int itemId, CancellationToken cancellationToken = default)
-	{
-		var itemImages = await _context.TbItemImages
-			.Where(x => x.ItemId == itemId)
-			.ToListAsync(cancellationToken);
-
-		if (!itemImages.Any())
-			return true;
-
-		// delete files first 
-		foreach (var img in itemImages)
-		{
-			try
-			{
-				_fileService.DeleteImage("Items", img.ImageName);
-			}
-			catch (Exception ex)
-			{
-				// log ex here, but don’t block execution
-			}
-		}
-
-		// delete from db
-		_context.TbItemImages.RemoveRange(itemImages);
-		await _context.SaveChangesAsync(cancellationToken);
-
-		return true;
-	}
-
+	
+	
 }
