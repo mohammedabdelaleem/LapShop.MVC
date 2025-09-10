@@ -1,8 +1,4 @@
-﻿
-using LapShop.MVC.Persistance;
-using System.Threading.Tasks;
-
-namespace LapShop.MVC.Services;
+﻿namespace LapShop.MVC.Services;
 
 public class SalesInvoiceService(AppDBContext context , 
 	ISalesInvoiceItemsService salesInvoiceItemsService

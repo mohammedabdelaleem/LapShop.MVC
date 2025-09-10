@@ -1,4 +1,6 @@
-﻿namespace LapShop.MVC.Services;
+﻿using System.Threading.Tasks;
+
+namespace LapShop.MVC.Services;
 
 // cart is temporarly 
 // when user make an order we grap the cart item from temp(cart) to DB (persistant: Order == SalesInvoice) Table
@@ -197,4 +199,22 @@ public class CartService(
 				Secure = true // optional if you use HTTPS
 			});
 	}
+
+	public async Task<bool> UpdateSalesInvoiceStatus(int InvoiceId, string statusId, string paymentStatus,CancellationToken cancellationToken=default)
+	{
+
+		if(await _salesInvoiceService.Get(InvoiceId, cancellationToken) is { } invoice)
+		{
+			invoice.OrderStatus = statusId;
+			if(paymentStatus != null )
+				invoice.PaymentStatus = paymentStatus;
+
+			return true;	
+		}
+
+		return false;
+		
+	}
+
+
 }
