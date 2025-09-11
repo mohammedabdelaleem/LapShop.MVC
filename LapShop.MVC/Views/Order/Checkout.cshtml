@@ -6,25 +6,35 @@
     <div class="row">
         <div class="col-md-7">
             <form asp-action="PlaceOrder" method="post">
+                <div asp-validation-summary="All" class="text-danger"></div> 
                 <div class="form-group">
                     <label>Full Name</label>
-                    <input asp-for="CustomerName" class="form-control" />
+                    <input asp-for="CustomerName" class="form-control" required/>
+                    <span asp-validation-for="CustomerName" class="text-danger"></span>
                 </div>
                 <div class="form-group">
                     <label>Address</label>
-                    <input asp-for="Address" class="form-control" />
+                    <input asp-for="Address" class="form-control" required />
+                    <span asp-validation-for="CustomerName" class="text-danger"></span>
+
                 </div>
                 <div class="form-group">
                     <label>Phone</label>
-                    <input asp-for="Phone" class="form-control" />
+                    <input asp-for="Phone" class="form-control" required />
+                    <span asp-validation-for="CustomerName" class="text-danger"></span>
+
                 </div>
                 <div class="form-group">
                     <label>City</label>
-                    <input asp-for="City" class="form-control" />
+                    <input asp-for="City" class="form-control" required />
+                    <span asp-validation-for="CustomerName" class="text-danger"></span>
+
                 </div>
                 <div class="form-group">
                     <label>Notes</label>
-                    <textarea asp-for="Notes" class="form-control"></textarea>
+                    <textarea asp-for="Notes" class="form-control" required></textarea>
+                    <span asp-validation-for="CustomerName" class="text-danger"></span>
+
                 </div>
 
                 <div class="row cart-buttons">

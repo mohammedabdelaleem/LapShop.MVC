@@ -1,4 +1,7 @@
-﻿namespace LapShop.MVC.Services;
+﻿using LapShop.MVC.Models;
+using System.Security.Claims;
+
+namespace LapShop.MVC.Services;
 
 // cart is temporarly 
 // when user make an order we grap the cart item from temp(cart) to DB (persistant: Order == SalesInvoice) Table
@@ -117,6 +120,9 @@ public class CartService(
 				City = model.City,
 				UserName = model.CustomerName,
 
+				OrderStatus = SharedData.Status.Pending,
+				PaymentStatus = SharedData.Status.Pending,
+
 				//TbSalesInvoiceItems = lstInvoiceItems, // when adding sales invoice it will adding this list , but this ok when adding new invoice but what if we need to update [comparing 2 lists]
 			};
 
@@ -199,21 +205,6 @@ public class CartService(
 			});
 	}
 
-	public async Task<bool> UpdateSalesInvoiceStatus(int InvoiceId, string statusId, string paymentStatus,CancellationToken cancellationToken=default)
-	{
-
-		if(await _salesInvoiceService.Get(InvoiceId, cancellationToken) is { } invoice)
-		{
-			invoice.OrderStatus = statusId;
-			if(paymentStatus != null )
-				invoice.PaymentStatus = paymentStatus;
-
-			return true;	
-		}
-
-		return false;
-		
-	}
 
 	public int GetCartCount(string userId) => Get(userId).Items.Count();
 	

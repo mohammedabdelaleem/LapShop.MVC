@@ -73,6 +73,41 @@ public class SalesInvoiceService(AppDBContext context ,
 		}
 	}
 
+	public async Task<bool> UpdateSalesInvoiceStatus(int InvoiceId, string newStatus, string paymentStatus, CancellationToken cancellationToken = default)
+	{
+
+		if (await Get(InvoiceId, cancellationToken) is { } invoice)
+		{
+			invoice.OrderStatus = newStatus;
+			if (paymentStatus != null)
+				invoice.PaymentStatus = paymentStatus;
+
+			await _context.SaveChangesAsync(cancellationToken);
+
+			return true;
+		}
+
+		return false;
+
+	}
+
+	public async Task<bool> UpdateSalesInvoiceSession(int InvoiceId,string? sessionsId=default, string? paymentIntentId=default, CancellationToken cancellationToken=default)
+	{
+
+		if (await Get(InvoiceId, cancellationToken) is { } invoice)
+		{
+			if(sessionsId != null)
+			invoice.SessionId = sessionsId;
+
+			if (paymentIntentId != null)
+				invoice.PaymentIntentId =  paymentIntentId;
+
+			await _context.SaveChangesAsync(cancellationToken);
+			return true;
+		}
+
+		return false;
+	}
 
 	public decimal CalculateTotalAmount(List<TbSalesInvoiceItem> lstItems)
 	{
@@ -98,5 +133,6 @@ public class SalesInvoiceService(AppDBContext context ,
 			.FirstOrDefaultAsync(i => i.Id == id, cancellationToken);
 	}
 
+	
 
 }

@@ -1,4 +1,9 @@
-﻿using System.Threading;
+﻿using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Mvc;
+using Microsoft.Extensions.Options;
+
+using Stripe.Checkout;
+using System.Security.Claims;
 
 namespace LapShop.MVC.Controllers;
 
@@ -75,6 +80,7 @@ public class OrderController(
 		return View(model);
 	}
 
+	// summary == place order
 	// Place order from checkout
 	[HttpPost]
 	public async Task<IActionResult> PlaceOrder(OrderVm model, CancellationToken cancellationToken)
@@ -94,9 +100,53 @@ public class OrderController(
 		// 4. Clear cart
 		_cartService.ClearCart(userId);
 
+		#region old
+
 		// 5. Redirect to OrderSuccess with real invoice ID
 		// Show success page with invoice details
-		return RedirectToAction("OrderSuccess", new { id = invoiceId });
+		//return RedirectToAction("OrderSuccess", new { id = invoiceId });
+
+		#endregion
+
+		// stripe details 
+
+		var domain = "https://localhost:7128/";
+		var options = new SessionCreateOptions
+		{
+			LineItems = new List<SessionLineItemOptions>(),
+
+			Mode = "payment",
+			SuccessUrl = domain + $"Order/OrderSuccess?id={invoiceId}",
+			CancelUrl = domain + $"Order/Cart",
+		};
+
+		foreach (var item in cart.Items)
+		{
+			var sessionlineoption = new SessionLineItemOptions
+			{
+				PriceData = new SessionLineItemPriceDataOptions
+				{
+					UnitAmount = (long)(item.Price * 100),
+					Currency = "usd",
+					ProductData = new SessionLineItemPriceDataProductDataOptions
+					{
+						Name = item.ItemName,
+					},
+				},
+				Quantity = item.Quantity,
+			};
+			options.LineItems.Add(sessionlineoption);
+		}
+
+
+		var service = new SessionService();
+		Session session = service.Create(options);
+		await _salesInvoiceService.UpdateSalesInvoiceSession(invoiceId, sessionsId: session.Id);
+
+
+		Response.Headers.Add("Location", session.Url);
+		return new StatusCodeResult(303);
+
 	}
 
 	#region create blank order : 
@@ -139,6 +189,16 @@ public class OrderController(
 		if (invoice == null)
 			return NotFound();
 
+		var service = new SessionService();
+		Session session = service.Get(invoice.SessionId);
+
+		if (session.PaymentStatus.ToLower() == "paid")
+		{
+			await _salesInvoiceService.UpdateSalesInvoiceStatus(id, Status.Approve, Status.Approve);
+		    await _salesInvoiceService.UpdateSalesInvoiceSession( id, paymentIntentId: session.PaymentIntentId, cancellationToken: cancellationToken);
+		}
+		
+
 		return View(invoice); 
 	}
 
@@ -166,6 +226,54 @@ public class OrderController(
 		return View(order);
 	}
 
+
+
+
+
+	/*
+	
+
+        
+
+   
+		public IActionResult Plus(int cartid)
+        {
+            var shoppingcart = _unitOfWork.ShoppingCart.GetFirstorDefault(x => x.Id == cartid);
+            _unitOfWork.ShoppingCart.IncreaseCount(shoppingcart, 1);
+            _unitOfWork.Complete();
+            return RedirectToAction("Index");
+        }
+
+		public IActionResult Minus(int cartid)
+		{
+			var shoppingcart = _unitOfWork.ShoppingCart.GetFirstorDefault(x => x.Id == cartid);
+
+            if (shoppingcart.Count <= 1)
+            {
+                _unitOfWork.ShoppingCart.Remove(shoppingcart);
+                var count = _unitOfWork.ShoppingCart.GetAll(x => x.ApplicationUserId == shoppingcart.ApplicationUserId).ToList().Count() -1;
+                HttpContext.Session.SetInt32(SD.SessionKey, count);
+            }
+            else {
+				_unitOfWork.ShoppingCart.DecreaseCount(shoppingcart, 1);
+
+			}
+			_unitOfWork.Complete();
+			return RedirectToAction("Index");
+		}
+
+		public IActionResult Remove(int cartid)
+		{
+			var shoppingcart = _unitOfWork.ShoppingCart.GetFirstorDefault(x => x.Id == cartid);
+            _unitOfWork.ShoppingCart.Remove(shoppingcart);
+			_unitOfWork.Complete();
+            var count = _unitOfWork.ShoppingCart.GetAll(x => x.ApplicationUserId == shoppingcart.ApplicationUserId).ToList().Count();
+            HttpContext.Session.SetInt32(SD.SessionKey, count);
+            return RedirectToAction("Index");			
+		}
+
+
+	 * */
 
 
 }

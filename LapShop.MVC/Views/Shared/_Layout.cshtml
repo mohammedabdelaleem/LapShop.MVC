@@ -465,16 +465,18 @@
                                             {
                                                 <ul class="show-div shopping-cart">
                                                     @* ToDo : Make Dynamic: 333333333333333333333333333aaaaaash  *@
+                                                    @* ToDo : remove cart item on click on x ==> js + api   *@
+
                                                     @foreach (var item in cart.Items.Take(3))
                                                     {
                                                         <li>
                                                             <div class="media">
-                                                                <a href="#">
+                                                                <a asp-action="Details" asp-controller="Item" asp-route-id="@item.ItemId">
                                                                     <img alt="" class="mr-3"
                                                                     src="~/Uploads/Items/@item.IamgeName">
                                                                 </a>
                                                                 <div class="media-body">
-                                                                    <a href="#">
+                                                                    <a asp-action="Details" asp-controller="Item" asp-route-id="@item.ItemId">
                                                                         <h4>@item.IamgeName</h4>
                                                                     </a>
                                                                     <h4><span>@item.Quantity x $ @item.Price</span></h4>
@@ -514,7 +516,8 @@
                                                     <li>Your Cart Is <span style="font-weight:bold; color:red">Empty</span></li>
                                                     <li>
                                                         <div class="buttons w-100 text-center">
-                                                            <a asp-controller="Home" asp-action="Index" class="view-cart go-shoping-btn">
+                                                            @* href="#cat-id" *@
+                                                            <a href="/home/index#cat-id"  class="view-cart go-shoping-btn">
                                                                 Go Shopping
                                                             </a>
                                                         </div>
