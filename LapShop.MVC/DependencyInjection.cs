@@ -25,6 +25,9 @@ public static class DependencyInjection
 
 		services.AddRazorPages().AddRazorRuntimeCompilation();
 
+		services.Configure<StripeKeys>(configuration.GetSection(nameof(StripeKeys)));
+
+
 		#region Adding Custome Services
 		services.AddScoped<ICategoryService, CategoryService>();
 		services.AddScoped<IFileService, FileService>();

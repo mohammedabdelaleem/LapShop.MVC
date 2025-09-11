@@ -1,4 +1,6 @@
 ﻿@model OrderVm
+@using Microsoft.Extensions.Options
+@inject IOptions<StripeKeys> Stripe
 
 <h2>Checkout</h2>
 <div class="container">

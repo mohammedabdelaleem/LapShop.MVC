@@ -149,32 +149,6 @@ public class OrderController(
 
 	}
 
-	#region create blank order : 
-	//// Show blank order form (not from cart)
-	//[HttpGet]
-	//public IActionResult Create()
-	//{
-	//	return View(new OrderVm());
-	//}
-
-	//[HttpPost]
-	//public async Task<IActionResult> Create(OrderVm model, CancellationToken cancellationToken)
-	//{
-	//	if (!ModelState.IsValid)
-	//		return View(model);
-
-	//	var userId = User.GetUserId();
-	//	var cart = _cartService.Get(userId);
-
-	//	// Save the order via cart service
-	//	var invoiceId = await _cartService.SaveOrderAsync(cart, userId, cancellationToken);
-
-
-	//	// Redirect to success page
-	//	return RedirectToAction("OrderSuccess", new { id = invoiceId });
-	//}
-
-	#endregion
 
 	// Show success page with invoice details
 	[Authorize]
