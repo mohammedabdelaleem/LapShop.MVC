@@ -1,6 +1,4 @@
-﻿using System.Threading.Tasks;
-
-namespace LapShop.MVC.Services;
+﻿namespace LapShop.MVC.Services;
 
 // cart is temporarly 
 // when user make an order we grap the cart item from temp(cart) to DB (persistant: Order == SalesInvoice) Table
@@ -216,5 +214,6 @@ public class CartService(
 		
 	}
 
-
+	public int GetCartCount(string userId) => Get(userId).Items.Count();
+	
 }

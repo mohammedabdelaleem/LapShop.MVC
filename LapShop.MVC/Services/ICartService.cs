@@ -9,4 +9,5 @@ public interface ICartService
 	Task<bool> UpdateSalesInvoiceStatus(int orderId, string statusId, string paymentId, CancellationToken cancellationToken=default);
 	bool Delete(int itemId, string userId);
 	bool ClearCart(string userId);
+	int GetCartCount(string userId);
 }
