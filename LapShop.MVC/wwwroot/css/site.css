@@ -29,3 +29,23 @@ body {
 .form-floating > .form-control-plaintext:focus::placeholder, .form-floating > .form-control:focus::placeholder {
   text-align: start;
 }
+
+
+.go-shoping-btn {
+    display: inline-block;
+    margin: 10px auto;
+    padding: 10px 20px;
+    border-radius: 6px;
+    background-color: #9333EA; /* violet */
+    color: #fff;
+    font-weight: bold;
+    text-decoration: none;
+    transition: all 0.3s ease-in-out;
+}
+
+    .go-shoping-btn:hover {
+        background-color: #6D28D2; /* darker violet */
+        color: #ffffff !important;
+        transform: translateY(-2px); /* subtle lift */
+        box-shadow: 0 4px 8px rgba(0,0,0,0.15);
+    }

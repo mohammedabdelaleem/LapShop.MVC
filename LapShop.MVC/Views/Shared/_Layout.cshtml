@@ -1,6 +1,14 @@
 ﻿@inject SignInManager<ApplicationUser> _signInManager
+@inject ICartService _cartService
 
+@{
+    var cart = new ShoppingCart();
+    if (User.Identity.IsAuthenticated)
+    {
+         cart = _cartService.Get(User.GetUserId());
+    }
 
+}
 
 <!DOCTYPE html>
 <html lang="en">
@@ -37,7 +45,7 @@
 
     <!-- Animate icon -->
     <link rel="stylesheet" type="text/css" href="~/Frontend/css/animate.css">
-    
+
     <!-- Themify icon -->
     <link rel="stylesheet" type="text/css" href="~/Frontend/css/themify-icons.css">
 
@@ -138,11 +146,11 @@
                                 <div>
                                     <div class="icon-nav d-none d-sm-block">
                                         <ul>
-                                            
+
                                             <li class="onhover-div mobile-cart">
                                                 <div>
-                                                        <img src="~/Frontend/images/icon/cart.png" />
-                                                   
+                                                    <img src="~/Frontend/images/icon/cart.png" />
+
                                                 </div>
                                             </li>
                                         </ul>
@@ -350,7 +358,7 @@
                                     }else
                                     {
                                         <li><a asp-controller="Auth" asp-action="Register" data-lng="en">Register</a></li>
-                                    <li><a asp-controller="Auth" asp-action="Login" data-lng="en">Login</a></li>
+                                        <li><a asp-controller="Auth" asp-action="Login" data-lng="en">Login</a></li>
                                     }
                                 </ul>
                             </li>
@@ -376,7 +384,7 @@
                                         <div onclick="closeNav()">
                                             <div class="sidebar-back text-left">
                                                 <i class="fa fa-angle-left pr-2"
-                                                   aria-hidden="true"></i> Back
+                                                aria-hidden="true"></i> Back
                                             </div>
                                         </div>
                                         <ul id="sub-menu" class="sm pixelstrap sm-vertical">
@@ -403,7 +411,7 @@
                             <div class="brand-logo">
                                 <a href="index.html">
                                     <img src=""
-                                         class="logo img-fluid blur-up lazyload" alt="logo logo">
+                                    class="logo img-fluid blur-up lazyload" alt="logo logo">
                                 </a>
                             </div>
                         </div>
@@ -415,7 +423,7 @@
                                         <li>
                                             <div class="mobile-back text-right">
                                                 Back<i class="fa fa-angle-right pl-2"
-                                                       aria-hidden="true"></i>
+                                                aria-hidden="true"></i>
                                             </div>
                                         </li>
                                         <li>
@@ -451,64 +459,72 @@
                                                 <a asp-controller="Order" asp-action="Cart">
                                                     <img src="~/Frontend/images/icon/cart.png" />
                                                 </a>             
-                                               
+
                                             </div>
-                                            <ul class="show-div shopping-cart">
-                                                @* ToDo : Make Dynamic  *@
-                                                <li>
-                                                    <div class="media">
-                                                        <a href="#">
-                                                            <img alt="" class="mr-3"
-                                                                 src="~/Frontend/images/fashion/product/1.jpg">
-                                                        </a>
-                                                        <div class="media-body">
-                                                            <a href="#">
-                                                                <h4>item name</h4>
-                                                            </a>
-                                                            <h4><span>1 x $ 299.00</span></h4>
+                                            @if (User.Identity.IsAuthenticated && cart.Items.Count()>0)
+                                            {
+                                                <ul class="show-div shopping-cart">
+                                                    @* ToDo : Make Dynamic: 333333333333333333333333333aaaaaash  *@
+                                                    @foreach (var item in cart.Items.Take(3))
+                                                    {
+                                                        <li>
+                                                            <div class="media">
+                                                                <a href="#">
+                                                                    <img alt="" class="mr-3"
+                                                                    src="~/Uploads/Items/@item.IamgeName">
+                                                                </a>
+                                                                <div class="media-body">
+                                                                    <a href="#">
+                                                                        <h4>@item.IamgeName</h4>
+                                                                    </a>
+                                                                    <h4><span>@item.Quantity x $ @item.Price</span></h4>
+                                                                </div>
+                                                            </div>
+                                                            <div class="close-circle">
+                                                                <a href="#">
+                                                                    <i class="fa fa-times"
+                                                                    aria-hidden="true"></i>
+                                                                </a>
+                                                            </div>
+                                                        </li>
+
+                                                    }
+
+                                                    <li>
+                                                        <div class="total">
+                                                            <h5>Grand Total : <span>$@cart.Total</span></h5>
                                                         </div>
-                                                    </div>
-                                                    <div class="close-circle">
-                                                        <a href="#">
-                                                            <i class="fa fa-times"
-                                                               aria-hidden="true"></i>
-                                                        </a>
-                                                    </div>
-                                                </li>
-                                                <li>
-                                                    <div class="media">
-                                                        <a href="#">
-                                                            <img alt="" class="mr-3"
-                                                                 src="~/Frontend/images/fashion/product/2.jpg">
-                                                        </a>
-                                                        <div class="media-body">
-                                                            <a href="#">
-                                                                <h4>item name</h4>
-                                                            </a>
-                                                            <h4><span>1 x $ 299.00</span></h4>
+                                                    </li>
+                                                    <li>
+                                                        <div class="buttons">
+                                                            <a asp-controller="Order" asp-action="Cart" class="view-cart ">
+                                                                view
+                                                                cart
+                                                            </a> <a asp-controller="Order" asp-action="Checkout" class="checkout">checkout</a>
                                                         </div>
-                                                    </div>
-                                                    <div class="close-circle">
-                                                        <a href="#">
-                                                            <i class="fa fa-times"
-                                                               aria-hidden="true"></i>
-                                                        </a>
-                                                    </div>
-                                                </li>
-                                                <li>
-                                                    <div class="total">
-                                                        <h5>subtotal : <span>$299.00</span></h5>
-                                                    </div>
-                                                </li>
-                                                <li>
-                                                    <div class="buttons">
-                                                        <a asp-controller="Order" asp-action="Cart" class="view-cart">
-                                                            view
-                                                            cart
-                                                        </a> <a asp-controller="Order" asp-action="OrderSuccess" class="checkout">checkout</a>
-                                                    </div>
-                                                </li>
-                                            </ul>
+                                                    </li>
+                                                </ul>
+
+                                            }
+
+
+                                            else
+                                            {
+                                                <ul class="show-div shopping-cart">
+                                                    <li>Your Cart Is <span style="font-weight:bold; color:red">Empty</span></li>
+                                                    <li>
+                                                        <div class="buttons w-100 text-center">
+                                                            <a asp-controller="Home" asp-action="Index" class="view-cart go-shoping-btn">
+                                                                Go Shopping
+                                                            </a>
+                                                        </div>
+                                                    </li>
+                                                </ul>
+
+                                                }
+
+                                                
+                                            
                                         </li>
                                     </ul>
                                 </div>

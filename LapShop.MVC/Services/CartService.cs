@@ -114,6 +114,7 @@ public class CartService(
 				Address = model.Address,
 				Phone = model.Phone,
 				Notes = model.Notes,
+				City = model.City,
 				UserName = model.CustomerName,
 
 				//TbSalesInvoiceItems = lstInvoiceItems, // when adding sales invoice it will adding this list , but this ok when adding new invoice but what if we need to update [comparing 2 lists]
