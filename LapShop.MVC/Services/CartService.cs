@@ -103,6 +103,7 @@ public class CartService(
 					ItemId = cartItem.ItemId,
 					Qty = cartItem.Quantity,
 					InvoicePrice = cartItem.Price,
+					Total = cartItem.Quantity * cartItem.Price,
 				});
 			}
 
@@ -122,6 +123,8 @@ public class CartService(
 
 				OrderStatus = SharedData.Status.Pending,
 				PaymentStatus = SharedData.Status.Pending,
+
+				Total = lstInvoiceItems.Sum(x => x.Total),
 
 				//TbSalesInvoiceItems = lstInvoiceItems, // when adding sales invoice it will adding this list , but this ok when adding new invoice but what if we need to update [comparing 2 lists]
 			};

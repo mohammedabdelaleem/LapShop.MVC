@@ -215,7 +215,7 @@ namespace LapShop.MVC.Migrations
 
                     b.HasKey("Id");
 
-                    b.ToTable("TbCategories");
+                    b.ToTable("TbCategories", (string)null);
                 });
 
             modelBuilder.Entity("LapShop.MVC.Models.TbItem", b =>
@@ -313,7 +313,7 @@ namespace LapShop.MVC.Migrations
 
                     b.HasIndex(new[] { "OsId" }, "IX_TbItems_OsId");
 
-                    b.ToTable("TbItems");
+                    b.ToTable("TbItems", (string)null);
                 });
 
             modelBuilder.Entity("LapShop.MVC.Models.TbItemDiscount", b =>
@@ -362,7 +362,7 @@ namespace LapShop.MVC.Migrations
 
                     b.HasIndex("ItemId");
 
-                    b.ToTable("TbItemImages");
+                    b.ToTable("TbItemImages", (string)null);
                 });
 
             modelBuilder.Entity("LapShop.MVC.Models.TbItemType", b =>
@@ -397,7 +397,7 @@ namespace LapShop.MVC.Migrations
 
                     b.HasKey("Id");
 
-                    b.ToTable("TbItemTypes");
+                    b.ToTable("TbItemTypes", (string)null);
                 });
 
             modelBuilder.Entity("LapShop.MVC.Models.TbO", b =>
@@ -435,7 +435,7 @@ namespace LapShop.MVC.Migrations
 
                     b.HasKey("Id");
 
-                    b.ToTable("TbOs");
+                    b.ToTable("TbOs", (string)null);
                 });
 
             modelBuilder.Entity("LapShop.MVC.Models.TbPage", b =>
@@ -481,7 +481,7 @@ namespace LapShop.MVC.Migrations
 
                     b.HasKey("Id");
 
-                    b.ToTable("TbPages");
+                    b.ToTable("TbPages", (string)null);
                 });
 
             modelBuilder.Entity("LapShop.MVC.Models.TbPurchaseInvoice", b =>
@@ -507,7 +507,7 @@ namespace LapShop.MVC.Migrations
 
                     b.HasIndex("SupplierId");
 
-                    b.ToTable("TbPurchaseInvoices");
+                    b.ToTable("TbPurchaseInvoices", (string)null);
                 });
 
             modelBuilder.Entity("LapShop.MVC.Models.TbPurchaseInvoiceItem", b =>
@@ -538,7 +538,7 @@ namespace LapShop.MVC.Migrations
 
                     b.HasIndex("ItemId");
 
-                    b.ToTable("TbPurchaseInvoiceItems");
+                    b.ToTable("TbPurchaseInvoiceItems", (string)null);
                 });
 
             modelBuilder.Entity("LapShop.MVC.Models.TbReview", b =>
@@ -567,7 +567,7 @@ namespace LapShop.MVC.Migrations
 
                     b.HasKey("Id");
 
-                    b.ToTable("TbReviews");
+                    b.ToTable("TbReviews", (string)null);
                 });
 
             modelBuilder.Entity("LapShop.MVC.Models.TbSalesInvoice", b =>
@@ -649,7 +649,7 @@ namespace LapShop.MVC.Migrations
 
                     b.HasIndex("UserId");
 
-                    b.ToTable("TbSalesInvoices");
+                    b.ToTable("TbSalesInvoices", (string)null);
                 });
 
             modelBuilder.Entity("LapShop.MVC.Models.TbSalesInvoiceItem", b =>
@@ -686,7 +686,7 @@ namespace LapShop.MVC.Migrations
 
                     b.HasIndex("ItemId");
 
-                    b.ToTable("TbSalesInvoiceItems");
+                    b.ToTable("TbSalesInvoiceItems", (string)null);
                 });
 
             modelBuilder.Entity("LapShop.MVC.Models.TbSettings", b =>
@@ -791,7 +791,7 @@ namespace LapShop.MVC.Migrations
                     b.HasKey("Id")
                         .HasName("PK_TbSupplier");
 
-                    b.ToTable("TbSuppliers");
+                    b.ToTable("TbSuppliers", (string)null);
                 });
 
             modelBuilder.Entity("LapShop.MVC.Models.VwItem", b =>

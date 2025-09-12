@@ -5,11 +5,13 @@ namespace LapShop.MVC.Models;
 
 public partial class VwSalesInvoice
 {
-    public string? FirstName { get; set; }
+	public int Id { get; set; }
+	public string UserId { get; set; }
+
+	public string? FirstName { get; set; }
 
     public string? LastName { get; set; }
-
-    public int InvoiceId { get; set; }
+	public string Email { get; set; }
 
     public DateTime InvoiceDate { get; set; }
 
@@ -19,5 +21,5 @@ public partial class VwSalesInvoice
 
     public string? Notes { get; set; }
 
-    public int CustomerId { get; set; }
+	public decimal Total { get; set; }
 }

@@ -7,7 +7,8 @@ public class SalesInvoiceService(AppDBContext context ,
 	private readonly AppDBContext _context = context;
 	private readonly ISalesInvoiceItemsService _salesInvoiceItemsService = salesInvoiceItemsService;
 
-	public  async Task<List<VwSalesInvoice>> GetAll(CancellationToken cancellationToken=default)=>await _context.VwSalesInvoices.ToListAsync(cancellationToken);
+	public  async Task<List<VwSalesInvoice>> GetAll(CancellationToken cancellationToken=default)
+		=>await _context.VwSalesInvoices.ToListAsync(cancellationToken);
 
 	public async Task<TbSalesInvoice?> Get(int id, CancellationToken cancellationToken = default)=> await _context.TbSalesInvoices.Where(x => x.Id == id).SingleOrDefaultAsync(cancellationToken);
 
@@ -56,6 +57,7 @@ public class SalesInvoiceService(AppDBContext context ,
 				salesInvoiceObj.UpdatedDate = DateTime.UtcNow;
 				_context.TbSalesInvoices.Update(salesInvoiceObj);
 			}
+
 
 			await _context.SaveChangesAsync(cancellationToken);
 

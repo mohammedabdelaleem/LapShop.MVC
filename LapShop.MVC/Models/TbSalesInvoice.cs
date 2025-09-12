@@ -1,5 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
+﻿
 
 namespace LapShop.MVC.Models;
 
@@ -52,5 +51,5 @@ public partial class TbSalesInvoice
 
 	public decimal? Total { get; set; }
 
-	public virtual ICollection<TbSalesInvoiceItem> TbSalesInvoiceItems { get; set; } = new List<TbSalesInvoiceItem>();
+	public virtual ICollection<TbSalesInvoiceItem> TbSalesInvoiceItems { get; set; } = [];
 }
