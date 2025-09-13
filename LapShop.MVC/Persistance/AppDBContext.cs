@@ -356,6 +356,8 @@ public partial class AppDBContext : IdentityDbContext<ApplicationUser>
 			entity.Property(e => e.LastName).HasMaxLength(100);
 			entity.Property(e => e.Total).HasColumnType("decimal(18, 2)");
 			entity.Property(e => e.UserId).HasMaxLength(450);
+			entity.Property(e => e.OrderStatus).HasMaxLength(50).IsRequired();
+
 		});
 
 

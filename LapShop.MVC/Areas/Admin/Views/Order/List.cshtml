@@ -1,0 +1,88 @@
+﻿  @model List<VwSalesInvoice>
+
+
+@section styles
+{
+        <!-- Plugin css for this page -->
+        <link rel="stylesheet" href="~/Admin/vendors/datatables.net-bs4/dataTables.bootstrap4.css">
+        <!-- End plugin css for this page -->
+  }
+
+
+<div class="container-fluid page-body-wrapper">
+    <div class="main-panel">
+        <div class="content-wrapper">
+            <div class="page-header">
+                <h3 class="page-title"> Data table </h3>
+                <nav aria-label="breadcrumb">
+                    <ol class="breadcrumb">
+                        <li class="breadcrumb-item"><a href="#">Tables</a></li>
+                        <li class="breadcrumb-item active" aria-current="page">Data table</li>
+                    </ol>
+                </nav>
+            </div>
+            <div class="card">
+                <div class="card-body">
+                    <h4 class="card-title">Data table</h4>
+                    <div class="row">
+                        <div class="col-12">
+                            <table id="order-listing" class="table table-hover ">
+                                <thead>
+                                    <tr>
+                                        <th>Id</th>
+                                        <th>Name </th>
+                                        <th>Phone </th>
+                                        <th>Email </th>
+                                        <th>Order Status </th>
+                                        <th>Total </th>
+                                        <th>Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    @foreach (var item in Model)
+                                    {
+                                            <tr style="margin:0px;padding:0px;">
+
+                                            <td class="col-md-3">@item.Id</td>
+                                            <td class="col-md-">@(item.FirstName + " " + item.LastName)</td>
+                                            <td class="col-md-8">@item.Phone</td>
+                                            <td class="col-md-8">@item.Email</td>
+                                            <td class="col-md-8">@item.OrderStatus</td>
+                                            <td class="col-md-8">@item.Total</td>
+
+                                                <td class="col-md-4" style="margin:0px;padding:0px;">
+                                                  
+
+                                                    <a asp-controller="Order" asp-action="Details" asp-route-id="@item.Id" asp-area=""
+                                                       class="btn btn-danger btn-fw">@ResGeneral.lblDetails</a>
+                                                </td>
+                                            </tr>
+                                    }
+
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- content-wrapper ends -->
+    </div>
+    <!-- main-panel ends -->
+</div>
+
+@section scripts
+{
+        <!-- plugins:js -->
+        <script src="~/Admin/vendors/js/vendor.bundle.base.js"></script>
+        <!-- endinject -->
+        <!-- Plugin js for this page -->
+        <script src="~/Admin/vendors/datatables.net/jquery.dataTables.js"></script>
+        <script src="~/Admin/vendors/datatables.net-bs4/dataTables.bootstrap4.js"></script>
+        <!-- End plugin js for this page -->
+        <!-- Custom js for this page -->
+        <script src="~/Admin/js/data-table.js"></script>
+        <!-- End custom js for this page -->
+  }
+
+

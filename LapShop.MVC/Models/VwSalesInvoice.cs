@@ -10,8 +10,12 @@ public partial class VwSalesInvoice
 
     public string? LastName { get; set; }
 	public string Email { get; set; }
+	public string OrderStatus { get; set; }
+	public string Phone { get; set; }
 
-    public DateTime InvoiceDate { get; set; }
+
+
+	public DateTime InvoiceDate { get; set; }
 
     public DateTime DelivryDate { get; set; }
 

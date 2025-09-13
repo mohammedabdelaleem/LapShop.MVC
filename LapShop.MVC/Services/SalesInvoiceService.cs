@@ -12,6 +12,13 @@ public class SalesInvoiceService(AppDBContext context ,
 	public  async Task<List<VwSalesInvoice>> GetAll(CancellationToken cancellationToken=default)
 		=>await _context.VwSalesInvoices.ToListAsync(cancellationToken);
 
+	public async Task<List<VwSalesInvoice>> GetAllByUserIdAsync(string userId, CancellationToken cancellationToken = default)
+		=>await _context.VwSalesInvoices
+			.Where(i => i.UserId == userId)
+			.OrderByDescending(i => i.InvoiceDate)
+			.ToListAsync(cancellationToken);
+	
+
 	public async Task<TbSalesInvoice?> Get(int id, CancellationToken cancellationToken = default)=> await _context.TbSalesInvoices.Where(x => x.Id == id).SingleOrDefaultAsync(cancellationToken);
 
 	public async Task<bool> Delete(int id, CancellationToken cancellationToken = default)
@@ -119,14 +126,6 @@ public class SalesInvoiceService(AppDBContext context ,
 			return 0m;
 
 		return lstItems.Sum(x => x.Qty * x.InvoicePrice);
-	}
-	public async Task<List<TbSalesInvoice>> GetAllByUserIdAsync(string userId, CancellationToken cancellationToken = default)
-	{
-		return await _context.TbSalesInvoices
-			.Include(i => i.TbSalesInvoiceItems)
-			.Where(i => i.UserId == userId)
-			.OrderByDescending(i => i.InvoiceDate)
-			.ToListAsync(cancellationToken);
 	}
 
 	public async Task<TbSalesInvoice?> GetByIdAsync(int id, CancellationToken cancellationToken = default)

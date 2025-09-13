@@ -1,4 +1,4 @@
-﻿@model IEnumerable<TbSalesInvoice>
+﻿@model IEnumerable<VwSalesInvoice>
 
 @{
     ViewData["Title"] = "My Orders";
@@ -31,23 +31,11 @@ else
                     <td>@order.Id</td>
                     <td>@order.InvoiceDate.ToString("yyyy-MM-dd")</td>
                     <td>@order.DelivryDate.ToString("yyyy-MM-dd")</td>
-                    <td>@order.TbSalesInvoiceItems.Sum(i => i.Qty * i.InvoicePrice)</td>
+                    <td>@order.Total</td>
+                    <td>@order.OrderStatus</td>
+
                     <td>
-                        @if (order.CurrentState == 1)
-                        {
-                            <span class="badge bg-warning">Pending</span>
-                        }
-                        else if (order.CurrentState == 2)
-                        {
-                            <span class="badge bg-success">Completed</span>
-                        }
-                        else
-                        {
-                            <span class="badge bg-secondary">Unknown</span>
-                        }
-                    </td>
-                    <td>
-                        <a asp-action="OrderDetails" asp-route-id="@order.Id" class="btn btn-sm btn-primary">View</a>
+                        <a asp-action="Details" asp-route-id="@order.Id" class="btn btn-sm btn-primary">View</a>
                     </td>
                 </tr>
             }

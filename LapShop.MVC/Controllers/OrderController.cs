@@ -188,7 +188,7 @@ public class OrderController(
 	}
 
 	[Authorize]
-	public async Task<IActionResult> OrderDetails(int id, CancellationToken cancellationToken = default)
+	public async Task<IActionResult> Details(int id, CancellationToken cancellationToken = default)
 	{
 		var userId = User.GetUserId();
 
