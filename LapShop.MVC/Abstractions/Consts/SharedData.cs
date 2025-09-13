@@ -2,7 +2,6 @@
 
 public static class SharedData
 {
-	//public const string AdminArea = "admin";
 	public enum SettingsPhotoes
 	{
 		Logo = 1 , 

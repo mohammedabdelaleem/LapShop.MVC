@@ -1,9 +1,12 @@
-﻿@model FullOrderVm
+﻿@model TbSalesInvoice
 @using LapShop.MVC.Abstractions.Consts ;
+
 <form method="post">
 	<div class="container">
+		<div asp-validation-summary="All" class="text-danger mb-3"></div>
 		<div>
-			<input hidden asp-for="SalesInvoiceVm.InvoiceId" />
+			<input hidden asp-for="Id" />
+
 			<div class="container rounded p-2">
 				<div class="row">
 					<div class="col-12 col-lg-6 pb-4">
@@ -16,45 +19,45 @@
 							<div class="col-3">Name</div>
 							<div class="col-9">
 
-								<input asp-for="SalesInvoiceVm.Name" type="text" class="form-control" />
-								<span asp-validation-for="SalesInvoiceVm.Name" class="text-danger"></span>
+								<input asp-for="UserName" type="text" class="form-control" />
+								<span asp-validation-for="UserName" class="text-danger"></span>
 
 							</div>
 						</div>
 						<div class="row my-1">
 							<div class="col-3">Phone</div>
 							<div class="col-9">
-								<input asp-for="SalesInvoiceVm.Phone" type="text" class="form-control" />
-								<span asp-validation-for="SalesInvoiceVm.Phone" class="text-danger"></span>
+								<input asp-for="Phone" type="text" class="form-control" />
+								<span asp-validation-for="Phone" class="text-danger"></span>
 							</div>
 						</div>
 						<div class="row my-1">
 							<div class="col-3">Address</div>
 							<div class="col-9">
 
-								<input asp-for="SalesInvoiceVm" type="text" class="form-control" />
-								<span asp-validation-for="SalesInvoiceVm.Address" class="text-danger"></span>
+								<input asp-for="Address" type="text" class="form-control" />
+								<span asp-validation-for="Address" class="text-danger"></span>
 							</div>
 						</div>
 						<div class="row my-1">
 							<div class="col-3">City</div>
 							<div class="col-9">
-								<input type="text" asp-for="SalesInvoiceVm.City" class="form-control" />
-								<span asp-validation-for="SalesInvoiceVm.City" class="text-danger"></span>
+								<input type="text" asp-for="City" class="form-control" />
+								<span asp-validation-for="City" class="text-danger"></span>
 							</div>
 						</div>
 
 						<div class="row my-1">
 							<div class="col-3">Email</div>
 							<div class="col-9">
-								<input asp-for="SalesInvoiceVm.Email" readonly type="text" class="form-control" />
+								<input asp-for="@Model.User.Email" readonly type="text" class="form-control" />
 							</div>
 						</div>
 						<div class="row my-1">
 							<div class="col-3">Order Date</div>
 							<div class="col-9">
 
-								<input value="@Model.SalesInvoiceVm.InvoiceDate.ToShortDateString()" readonly type="text" class="form-control" />
+								<input value="InvoiceDate.ToShortDateString()" readonly type="text" class="form-control" />
 
 							</div>
 						</div>
@@ -62,7 +65,7 @@
 							<div class="col-3">Carrier</div>
 							<div class="col-9">
 
-								<input asp-for="SalesInvoiceVm.DelivryManId" id="carrier" type="text" class="form-control" />
+								<input asp-for="DelivryManId" id="carrier" type="text" class="form-control" />
 
 							</div>
 						</div>
@@ -70,25 +73,25 @@
 							<div class="col-3">Tracking Number</div>
 							<div class="col-9">
 
-								<input asp-for="SalesInvoiceVm.TrackingNumber" id="tracking" type="text" class="form-control" />
+								<input asp-for="TrackingNumber" id="tracking" type="text" class="form-control" />
 							</div>
 						</div>
 						<div class="row my-1">
 							<div class="col-3">Shipping Date</div>
 							<div class="col-9">
-								<input value="@Model.SalesInvoiceVm.DelivryDate.ToShortDateString()" type="text" class="form-control" />
+								<input value="@Model.DelivryDate.ToShortDateString()" type="text" class="form-control" />
 							</div>
 						</div>
 						<div class="row my-1">
 							<div class="col-3">Session ID</div>
 							<div class="col-9">
-								<input type="text" asp-for="SalesInvoiceVm.SessionId" readonly class="form-control" />
+								<input type="text" asp-for="SessionId" readonly class="form-control" />
 							</div>
 						</div>
 						<div class="row my-1">
 							<div class="col-3">Payment Intent ID</div>
 							<div class="col-9">
-								<input type="text" asp-for="SalesInvoiceVm.PaymentIntentId" readonly class="form-control" />
+								<input type="text" asp-for="PaymentIntentId" readonly class="form-control" />
 							</div>
 						</div>
 
@@ -96,17 +99,17 @@
 
 							<div class="col-3">Payment Date</div>
 							<div class="col-9">
-								<input value="@Model.SalesInvoiceVm.DelivryDate.ToShortDateString()" type="text" class="form-control" />
+								<input value="@Model.PaymentDate.ToShortDateString()" type="text" class="form-control" />
 							</div>
 
 						</div>
 						<div class="row my-1">
 							<div class="col-3">Payment Status</div>
 							<div class="col-9">
-								<input type="text" asp-for="SalesInvoiceVm.PaymentStatus" class="form-control" />
+								<input type="text" asp-for="PaymentStatus" class="form-control" />
 							</div>
 						</div>
-						<input type="submit" asp-action="UpdateOrderDetails" class="btn btn-primary form-control my-1" value="Update Pickup Details" />
+						<input type="submit" asp-action="Details" class="btn btn-primary form-control my-1" value="Update Pickup Details" />
 
 
 
@@ -115,10 +118,10 @@
 						<h4 class="d-flex justify-content-between align-items-center mb-3">
 							<span>Order Summary</span>
 						</h4>
-						<label class="btn btn-outline-primary form-control my-2">Order Status - @Model.SalesInvoiceVm.OrderStatus</label>
+						<label class="btn btn-outline-primary form-control my-2">Order Status - @Model.OrderStatus</label>
 
 						<ul class="list-group mb-3">
-							@foreach (var item in Model.SalesInvoiceItems)
+							@foreach (var item in Model.TbSalesInvoiceItems)
 							{
 								<li class="list-group-item d-flex justify-content-between p-2">
 									<div class="row container">
@@ -142,20 +145,20 @@
 										<h5 class="text-white">TOTAL </h5>
 									</div>
 									<div class="col-6 text-end">
-										<h5 class="text-white">@(Model.SalesInvoiceVm.Total.ToString("c"))</h5>
+										<h5 class="text-white">@(Model.Total?.ToString("c"))</h5>
 									</div>
 								</div>
 							</li>
 						</ul>
-						@if (Model.SalesInvoiceVm.OrderStatus == SharedData.Status.Approve)
+						@if (Model.OrderStatus == SharedData.Status.Approve)
 						{
 							<input type="submit" asp-action="StartProccess" class="btn btn-primary" value="Start Proccess" />
 						}
-						@if (Model.SalesInvoiceVm.OrderStatus == SharedData.Status.Proccessing)
+						@if (Model.OrderStatus == SharedData.Status.Proccessing)
 						{
 							<input type="submit" asp-action="StartShip" onclick="return CheckData()" class="btn btn-success" value="Start Shipping" />
 						}
-						@if (Model.SalesInvoiceVm.OrderStatus != SharedData.Status.Cancelled || Model.SalesInvoiceVm.OrderStatus != SharedData.Status.Refund)
+						@if (Model.OrderStatus != SharedData.Status.Cancelled || Model.OrderStatus != SharedData.Status.Refund)
 						{
 							<input type="submit" class="btn btn-danger" asp-action="CancelOrder" value="Cancel Order" />
 						}

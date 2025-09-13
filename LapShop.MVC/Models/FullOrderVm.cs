@@ -2,7 +2,7 @@
 
 public class FullOrderVm
 {
-	public VwSalesInvoice SalesInvoiceVm { get; set; }
+	public TbSalesInvoice SalesInvoice { get; set; }
 	public List<TbSalesInvoiceItem> SalesInvoiceItems { get; set; } = [];
 
 }

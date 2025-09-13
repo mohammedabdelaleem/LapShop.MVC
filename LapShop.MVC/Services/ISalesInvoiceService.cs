@@ -8,7 +8,8 @@ public interface ISalesInvoiceService
 	Task<VwSalesInvoice?> GetFromVwAsync(int id, CancellationToken cancellationToken = default);
 	Task<TbSalesInvoice?> GetFromTblAsync(int id, CancellationToken cancellationToken = default);
 
-	public Task<bool> SaveAsync(TbSalesInvoice Item, List<TbSalesInvoiceItem> lstItems, bool isNew, string userId, CancellationToken cancellationToken = default);
+	 Task<bool> SaveAsync(TbSalesInvoice Item, List<TbSalesInvoiceItem> lstItems, bool isNew, string userId, CancellationToken cancellationToken = default);
+	Task<bool> UpdateAsync(TbSalesInvoice invoice, CancellationToken cancellationToken = default);
 	Task<bool> UpdateSalesInvoiceStatusAsync(int InvoiceId, string statusId, string paymentStatus, CancellationToken cancellationToken = default);
 	Task<bool> UpdateSalesInvoiceSessionAsync(int InvoiceId, string? sessionsId = default, string? paymentIntentId = default, CancellationToken cancellationToken = default);
 	Task<bool> DeleteAsync(int id, CancellationToken cancellationToken = default);

@@ -23,6 +23,7 @@ public class SalesInvoiceService(AppDBContext context ,
 	public async Task<TbSalesInvoice?> GetFromTblAsync(int id, CancellationToken cancellationToken = default)
 	{
 		return await _context.TbSalesInvoices
+			.Include(x=>x.User)
 			.Include(i => i.TbSalesInvoiceItems)
 			.ThenInclude(item => item.Item)
 			.FirstOrDefaultAsync(i => i.Id == id, cancellationToken);
@@ -88,6 +89,11 @@ public class SalesInvoiceService(AppDBContext context ,
 			await transaction.RollbackAsync(cancellationToken);
 			throw new InvalidOperationException("Failed to save sales invoice.", ex);
 		}
+	}
+	public async Task<bool> UpdateAsync(TbSalesInvoice invoice, CancellationToken cancellationToken = default)
+	{
+		 _context.TbSalesInvoices.Update(invoice);
+		return await _context.SaveChangesAsync(cancellationToken) > 0;
 	}
 
 	public async Task<bool> UpdateSalesInvoiceStatusAsync(int InvoiceId, string newStatus, string paymentStatus, CancellationToken cancellationToken = default)

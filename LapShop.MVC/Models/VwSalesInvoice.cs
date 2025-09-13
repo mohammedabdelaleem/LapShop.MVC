@@ -18,6 +18,7 @@ public partial class VwSalesInvoice
 	public string? SessionId { get; set; }
 	public string? PaymentIntentId { get; set; }
 	public string? PaymentStatus { get; set; }
+	public DateTime PaymentDate { get; set; }
 
 	public DateTime InvoiceDate { get; set; }
 
