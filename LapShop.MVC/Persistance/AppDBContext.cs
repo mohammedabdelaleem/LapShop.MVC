@@ -351,9 +351,8 @@ public partial class AppDBContext : IdentityDbContext<ApplicationUser>
 
 			entity.Property(e => e.DelivryDate).HasColumnType("datetime");
 			entity.Property(e => e.Email).HasMaxLength(256);
-			entity.Property(e => e.FirstName).HasMaxLength(100);
 			entity.Property(e => e.InvoiceDate).HasColumnType("datetime");
-			entity.Property(e => e.LastName).HasMaxLength(100);
+			entity.Property(e => e.Name).HasMaxLength(400);
 			entity.Property(e => e.Total).HasColumnType("decimal(18, 2)");
 			entity.Property(e => e.UserId).HasMaxLength(450);
 			entity.Property(e => e.OrderStatus).HasMaxLength(50).IsRequired();

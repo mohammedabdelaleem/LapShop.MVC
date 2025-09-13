@@ -5,7 +5,7 @@
     var cart = new ShoppingCart();
     if (User.Identity.IsAuthenticated)
     {
-         cart = _cartService.Get(User.GetUserId());
+        cart = _cartService.Get(User.GetUserId());
     }
 
 }
@@ -429,6 +429,12 @@
                                         <li>
                                             <a asp-controller="Home" asp-action="Index">Home</a>
                                         </li>
+                                        @if(User.Identity.IsAuthenticated)
+                                        {
+                                            <li>
+                                                <a asp-controller="Order" asp-action="MyOrders" >My Orders</a>
+                                            </li>
+                                        }
                                         <li>
                                             <a asp-controller="Item" asp-action="Index">Products</a>
                                         </li>

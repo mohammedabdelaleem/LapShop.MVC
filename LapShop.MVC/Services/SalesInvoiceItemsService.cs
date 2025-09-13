@@ -12,8 +12,9 @@ public class SalesInvoiceItemsService(AppDBContext context) : ISalesInvoiceItems
 
 	public async Task<List<TbSalesInvoiceItem>> GetSalesInvoiceItemsForSalesInvoiceId(int id, CancellationToken	cancellationToken=default)
 			=>await _context.TbSalesInvoiceItems
-						.Where(x=>x.InvoiceId == id)
-						.ToListAsync(cancellationToken);
+				.Include(x=>x.Item)
+				.Where(x=>x.InvoiceId == id)
+				.ToListAsync(cancellationToken);
 
 
 	// dealing With 2 Lists

@@ -141,7 +141,7 @@ public class OrderController(
 
 		var service = new SessionService();
 		Session session = service.Create(options);
-		await _salesInvoiceService.UpdateSalesInvoiceSession(invoiceId, sessionsId: session.Id);
+		await _salesInvoiceService.UpdateSalesInvoiceSessionAsync(invoiceId, sessionsId: session.Id);
 
 
 		Response.Headers.Add("Location", session.Url);
@@ -168,8 +168,8 @@ public class OrderController(
 
 		if (session.PaymentStatus.ToLower() == "paid")
 		{
-			await _salesInvoiceService.UpdateSalesInvoiceStatus(id, Status.Approve, Status.Approve);
-		    await _salesInvoiceService.UpdateSalesInvoiceSession( id, paymentIntentId: session.PaymentIntentId, cancellationToken: cancellationToken);
+			await _salesInvoiceService.UpdateSalesInvoiceStatusAsync(id, Status.Approve, Status.Approve);
+		    await _salesInvoiceService.UpdateSalesInvoiceSessionAsync( id, paymentIntentId: session.PaymentIntentId, cancellationToken: cancellationToken);
 		}
 		
 
@@ -192,7 +192,7 @@ public class OrderController(
 	{
 		var userId = User.GetUserId();
 
-		var order = await _salesInvoiceService.GetByIdAsync(id, cancellationToken);
+		var order = await _salesInvoiceService.GetFromTblAsync(id, cancellationToken);
 	
 		if  (order == null || (order.UserId != userId && !User.IsInRole(DefaultRoles.Admin) )) 
 			return NotFound();

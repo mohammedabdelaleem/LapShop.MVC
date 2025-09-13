@@ -42,8 +42,8 @@
                                     @foreach (var item in Model)
                                     {
                                         <tr>
-                                            <td>@item.Id</td>
-                                            <td>@(item.FirstName + " " + item.LastName)</td>
+                                            <td>@item.InvoiceId</td>
+                                            <td>@item.Name </td>
                                             <td>@item.Phone</td>
                                             <td>@item.Email</td>
                                             <td>@item.OrderStatus</td>
@@ -51,8 +51,8 @@
                                             <td>
                                                 <a asp-controller="Order"
                                                    asp-action="Details"
-                                                   asp-area=""
-                                                   asp-route-id="@item.Id"
+                                                   asp-area="admin"
+                                                   asp-route-id="@item.InvoiceId"
                                                    class="btn p-2 btn-sm btn-warning">
                                                     @ResGeneral.lblDetails
                                                 </a>
