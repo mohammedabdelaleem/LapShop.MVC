@@ -193,8 +193,8 @@ public class OrderController(
 		var userId = User.GetUserId();
 
 		var order = await _salesInvoiceService.GetByIdAsync(id, cancellationToken);
-
-		if (order == null || order.UserId != userId)
+	
+		if  (order == null || (order.UserId != userId && !User.IsInRole(DefaultRoles.Admin) )) 
 			return NotFound();
 
 		return View(order);

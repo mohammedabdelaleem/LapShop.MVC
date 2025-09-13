@@ -132,7 +132,7 @@ public class SalesInvoiceService(AppDBContext context ,
 	{
 		return await _context.TbSalesInvoices
 			.Include(i => i.TbSalesInvoiceItems)
-			.ThenInclude(item => item.Item) // include navigation if you have it
+			.ThenInclude(item => item.Item) 
 			.FirstOrDefaultAsync(i => i.Id == id, cancellationToken);
 	}
 

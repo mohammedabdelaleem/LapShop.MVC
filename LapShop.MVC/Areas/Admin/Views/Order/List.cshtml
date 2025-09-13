@@ -41,22 +41,23 @@
                                 <tbody>
                                     @foreach (var item in Model)
                                     {
-                                            <tr style="margin:0px;padding:0px;">
-
-                                            <td class="col-md-3">@item.Id</td>
-                                            <td class="col-md-">@(item.FirstName + " " + item.LastName)</td>
-                                            <td class="col-md-8">@item.Phone</td>
-                                            <td class="col-md-8">@item.Email</td>
-                                            <td class="col-md-8">@item.OrderStatus</td>
-                                            <td class="col-md-8">@item.Total</td>
-
-                                                <td class="col-md-4" style="margin:0px;padding:0px;">
-                                                  
-
-                                                    <a asp-controller="Order" asp-action="Details" asp-route-id="@item.Id" asp-area=""
-                                                       class="btn btn-danger btn-fw">@ResGeneral.lblDetails</a>
-                                                </td>
-                                            </tr>
+                                        <tr>
+                                            <td>@item.Id</td>
+                                            <td>@(item.FirstName + " " + item.LastName)</td>
+                                            <td>@item.Phone</td>
+                                            <td>@item.Email</td>
+                                            <td>@item.OrderStatus</td>
+                                            <td>@item.Total.ToString("C")</td> <!-- formatted currency -->
+                                            <td>
+                                                <a asp-controller="Order"
+                                                   asp-action="Details"
+                                                   asp-area=""
+                                                   asp-route-id="@item.Id"
+                                                   class="btn p-2 btn-sm btn-warning">
+                                                    @ResGeneral.lblDetails
+                                                </a>
+                                            </td>
+                                        </tr>
                                     }
 
                                 </tbody>
