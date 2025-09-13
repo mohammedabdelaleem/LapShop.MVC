@@ -9,8 +9,8 @@ public partial class TbSalesInvoice
     public DateTime InvoiceDate { get; set; }
 
 
-    // carrier 
-    public int? DelivryManId { get; set; }
+	// carrier DelivryManId
+	public string? DelivryManId { get; set; }
 	public DateTime DelivryDate { get; set; }
 
 	// sign in user 

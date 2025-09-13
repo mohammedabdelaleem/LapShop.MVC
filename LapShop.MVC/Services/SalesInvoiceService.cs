@@ -92,7 +92,8 @@ public class SalesInvoiceService(AppDBContext context ,
 	}
 	public async Task<bool> UpdateAsync(TbSalesInvoice invoice, CancellationToken cancellationToken = default)
 	{
-		 _context.TbSalesInvoices.Update(invoice);
+		_context.TbSalesInvoices.Update(invoice);
+
 		return await _context.SaveChangesAsync(cancellationToken) > 0;
 	}
 

@@ -5,43 +5,43 @@ namespace LapShop.MVC.Persistance;
 
 public partial class AppDBContext : IdentityDbContext<ApplicationUser>
 {
-    public AppDBContext()
-    {
-    }
+	public AppDBContext()
+	{
+	}
 
-    public AppDBContext(DbContextOptions<AppDBContext> options)
-        : base(options)
-    {
-    }
+	public AppDBContext(DbContextOptions<AppDBContext> options)
+		: base(options)
+	{
+	}
 
 	#region Tables = DBSETs
 	public virtual DbSet<TbBusinessInfo> TbBusinessInfos { get; set; }
 
-    public virtual DbSet<TbCashTransacion> TbCashTransacions { get; set; }
+	public virtual DbSet<TbCashTransacion> TbCashTransacions { get; set; }
 
-    public virtual DbSet<TbCategory> TbCategories { get; set; }
+	public virtual DbSet<TbCategory> TbCategories { get; set; }
 
-    //public virtual DbSet<TbCustomer> TbCustomers { get; set; }
+	//public virtual DbSet<TbCustomer> TbCustomers { get; set; }
 
-    public virtual DbSet<TbItem> TbItems { get; set; }
+	public virtual DbSet<TbItem> TbItems { get; set; }
 
-    public virtual DbSet<TbItemDiscount> TbItemDiscounts { get; set; }
+	public virtual DbSet<TbItemDiscount> TbItemDiscounts { get; set; }
 
-    public virtual DbSet<TbItemImage> TbItemImages { get; set; }
+	public virtual DbSet<TbItemImage> TbItemImages { get; set; }
 
-    public virtual DbSet<TbItemType> TbItemTypes { get; set; }
+	public virtual DbSet<TbItemType> TbItemTypes { get; set; }
 
-    public virtual DbSet<TbO> TbOs { get; set; }
+	public virtual DbSet<TbO> TbOs { get; set; }
 
-    public virtual DbSet<TbPurchaseInvoice> TbPurchaseInvoices { get; set; }
+	public virtual DbSet<TbPurchaseInvoice> TbPurchaseInvoices { get; set; }
 
-    public virtual DbSet<TbPurchaseInvoiceItem> TbPurchaseInvoiceItems { get; set; }
+	public virtual DbSet<TbPurchaseInvoiceItem> TbPurchaseInvoiceItems { get; set; }
 
-    public virtual DbSet<TbSalesInvoice> TbSalesInvoices { get; set; }
+	public virtual DbSet<TbSalesInvoice> TbSalesInvoices { get; set; }
 
-    public virtual DbSet<TbSalesInvoiceItem> TbSalesInvoiceItems { get; set; }
+	public virtual DbSet<TbSalesInvoiceItem> TbSalesInvoiceItems { get; set; }
 
-    public virtual DbSet<TbSlider> TbSliders { get; set; }
+	public virtual DbSet<TbSlider> TbSliders { get; set; }
 	public virtual DbSet<TbSettings> TbSettings { get; set; }
 	public virtual DbSet<TbPage> TbPages { get; set; }
 
@@ -51,11 +51,11 @@ public partial class AppDBContext : IdentityDbContext<ApplicationUser>
 
 	public virtual DbSet<VwItem> VwItems { get; set; }
 
-    public virtual DbSet<VwItemCategory> VwItemCategories { get; set; }
+	public virtual DbSet<VwItemCategory> VwItemCategories { get; set; }
 
-    public virtual DbSet<VwItemsOutOfInvoice> VwItemsOutOfInvoices { get; set; }
+	public virtual DbSet<VwItemsOutOfInvoice> VwItemsOutOfInvoices { get; set; }
 
-    public virtual DbSet<VwSalesInvoice> VwSalesInvoices { get; set; }
+	public virtual DbSet<VwSalesInvoice> VwSalesInvoices { get; set; }
 
 
 
@@ -63,9 +63,9 @@ public partial class AppDBContext : IdentityDbContext<ApplicationUser>
 
 
 	protected override void OnModelCreating(ModelBuilder modelBuilder)
-    {
-       
-        base.OnModelCreating(modelBuilder);
+	{
+
+		base.OnModelCreating(modelBuilder);
 		modelBuilder.ApplyConfigurationsFromAssembly(Assembly.GetExecutingAssembly());
 
 
@@ -81,138 +81,138 @@ public partial class AppDBContext : IdentityDbContext<ApplicationUser>
 
 		modelBuilder.UseCollation("SQL_Latin1_General_CP1_CI_AS");
 
-    
-        modelBuilder.Entity<TbBusinessInfo>(entity =>
-        {
-            entity.HasKey(e => e.Id);
 
-           entity.ToTable("TbBusinessInfo");
+		modelBuilder.Entity<TbBusinessInfo>(entity =>
+		{
+			entity.HasKey(e => e.Id);
 
-        //    entity.HasIndex(e => e.CutomerId, "IX_TbBusinessInfo_CutomerId").IsUnique();
+			entity.ToTable("TbBusinessInfo");
 
-            entity.Property(e => e.Budget).HasColumnType("decimal(8, 2)");
-            entity.Property(e => e.BusinessCardNumber).HasMaxLength(20);
+			//    entity.HasIndex(e => e.CutomerId, "IX_TbBusinessInfo_CutomerId").IsUnique();
 
-        //    entity.HasOne(d => d.Cutomer).WithOne(p => p.TbBusinessInfo).HasForeignKey<TbBusinessInfo>(d => d.CutomerId);
-        });
+			entity.Property(e => e.Budget).HasColumnType("decimal(8, 2)");
+			entity.Property(e => e.BusinessCardNumber).HasMaxLength(20);
 
-        modelBuilder.Entity<TbCashTransacion>(entity =>
-        {
-            entity.HasKey(e => e.Id);
+			//    entity.HasOne(d => d.Cutomer).WithOne(p => p.TbBusinessInfo).HasForeignKey<TbBusinessInfo>(d => d.CutomerId);
+		});
 
-            entity.ToTable("TbCashTransacion");
+		modelBuilder.Entity<TbCashTransacion>(entity =>
+		{
+			entity.HasKey(e => e.Id);
 
-            entity.Property(e => e.CashDate).HasColumnType("datetime");
-            entity.Property(e => e.CashValue).HasColumnType("decimal(8, 2)");
-        });
+			entity.ToTable("TbCashTransacion");
 
-        modelBuilder.Entity<TbCategory>(entity =>
-        {
-            entity.HasKey(e => e.Id);
+			entity.Property(e => e.CashDate).HasColumnType("datetime");
+			entity.Property(e => e.CashValue).HasColumnType("decimal(8, 2)");
+		});
 
-            entity.Property(e => e.CategoryName).HasMaxLength(100);
-            entity.Property(e => e.CreatedBy).HasDefaultValue("");
-            entity.Property(e => e.ImageName).HasDefaultValue("");
-        });
+		modelBuilder.Entity<TbCategory>(entity =>
+		{
+			entity.HasKey(e => e.Id);
 
-        //modelBuilder.Entity<TbCustomer>(entity =>
-        //{
-        //    entity.HasKey(e => e.CustomerId);
+			entity.Property(e => e.CategoryName).HasMaxLength(100);
+			entity.Property(e => e.CreatedBy).HasDefaultValue("");
+			entity.Property(e => e.ImageName).HasDefaultValue("");
+		});
 
-        //    entity.Property(e => e.CustomerName).HasMaxLength(100);
-        //});
+		//modelBuilder.Entity<TbCustomer>(entity =>
+		//{
+		//    entity.HasKey(e => e.CustomerId);
 
-        modelBuilder.Entity<TbItem>(entity =>
-        {
-            entity.HasKey(e => e.Id);
+		//    entity.Property(e => e.CustomerName).HasMaxLength(100);
+		//});
 
-            entity.HasIndex(e => e.ItemTypeId, "IX_TbItems_ItemTypeId");
+		modelBuilder.Entity<TbItem>(entity =>
+		{
+			entity.HasKey(e => e.Id);
 
-            entity.HasIndex(e => e.OsId, "IX_TbItems_OsId");
+			entity.HasIndex(e => e.ItemTypeId, "IX_TbItems_ItemTypeId");
 
-            entity.Property(e => e.CreatedBy).HasDefaultValue("");
-            entity.Property(e => e.CreatedDate).HasDefaultValue(new DateTime(2020, 9, 20, 0, 0, 0, 0, DateTimeKind.Unspecified));
-            entity.Property(e => e.ImageName).HasMaxLength(200);
-            entity.Property(e => e.ItemName).HasMaxLength(100);
-            entity.Property(e => e.ItemTypeId).HasDefaultValue(0);
-            entity.Property(e => e.OsId).HasDefaultValue(0);
-            entity.Property(e => e.PurchasePrice).HasColumnType("decimal(8, 2)");
-            entity.Property(e => e.SalesPrice).HasColumnType("decimal(8, 2)");
+			entity.HasIndex(e => e.OsId, "IX_TbItems_OsId");
 
-            entity.HasOne(d => d.Category).WithMany(p => p.TbItems)
-                .HasForeignKey(d => d.CategoryId)
-                .OnDelete(DeleteBehavior.ClientSetNull)
-                .HasConstraintName("FK_TbItems_TbCategories");
+			entity.Property(e => e.CreatedBy).HasDefaultValue("");
+			entity.Property(e => e.CreatedDate).HasDefaultValue(new DateTime(2020, 9, 20, 0, 0, 0, 0, DateTimeKind.Unspecified));
+			entity.Property(e => e.ImageName).HasMaxLength(200);
+			entity.Property(e => e.ItemName).HasMaxLength(100);
+			entity.Property(e => e.ItemTypeId).HasDefaultValue(0);
+			entity.Property(e => e.OsId).HasDefaultValue(0);
+			entity.Property(e => e.PurchasePrice).HasColumnType("decimal(8, 2)");
+			entity.Property(e => e.SalesPrice).HasColumnType("decimal(8, 2)");
 
-            entity.HasOne(d => d.ItemType).WithMany(p => p.TbItems)
-                .HasForeignKey(d => d.ItemTypeId)
-                .HasConstraintName("FK_TbItems_TbItemTypes");
+			entity.HasOne(d => d.Category).WithMany(p => p.TbItems)
+				.HasForeignKey(d => d.CategoryId)
+				.OnDelete(DeleteBehavior.ClientSetNull)
+				.HasConstraintName("FK_TbItems_TbCategories");
 
-            entity.HasOne(d => d.Os).WithMany(p => p.TbItems)
-                .HasForeignKey(d => d.OsId)
-                .HasConstraintName("FK_TbItems_TbOs");
+			entity.HasOne(d => d.ItemType).WithMany(p => p.TbItems)
+				.HasForeignKey(d => d.ItemTypeId)
+				.HasConstraintName("FK_TbItems_TbItemTypes");
 
-            //entity.HasMany(d => d.Customers).WithMany(p => p.Items)
-            //    .UsingEntity<Dictionary<string, object>>(
-            //        "TbCustomerItem",
-            //        r => r.HasOne<TbCustomer>().WithMany().HasForeignKey("CustomerId"),
-            //        l => l.HasOne<TbItem>().WithMany().HasForeignKey("ItemId"),
-            //        j =>
-            //        {
-            //            j.HasKey("ItemId", "CustomerId");
-            //            j.ToTable("TbCustomerItems");
-            //            j.HasIndex(new[] { "CustomerId" }, "IX_TbCustomerItems_CustomerId");
-            //        });
-        });
+			entity.HasOne(d => d.Os).WithMany(p => p.TbItems)
+				.HasForeignKey(d => d.OsId)
+				.HasConstraintName("FK_TbItems_TbOs");
 
-        modelBuilder.Entity<TbItemDiscount>(entity =>
-        {
-            entity.HasKey(e => e.Id);
+			//entity.HasMany(d => d.Customers).WithMany(p => p.Items)
+			//    .UsingEntity<Dictionary<string, object>>(
+			//        "TbCustomerItem",
+			//        r => r.HasOne<TbCustomer>().WithMany().HasForeignKey("CustomerId"),
+			//        l => l.HasOne<TbItem>().WithMany().HasForeignKey("ItemId"),
+			//        j =>
+			//        {
+			//            j.HasKey("ItemId", "CustomerId");
+			//            j.ToTable("TbCustomerItems");
+			//            j.HasIndex(new[] { "CustomerId" }, "IX_TbCustomerItems_CustomerId");
+			//        });
+		});
 
-            entity.ToTable("TbItemDiscount");
+		modelBuilder.Entity<TbItemDiscount>(entity =>
+		{
+			entity.HasKey(e => e.Id);
 
-            entity.HasIndex(e => e.ItemId, "IX_TbItemDiscount_ItemId");
+			entity.ToTable("TbItemDiscount");
 
-            entity.Property(e => e.DiscountPercent).HasColumnType("decimal(18, 2)");
+			entity.HasIndex(e => e.ItemId, "IX_TbItemDiscount_ItemId");
 
-            entity.HasOne(d => d.Item).WithMany(p => p.TbItemDiscounts)
-                .HasForeignKey(d => d.ItemId)
-                .OnDelete(DeleteBehavior.ClientSetNull)
-                .HasConstraintName("FK_TbItemDiscounts_TbItems");
-        });
+			entity.Property(e => e.DiscountPercent).HasColumnType("decimal(18, 2)");
 
-        modelBuilder.Entity<TbItemImage>(entity =>
-        {
-            entity.HasKey(e => e.Id);
+			entity.HasOne(d => d.Item).WithMany(p => p.TbItemDiscounts)
+				.HasForeignKey(d => d.ItemId)
+				.OnDelete(DeleteBehavior.ClientSetNull)
+				.HasConstraintName("FK_TbItemDiscounts_TbItems");
+		});
 
-            entity.Property(e => e.ImageName).HasMaxLength(200);
+		modelBuilder.Entity<TbItemImage>(entity =>
+		{
+			entity.HasKey(e => e.Id);
 
-            entity.HasOne(d => d.Item).WithMany(p => p.TbItemImages)
-                .HasForeignKey(d => d.ItemId)
-                .OnDelete(DeleteBehavior.ClientSetNull)
-                .HasConstraintName("FK_TbItemImages_TbItems");
-        });
+			entity.Property(e => e.ImageName).HasMaxLength(200);
 
-        modelBuilder.Entity<TbItemType>(entity =>
-        {
-            entity.HasKey(e => e.Id);
+			entity.HasOne(d => d.Item).WithMany(p => p.TbItemImages)
+				.HasForeignKey(d => d.ItemId)
+				.OnDelete(DeleteBehavior.ClientSetNull)
+				.HasConstraintName("FK_TbItemImages_TbItems");
+		});
 
-            entity.Property(e => e.ItemTypeName).HasMaxLength(100);
-        });
+		modelBuilder.Entity<TbItemType>(entity =>
+		{
+			entity.HasKey(e => e.Id);
 
-        modelBuilder.Entity<TbO>(entity =>
-        {
-            entity.HasKey(e => e.Id);
+			entity.Property(e => e.ItemTypeName).HasMaxLength(100);
+		});
 
-            entity.Property(e => e.OsName).HasMaxLength(100);
-        });
+		modelBuilder.Entity<TbO>(entity =>
+		{
+			entity.HasKey(e => e.Id);
+
+			entity.Property(e => e.OsName).HasMaxLength(100);
+		});
 
 		modelBuilder.Entity<TbSettings>(entity =>
 		{
 			entity.HasKey(e => e.Id);
 
-            entity.ToTable("TbSettings");
-		
+			entity.ToTable("TbSettings");
+
 		});
 
 		modelBuilder.Entity<TbPage>(entity =>
@@ -220,129 +220,135 @@ public partial class AppDBContext : IdentityDbContext<ApplicationUser>
 			entity.HasKey(e => e.Id);
 
 			entity.Property(e => e.Title).HasMaxLength(150);
-			
+
 		});
 
 		modelBuilder.Entity<TbPurchaseInvoice>(entity =>
-        {
-            entity.HasKey(e => e.Id);
+		{
+			entity.HasKey(e => e.Id);
 
-            entity.Property(e => e.InvoiceDate)
-                .HasDefaultValueSql("(getdate())")
-                .HasColumnType("datetime");
+			entity.Property(e => e.InvoiceDate)
+				.HasDefaultValueSql("(getdate())")
+				.HasColumnType("datetime");
 
-            entity.HasOne(d => d.Supplier).WithMany(p => p.TbPurchaseInvoices)
-                .HasForeignKey(d => d.SupplierId)
-                .OnDelete(DeleteBehavior.ClientSetNull)
-                .HasConstraintName("FK_TbPurchaseInvoices_TbSuppliers");
-        });
+			entity.HasOne(d => d.Supplier).WithMany(p => p.TbPurchaseInvoices)
+				.HasForeignKey(d => d.SupplierId)
+				.OnDelete(DeleteBehavior.ClientSetNull)
+				.HasConstraintName("FK_TbPurchaseInvoices_TbSuppliers");
+		});
 
-        modelBuilder.Entity<TbPurchaseInvoiceItem>(entity =>
-        {
-            entity.HasKey(e => e.Id);
+		modelBuilder.Entity<TbPurchaseInvoiceItem>(entity =>
+		{
+			entity.HasKey(e => e.Id);
 
-            entity.Property(e => e.Id).ValueGeneratedNever();
-            entity.Property(e => e.InvoicePrice).HasColumnType("decimal(8, 4)");
-            entity.Property(e => e.Qty).HasDefaultValue(1.0);
+			entity.Property(e => e.Id).ValueGeneratedNever();
+			entity.Property(e => e.InvoicePrice).HasColumnType("decimal(8, 4)");
+			entity.Property(e => e.Qty).HasDefaultValue(1.0);
 
-            entity.HasOne(d => d.Invoice).WithMany(p => p.TbPurchaseInvoiceItems)
-                .HasForeignKey(d => d.InvoiceId)
-                .OnDelete(DeleteBehavior.ClientSetNull)
-                .HasConstraintName("FK_TbPurchaseInvoiceItems_TbPurchaseInvoices");
+			entity.HasOne(d => d.Invoice).WithMany(p => p.TbPurchaseInvoiceItems)
+				.HasForeignKey(d => d.InvoiceId)
+				.OnDelete(DeleteBehavior.ClientSetNull)
+				.HasConstraintName("FK_TbPurchaseInvoiceItems_TbPurchaseInvoices");
 
-            entity.HasOne(d => d.Item).WithMany(p => p.TbPurchaseInvoiceItems)
-                .HasForeignKey(d => d.ItemId)
-                .OnDelete(DeleteBehavior.ClientSetNull)
-                .HasConstraintName("FK_TbPurchaseInvoiceItems_TbItems");
-        });
+			entity.HasOne(d => d.Item).WithMany(p => p.TbPurchaseInvoiceItems)
+				.HasForeignKey(d => d.ItemId)
+				.OnDelete(DeleteBehavior.ClientSetNull)
+				.HasConstraintName("FK_TbPurchaseInvoiceItems_TbItems");
+		});
 
-        modelBuilder.Entity<TbSalesInvoice>(entity =>
-        {
-            entity.HasKey(e => e.Id);
+		modelBuilder.Entity<TbSalesInvoice>(entity =>
+		{
+			entity.HasKey(e => e.Id);
 
-            entity.Property(e => e.CreatedBy).HasDefaultValue("");
-            entity.Property(e => e.DelivryDate).HasColumnType("datetime");
-            entity.Property(e => e.InvoiceDate)
-                .HasDefaultValueSql("(getdate())")
-                .HasColumnType("datetime");
-        });
+			entity.Property(e => e.CreatedBy).HasDefaultValue("");
+			entity.Property(e => e.DelivryDate).HasColumnType("datetime");
+			entity.Property(e => e.InvoiceDate)
+				.HasDefaultValueSql("(getdate())")
+				.HasColumnType("datetime");
+		});
 
-        modelBuilder.Entity<TbSalesInvoiceItem>(entity =>
-        {
-            entity.HasKey(e => e.Id);
+		modelBuilder.Entity<TbSalesInvoice>()
+		  .HasMany(i => i.TbSalesInvoiceItems)
+		 .WithOne(x => x.Invoice)
+		  .HasForeignKey(x => x.InvoiceId) // your FK property name
+		  .OnDelete(DeleteBehavior.Cascade);
 
-            entity.Property(e => e.InvoicePrice).HasColumnType("decimal(8, 2)");
-            entity.Property(e => e.Qty).HasDefaultValue(1.0);
+		modelBuilder.Entity<TbSalesInvoiceItem>(entity =>
+		{
+			entity.HasKey(e => e.Id);
 
-            entity.HasOne(d => d.Invoice).WithMany(p => p.TbSalesInvoiceItems)
-                .HasForeignKey(d => d.InvoiceId)
-                .OnDelete(DeleteBehavior.ClientSetNull)
-                .HasConstraintName("FK_TbSalesInvoiceItems_TbSalesInvoices");
+			entity.Property(e => e.InvoicePrice).HasColumnType("decimal(8, 2)");
+			entity.Property(e => e.Qty).HasDefaultValue(1.0);
 
-            entity.HasOne(d => d.Item).WithMany(p => p.TbSalesInvoiceItems)
-                .HasForeignKey(d => d.ItemId)
-                .OnDelete(DeleteBehavior.ClientSetNull)
-                .HasConstraintName("FK_TbSalesInvoiceItems_TbItems");
-        });
+			entity.HasOne(d => d.Invoice).WithMany(p => p.TbSalesInvoiceItems)
+				.HasForeignKey(d => d.InvoiceId)
+				.OnDelete(DeleteBehavior.ClientSetNull)
+				.HasConstraintName("FK_TbSalesInvoiceItems_TbSalesInvoices");
 
-        modelBuilder.Entity<TbSlider>(entity =>
-        {
-            entity.HasKey(e => e.Id);
+			entity.HasOne(d => d.Item).WithMany(p => p.TbSalesInvoiceItems)
+				.HasForeignKey(d => d.ItemId)
+				.OnDelete(DeleteBehavior.ClientSetNull)
+				.HasConstraintName("FK_TbSalesInvoiceItems_TbItems");
+		});
 
-            entity.ToTable("TbSlider");
+		modelBuilder.Entity<TbSlider>(entity =>
+		{
+			entity.HasKey(e => e.Id);
 
-            entity.Property(e => e.Description).HasMaxLength(500);
-            entity.Property(e => e.ImageName).HasMaxLength(200);
-            entity.Property(e => e.Title).HasMaxLength(200);
-        });
+			entity.ToTable("TbSlider");
 
-        modelBuilder.Entity<TbSupplier>(entity =>
-        {
-            entity.HasKey(e => e.Id).HasName("PK_TbSupplier");
+			entity.Property(e => e.Description).HasMaxLength(500);
+			entity.Property(e => e.ImageName).HasMaxLength(200);
+			entity.Property(e => e.Title).HasMaxLength(200);
+		});
 
-            entity.Property(e => e.SupplierName).HasMaxLength(100);
-        });
+		modelBuilder.Entity<TbSupplier>(entity =>
+		{
+			entity.HasKey(e => e.Id).HasName("PK_TbSupplier");
 
-        modelBuilder.Entity<VwItem>(entity =>
-        {
-            entity
-                .HasNoKey()
-                .ToView("VwItems");
+			entity.Property(e => e.SupplierName).HasMaxLength(100);
+		});
 
-            entity.Property(e => e.CategoryName).HasMaxLength(100);
-            entity.Property(e => e.ImageName).HasMaxLength(200);
-            entity.Property(e => e.ItemName).HasMaxLength(100);
-            entity.Property(e => e.ItemTypeName).HasMaxLength(100);
-            entity.Property(e => e.OsName).HasMaxLength(100);
-            entity.Property(e => e.PurchasePrice).HasColumnType("decimal(8, 2)");
-            entity.Property(e => e.SalesPrice).HasColumnType("decimal(8, 2)");
-        });
+		modelBuilder.Entity<VwItem>(entity =>
+		{
+			entity
+				.HasNoKey()
+				.ToView("VwItems");
 
-        modelBuilder.Entity<VwItemCategory>(entity =>
-        {
-            entity
-                .HasNoKey()
-                .ToView("VwItemCategories");
+			entity.Property(e => e.CategoryName).HasMaxLength(100);
+			entity.Property(e => e.ImageName).HasMaxLength(200);
+			entity.Property(e => e.ItemName).HasMaxLength(100);
+			entity.Property(e => e.ItemTypeName).HasMaxLength(100);
+			entity.Property(e => e.OsName).HasMaxLength(100);
+			entity.Property(e => e.PurchasePrice).HasColumnType("decimal(8, 2)");
+			entity.Property(e => e.SalesPrice).HasColumnType("decimal(8, 2)");
+		});
 
-            entity.Property(e => e.CategoryName).HasMaxLength(100);
-            entity.Property(e => e.ImageName).HasMaxLength(200);
-            entity.Property(e => e.ItemName).HasMaxLength(100);
-            entity.Property(e => e.PurchasePrice).HasColumnType("decimal(8, 2)");
-            entity.Property(e => e.SalesPrice).HasColumnType("decimal(8, 2)");
-        });
+		modelBuilder.Entity<VwItemCategory>(entity =>
+		{
+			entity
+				.HasNoKey()
+				.ToView("VwItemCategories");
 
-        modelBuilder.Entity<VwItemsOutOfInvoice>(entity =>
-        {
-            entity
-                .HasNoKey()
-                .ToView("VwItemsOutOfInvoices");
+			entity.Property(e => e.CategoryName).HasMaxLength(100);
+			entity.Property(e => e.ImageName).HasMaxLength(200);
+			entity.Property(e => e.ItemName).HasMaxLength(100);
+			entity.Property(e => e.PurchasePrice).HasColumnType("decimal(8, 2)");
+			entity.Property(e => e.SalesPrice).HasColumnType("decimal(8, 2)");
+		});
 
-            entity.Property(e => e.CategoryName).HasMaxLength(100);
-            entity.Property(e => e.InvoicePrice).HasColumnType("decimal(8, 2)");
-            entity.Property(e => e.ItemName).HasMaxLength(100);
-            entity.Property(e => e.PurchasePrice).HasColumnType("decimal(8, 2)");
-        });
-        
+		modelBuilder.Entity<VwItemsOutOfInvoice>(entity =>
+		{
+			entity
+				.HasNoKey()
+				.ToView("VwItemsOutOfInvoices");
+
+			entity.Property(e => e.CategoryName).HasMaxLength(100);
+			entity.Property(e => e.InvoicePrice).HasColumnType("decimal(8, 2)");
+			entity.Property(e => e.ItemName).HasMaxLength(100);
+			entity.Property(e => e.PurchasePrice).HasColumnType("decimal(8, 2)");
+		});
+
 		modelBuilder.Entity<VwSalesInvoice>(entity =>
 		{
 			entity
@@ -361,9 +367,9 @@ public partial class AppDBContext : IdentityDbContext<ApplicationUser>
 
 
 		OnModelCreatingPartial(modelBuilder);
-    }
+	}
 
-    partial void OnModelCreatingPartial(ModelBuilder modelBuilder);
+	partial void OnModelCreatingPartial(ModelBuilder modelBuilder);
 
 
 }

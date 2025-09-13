@@ -10,5 +10,11 @@ public class MappingConfigurations : IRegister
 		config.NewConfig<TbSalesInvoiceItem, TbSalesInvoiceItem>()
 			.Ignore(dest => dest.Id) // don’t overwrite PK
 			.Ignore(dest => dest.InvoiceId);    // set manually in SaveAsync
+
+
+		config.NewConfig<TbSalesInvoice, TbSalesInvoice>()
+	.Ignore(dest => dest.TbSalesInvoiceItems)
+	.Ignore(dest => dest.User);
+
 	}
 }

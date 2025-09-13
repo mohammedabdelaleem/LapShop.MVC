@@ -215,7 +215,7 @@ namespace LapShop.MVC.Migrations
 
                     b.HasKey("Id");
 
-                    b.ToTable("TbCategories", (string)null);
+                    b.ToTable("TbCategories");
                 });
 
             modelBuilder.Entity("LapShop.MVC.Models.TbItem", b =>
@@ -313,7 +313,7 @@ namespace LapShop.MVC.Migrations
 
                     b.HasIndex(new[] { "OsId" }, "IX_TbItems_OsId");
 
-                    b.ToTable("TbItems", (string)null);
+                    b.ToTable("TbItems");
                 });
 
             modelBuilder.Entity("LapShop.MVC.Models.TbItemDiscount", b =>
@@ -362,7 +362,7 @@ namespace LapShop.MVC.Migrations
 
                     b.HasIndex("ItemId");
 
-                    b.ToTable("TbItemImages", (string)null);
+                    b.ToTable("TbItemImages");
                 });
 
             modelBuilder.Entity("LapShop.MVC.Models.TbItemType", b =>
@@ -397,7 +397,7 @@ namespace LapShop.MVC.Migrations
 
                     b.HasKey("Id");
 
-                    b.ToTable("TbItemTypes", (string)null);
+                    b.ToTable("TbItemTypes");
                 });
 
             modelBuilder.Entity("LapShop.MVC.Models.TbO", b =>
@@ -435,7 +435,7 @@ namespace LapShop.MVC.Migrations
 
                     b.HasKey("Id");
 
-                    b.ToTable("TbOs", (string)null);
+                    b.ToTable("TbOs");
                 });
 
             modelBuilder.Entity("LapShop.MVC.Models.TbPage", b =>
@@ -481,7 +481,7 @@ namespace LapShop.MVC.Migrations
 
                     b.HasKey("Id");
 
-                    b.ToTable("TbPages", (string)null);
+                    b.ToTable("TbPages");
                 });
 
             modelBuilder.Entity("LapShop.MVC.Models.TbPurchaseInvoice", b =>
@@ -507,7 +507,7 @@ namespace LapShop.MVC.Migrations
 
                     b.HasIndex("SupplierId");
 
-                    b.ToTable("TbPurchaseInvoices", (string)null);
+                    b.ToTable("TbPurchaseInvoices");
                 });
 
             modelBuilder.Entity("LapShop.MVC.Models.TbPurchaseInvoiceItem", b =>
@@ -538,7 +538,7 @@ namespace LapShop.MVC.Migrations
 
                     b.HasIndex("ItemId");
 
-                    b.ToTable("TbPurchaseInvoiceItems", (string)null);
+                    b.ToTable("TbPurchaseInvoiceItems");
                 });
 
             modelBuilder.Entity("LapShop.MVC.Models.TbReview", b =>
@@ -567,7 +567,7 @@ namespace LapShop.MVC.Migrations
 
                     b.HasKey("Id");
 
-                    b.ToTable("TbReviews", (string)null);
+                    b.ToTable("TbReviews");
                 });
 
             modelBuilder.Entity("LapShop.MVC.Models.TbSalesInvoice", b =>
@@ -598,8 +598,8 @@ namespace LapShop.MVC.Migrations
                     b.Property<DateTime>("DelivryDate")
                         .HasColumnType("datetime");
 
-                    b.Property<int?>("DelivryManId")
-                        .HasColumnType("int");
+                    b.Property<string>("DelivryManId")
+                        .HasColumnType("nvarchar(max)");
 
                     b.Property<DateTime>("InvoiceDate")
                         .ValueGeneratedOnAdd()
@@ -649,7 +649,7 @@ namespace LapShop.MVC.Migrations
 
                     b.HasIndex("UserId");
 
-                    b.ToTable("TbSalesInvoices", (string)null);
+                    b.ToTable("TbSalesInvoices");
                 });
 
             modelBuilder.Entity("LapShop.MVC.Models.TbSalesInvoiceItem", b =>
@@ -686,7 +686,7 @@ namespace LapShop.MVC.Migrations
 
                     b.HasIndex("ItemId");
 
-                    b.ToTable("TbSalesInvoiceItems", (string)null);
+                    b.ToTable("TbSalesInvoiceItems");
                 });
 
             modelBuilder.Entity("LapShop.MVC.Models.TbSettings", b =>
@@ -791,7 +791,7 @@ namespace LapShop.MVC.Migrations
                     b.HasKey("Id")
                         .HasName("PK_TbSupplier");
 
-                    b.ToTable("TbSuppliers", (string)null);
+                    b.ToTable("TbSuppliers");
                 });
 
             modelBuilder.Entity("LapShop.MVC.Models.VwItem", b =>
@@ -932,8 +932,11 @@ namespace LapShop.MVC.Migrations
 
             modelBuilder.Entity("LapShop.MVC.Models.VwSalesInvoice", b =>
                 {
-                    b.Property<int>("CustomerId")
-                        .HasColumnType("int");
+                    b.Property<string>("Address")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("City")
+                        .HasColumnType("nvarchar(max)");
 
                     b.Property<DateTime>("DelivryDate")
                         .HasColumnType("datetime");
@@ -941,8 +944,9 @@ namespace LapShop.MVC.Migrations
                     b.Property<int?>("DelivryManId")
                         .HasColumnType("int");
 
-                    b.Property<string>("FirstName")
-                        .HasColumnType("nvarchar(max)");
+                    b.Property<string>("Email")
+                        .HasMaxLength(256)
+                        .HasColumnType("nvarchar(256)");
 
                     b.Property<DateTime>("InvoiceDate")
                         .HasColumnType("datetime");
@@ -950,11 +954,42 @@ namespace LapShop.MVC.Migrations
                     b.Property<int>("InvoiceId")
                         .HasColumnType("int");
 
-                    b.Property<string>("LastName")
-                        .HasColumnType("nvarchar(max)");
+                    b.Property<string>("Name")
+                        .HasMaxLength(400)
+                        .HasColumnType("nvarchar(400)");
 
                     b.Property<string>("Notes")
                         .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("OrderStatus")
+                        .IsRequired()
+                        .HasMaxLength(50)
+                        .HasColumnType("nvarchar(50)");
+
+                    b.Property<DateTime>("PaymentDate")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("PaymentIntentId")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("PaymentStatus")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("Phone")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("SessionId")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<decimal>("Total")
+                        .HasColumnType("decimal(18, 2)");
+
+                    b.Property<string>("TrackingNumber")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("UserId")
+                        .HasMaxLength(450)
+                        .HasColumnType("nvarchar(450)");
 
                     b.ToTable((string)null);
 

@@ -1,11 +1,29 @@
 ﻿@model TbSalesInvoice
-@using LapShop.MVC.Abstractions.Consts ;
+@using LapShop.MVC.Abstractions.Consts;
 
 <form method="post">
 	<div class="container">
 		<div asp-validation-summary="All" class="text-danger mb-3"></div>
 		<div>
 			<input hidden asp-for="Id" />
+			<input hidden asp-for="UserId" />
+			<input hidden asp-for="CurrentState" />
+			<input hidden asp-for="CreatedBy" />
+			<input hidden asp-for="CreatedDate" />
+			<input hidden asp-for="InvoiceDate" />
+			<input hidden asp-for="DelivryDate" />
+			<input hidden asp-for="PaymentDate" />
+
+			<input hidden asp-for="Total" />
+			<input hidden asp-for="Notes" />
+
+			<input hidden asp-for="OrderStatus" />
+			<input hidden asp-for="PaymentStatus" />
+			<input hidden asp-for="PaymentIntentId" />
+			<input hidden asp-for="SessionId" />
+
+
+
 
 			<div class="container rounded p-2">
 				<div class="row">
@@ -57,7 +75,7 @@
 							<div class="col-3">Order Date</div>
 							<div class="col-9">
 
-								<input value="InvoiceDate.ToShortDateString()" readonly type="text" class="form-control" />
+								<input value="@Model.InvoiceDate.ToShortDateString()" readonly type="text" class="form-control" />
 
 							</div>
 						</div>

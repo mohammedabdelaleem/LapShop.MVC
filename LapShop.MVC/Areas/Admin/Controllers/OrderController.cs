@@ -27,8 +27,9 @@ public class OrderController(
 		//};
 
 
-			// sales invoice - user - invoice items - items 
-		return View(await _salesInvoiceService.GetFromTblAsync(id, cancellationToken));
+		// sales invoice - user - invoice items - items 
+		var fullInvoice = await _salesInvoiceService.GetFromTblAsync(id, cancellationToken);
+		return View(fullInvoice);
 	}
 
 	[HttpPost]
@@ -37,25 +38,46 @@ public class OrderController(
 	{
 		var invoiceDb = await _salesInvoiceService.GetFromTblAsync(invoice.Id, cancellationToken);
 
-		invoiceDb.UserName = invoice.UserName;
-		invoiceDb.Phone = invoice.Phone;
-		invoiceDb.Address = invoice.Address;
-		invoiceDb.City = invoice.City;
+		#region manual mapping
 
-		if (invoice.DelivryManId != null) //carrier
-		{
-			invoiceDb.DelivryManId = invoice.DelivryManId;
-		}
+		//invoiceDb.UserName = invoice.UserName;
+		//invoiceDb.Phone = invoice.Phone;
+		//invoiceDb.Address = invoice.Address;
+		//invoiceDb.City = invoice.City;
+		//invoiceDb.PaymentStatus = invoice.PaymentStatus;
+		//invoiceDb.DelivryManId = invoice.DelivryManId;
 
-		if (invoice.TrackingNumber != null) 
-		{
-			invoiceDb.TrackingNumber = invoice.TrackingNumber;
-		}
+		//if (invoice.DelivryManId != null) //carrier
+		//{
+		//	invoiceDb.DelivryManId = invoice.DelivryManId;
+		//}
+
+		//if (invoice.TrackingNumber != null)
+		//{
+		//	invoiceDb.TrackingNumber = invoice.TrackingNumber;
+		//}
+
+		#endregion
+
+		#region Don't use mapster 
+
+		
+		invoice.Adapt(invoiceDb);
+
+		 //* When you do this using Mapster
+		 //, it maps the posted model onto your tracked entity.
+		 // But the posted model (invoice) comes from the form — and it does not contain navigation properties / children (TbSalesInvoiceItems).
+		 // So Mapster overwrites invoiceDb.TbSalesInvoiceItems with null or an empty collection → EF thinks:
+
+		 //“All children were removed → relationship broken → throw exception because FK not nullable.”
+		
+
+		#endregion
 
 		await _salesInvoiceService.UpdateAsync(invoiceDb, cancellationToken);
 
 		TempData["Updated"] = "Item has Updated Successfully";
-		return RedirectToAction("Details", "Order", new { orderid = invoiceDb.Id, area = "Admin" });
+		return RedirectToAction("Details", "Order", new { id = invoiceDb.Id });
 
 	}
 
