@@ -4,7 +4,8 @@ namespace LapShop.MVC.Controllers
     public class HomeController(
 		IItemService itemService,
 		ISliderService sliderService,
-		ICategoryService categoryService) : Controller
+		ICategoryService categoryService,
+		ISalesInvoiceService salesInvoiceService) : Controller
     {
 		private readonly IItemService _itemService = itemService;
 		private readonly ISliderService _sliderService = sliderService;
@@ -14,6 +15,7 @@ namespace LapShop.MVC.Controllers
         {
 			// simulation , but this depends on buisiness
 			var items = await _itemService.GetAllItemsDataAsync(size:50,cancellationToken: cancellationToken);
+
 
 			var model = new VmHomePage
 			{

@@ -342,18 +342,24 @@ public partial class AppDBContext : IdentityDbContext<ApplicationUser>
             entity.Property(e => e.ItemName).HasMaxLength(100);
             entity.Property(e => e.PurchasePrice).HasColumnType("decimal(8, 2)");
         });
+        
+		modelBuilder.Entity<VwSalesInvoice>(entity =>
+		{
+			entity
+				.HasNoKey()
+				.ToView("VwSalesInvoices");
 
-        modelBuilder.Entity<VwSalesInvoice>(entity =>
-        {
-            entity
-                .HasNoKey()
-                .ToView("VwSalesInvoices");
+			entity.Property(e => e.DelivryDate).HasColumnType("datetime");
+			entity.Property(e => e.Email).HasMaxLength(256);
+			entity.Property(e => e.FirstName).HasMaxLength(100);
+			entity.Property(e => e.InvoiceDate).HasColumnType("datetime");
+			entity.Property(e => e.LastName).HasMaxLength(100);
+			entity.Property(e => e.Total).HasColumnType("decimal(18, 2)");
+			entity.Property(e => e.UserId).HasMaxLength(450);
+		});
 
-            entity.Property(e => e.DelivryDate).HasColumnType("datetime");
-            entity.Property(e => e.InvoiceDate).HasColumnType("datetime");
-        });
 
-        OnModelCreatingPartial(modelBuilder);
+		OnModelCreatingPartial(modelBuilder);
     }
 
     partial void OnModelCreatingPartial(ModelBuilder modelBuilder);

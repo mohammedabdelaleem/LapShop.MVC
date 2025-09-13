@@ -1,4 +1,6 @@
-﻿namespace LapShop.MVC.Services;
+﻿using System.Threading;
+
+namespace LapShop.MVC.Services;
 
 public class SalesInvoiceService(AppDBContext context , 
 	ISalesInvoiceItemsService salesInvoiceItemsService
@@ -134,7 +136,5 @@ public class SalesInvoiceService(AppDBContext context ,
 			.ThenInclude(item => item.Item) // include navigation if you have it
 			.FirstOrDefaultAsync(i => i.Id == id, cancellationToken);
 	}
-
-	
 
 }

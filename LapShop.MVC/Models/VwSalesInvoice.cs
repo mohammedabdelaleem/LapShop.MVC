@@ -1,8 +1,6 @@
-﻿using System;
-using System.Collections.Generic;
+﻿namespace LapShop.MVC.Models;
 
-namespace LapShop.MVC.Models;
-
+[Keyless]
 public partial class VwSalesInvoice
 {
 	public int Id { get; set; }
