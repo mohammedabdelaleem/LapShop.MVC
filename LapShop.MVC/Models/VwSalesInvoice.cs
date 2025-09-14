@@ -24,7 +24,7 @@ public partial class VwSalesInvoice
 
     public DateTime DelivryDate { get; set; }
 
-    public int? DelivryManId { get; set; }
+    public string? DelivryManId { get; set; }
 
     public string? Notes { get; set; }
 

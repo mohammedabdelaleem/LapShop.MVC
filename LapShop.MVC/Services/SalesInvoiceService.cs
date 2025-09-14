@@ -8,7 +8,9 @@ public class SalesInvoiceService(AppDBContext context ,
 	private readonly ISalesInvoiceItemsService _salesInvoiceItemsService = salesInvoiceItemsService;
 
 	public  async Task<List<VwSalesInvoice>> GetAllAsync(CancellationToken cancellationToken=default)
-		=>await _context.VwSalesInvoices.ToListAsync(cancellationToken);
+		=>await _context.VwSalesInvoices
+		.OrderByDescending(x=>x.InvoiceDate)
+		.ToListAsync(cancellationToken);
 
 	public async Task<List<VwSalesInvoice>> GetAllByUserIdAsync(string userId, CancellationToken cancellationToken = default)
 		=>await _context.VwSalesInvoices
@@ -92,7 +94,7 @@ public class SalesInvoiceService(AppDBContext context ,
 	}
 	public async Task<bool> UpdateAsync(TbSalesInvoice invoice, CancellationToken cancellationToken = default)
 	{
-		_context.TbSalesInvoices.Update(invoice);
+		//_context.TbSalesInvoices.Update(invoice);
 
 		return await _context.SaveChangesAsync(cancellationToken) > 0;
 	}

@@ -270,7 +270,7 @@ public partial class AppDBContext : IdentityDbContext<ApplicationUser>
 		modelBuilder.Entity<TbSalesInvoice>()
 		  .HasMany(i => i.TbSalesInvoiceItems)
 		 .WithOne(x => x.Invoice)
-		  .HasForeignKey(x => x.InvoiceId) // your FK property name
+		  .HasForeignKey(x => x.InvoiceId)
 		  .OnDelete(DeleteBehavior.Cascade);
 
 		modelBuilder.Entity<TbSalesInvoiceItem>(entity =>

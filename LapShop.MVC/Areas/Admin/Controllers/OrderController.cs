@@ -1,6 +1,4 @@
-﻿using LapShop.MVC.Models;
-
-namespace LapShop.MVC.Areas.Admin.Controllers;
+﻿namespace LapShop.MVC.Areas.Admin.Controllers;
 
 [Authorize(Roles = DefaultRoles.Admin)]
 [Area(DefaultRoles.Admin)]
@@ -34,9 +32,10 @@ public class OrderController(
 
 	[HttpPost]
 	[ValidateAntiForgeryToken]
-	public async Task<IActionResult> Details(TbSalesInvoice invoice, CancellationToken cancellationToken)
+	public async Task<IActionResult> UpdatePickupDetails(TbSalesInvoice invoice, CancellationToken cancellationToken)
 	{
 		var invoiceDb = await _salesInvoiceService.GetFromTblAsync(invoice.Id, cancellationToken);
+		invoice.Adapt(invoiceDb);
 
 		#region manual mapping
 
@@ -60,23 +59,22 @@ public class OrderController(
 		#endregion
 
 		#region Don't use mapster 
+		// unless you ignore overwrite your childern
 
-		
-		invoice.Adapt(invoiceDb);
 
-		 //* When you do this using Mapster
-		 //, it maps the posted model onto your tracked entity.
-		 // But the posted model (invoice) comes from the form — and it does not contain navigation properties / children (TbSalesInvoiceItems).
-		 // So Mapster overwrites invoiceDb.TbSalesInvoiceItems with null or an empty collection → EF thinks:
+		//* When you do this using Mapster
+		//, it maps the posted model onto your tracked entity.
+		// But the posted model (invoice) comes from the form — and it does not contain navigation properties / children (TbSalesInvoiceItems).
+		// So Mapster overwrites invoiceDb.TbSalesInvoiceItems with null or an empty collection → EF thinks:
 
-		 //“All children were removed → relationship broken → throw exception because FK not nullable.”
-		
+		//“All children were removed → relationship broken → throw exception because FK not nullable.”
+
 
 		#endregion
 
 		await _salesInvoiceService.UpdateAsync(invoiceDb, cancellationToken);
 
-		TempData["Updated"] = "Item has Updated Successfully";
+		TempData["success"] = "Item has Updated Successfully";
 		return RedirectToAction("Details", "Order", new { id = invoiceDb.Id });
 
 	}
