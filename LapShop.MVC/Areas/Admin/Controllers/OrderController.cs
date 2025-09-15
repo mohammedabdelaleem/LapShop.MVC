@@ -1,4 +1,6 @@
-﻿namespace LapShop.MVC.Areas.Admin.Controllers;
+﻿using Stripe;
+
+namespace LapShop.MVC.Areas.Admin.Controllers;
 
 [Authorize(Roles = DefaultRoles.Admin)]
 [Area(DefaultRoles.Admin)]
@@ -77,6 +79,19 @@ public class OrderController(
 		TempData["success"] = "Item has Updated Successfully";
 		return RedirectToAction("Details", "Order", new { id = invoiceDb.Id });
 
+	}
+
+
+
+
+	[HttpPost]
+	[ValidateAntiForgeryToken]
+	public async Task<IActionResult> StartProcess(TbSalesInvoice invoice, CancellationToken cancellationToken)
+	{
+		await _salesInvoiceService.UpdateSalesInvoiceStatusAsync(invoice.Id, Status.Proccessing, null, cancellationToken);
+
+		TempData["success"] = "Item Status Updated Successfully";
+		return RedirectToAction("Details", "Order", new { id = invoice.Id });
 	}
 
 }
