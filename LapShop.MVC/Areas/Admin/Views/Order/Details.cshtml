@@ -170,11 +170,11 @@
 						</ul>
 						@if (Model.OrderStatus == SharedData.Status.Approve)
 						{
-							<input type="submit" asp-action="StartProccess" class="btn btn-primary" value="Start Proccess" />
+							<input type="submit" asp-action="StartProcessing" class="btn btn-primary" value="Start Proccess" />
 						}
 						@if (Model.OrderStatus == SharedData.Status.Proccessing)
 						{
-							<input type="submit" asp-action="StartShip" onclick="return CheckData()" class="btn btn-success" value="Start Shipping" />
+							<input type="submit" asp-action="StartShipping" onclick="return CheckData()" class="btn btn-success" value="Start Shipping" />
 						}
 						@if (Model.OrderStatus != SharedData.Status.Cancelled || Model.OrderStatus != SharedData.Status.Refund)
 						{

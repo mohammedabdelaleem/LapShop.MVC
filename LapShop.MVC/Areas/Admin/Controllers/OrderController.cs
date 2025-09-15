@@ -74,7 +74,7 @@ public class OrderController(
 
 		#endregion
 
-		await _salesInvoiceService.UpdateAsync(invoiceDb, cancellationToken);
+		await _salesInvoiceService.CompleteAsync(invoiceDb, cancellationToken);
 
 		TempData["success"] = "Item has Updated Successfully";
 		return RedirectToAction("Details", "Order", new { id = invoiceDb.Id });
@@ -86,11 +86,29 @@ public class OrderController(
 
 	[HttpPost]
 	[ValidateAntiForgeryToken]
-	public async Task<IActionResult> StartProcess(TbSalesInvoice invoice, CancellationToken cancellationToken)
+	public async Task<IActionResult> StartProcessing(TbSalesInvoice invoice, CancellationToken cancellationToken)
 	{
 		await _salesInvoiceService.UpdateSalesInvoiceStatusAsync(invoice.Id, Status.Proccessing, null, cancellationToken);
 
 		TempData["success"] = "Item Status Updated Successfully";
+		return RedirectToAction("Details", "Order", new { id = invoice.Id });
+	}
+
+	[HttpPost]
+	[ValidateAntiForgeryToken]
+	public async Task<IActionResult> StartShipping(TbSalesInvoice invoice, CancellationToken cancellationToken)
+	{
+		var invoiceDb = await _salesInvoiceService.GetFromTblAsync(invoice.Id, cancellationToken);
+
+		invoiceDb.OrderStatus = Status.Shipped;
+		invoiceDb.ShippingDate = DateTime.UtcNow;
+
+		invoiceDb.TrackingNumber = invoice.TrackingNumber;
+		invoiceDb.DelivryManId =invoice.DelivryManId;
+
+		await _salesInvoiceService.CompleteAsync(invoiceDb);
+
+		TempData["success"] = "Order has Shipped Successfully";
 		return RedirectToAction("Details", "Order", new { id = invoice.Id });
 	}
 

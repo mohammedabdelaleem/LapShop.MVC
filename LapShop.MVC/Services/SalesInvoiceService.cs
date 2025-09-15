@@ -92,7 +92,7 @@ public class SalesInvoiceService(AppDBContext context ,
 			throw new InvalidOperationException("Failed to save sales invoice.", ex);
 		}
 	}
-	public async Task<bool> UpdateAsync(TbSalesInvoice invoice, CancellationToken cancellationToken = default)
+	public async Task<bool> CompleteAsync(TbSalesInvoice invoice, CancellationToken cancellationToken = default)
 	{
 		//_context.TbSalesInvoices.Update(invoice);
 

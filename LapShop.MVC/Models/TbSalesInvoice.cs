@@ -13,6 +13,9 @@ public partial class TbSalesInvoice
 	public string? DelivryManId { get; set; }
 	public DateTime DelivryDate { get; set; }
 
+	public DateTime ShippingDate { get; set; }
+
+
 	// sign in user 
 	public string UserId { get; set; }
 	public virtual ApplicationUser User { get; set; }
