@@ -1,4 +1,5 @@
-﻿using Stripe;
+﻿using LapShop.MVC.Models;
+using Stripe;
 
 namespace LapShop.MVC.Areas.Admin.Controllers;
 
@@ -112,4 +113,34 @@ public class OrderController(
 		return RedirectToAction("Details", "Order", new { id = invoice.Id });
 	}
 
+
+	[HttpPost]
+	[ValidateAntiForgeryToken]
+	public async Task<IActionResult> CancelOrder(TbSalesInvoice invoice, CancellationToken cancellationToken)
+	{
+		var invoiceDb = await _salesInvoiceService.GetFromTblAsync(invoice.Id, cancellationToken);
+
+		if (invoiceDb.PaymentStatus == Status.Approve) // user give us order's money then we need to refund 
+		{
+
+			var option = new RefundCreateOptions
+			{
+				Reason = RefundReasons.RequestedByCustomer,
+				PaymentIntent = invoiceDb.PaymentIntentId
+			};
+
+			var service = new RefundService();
+			Refund refund = service.Create(option);
+
+			await _salesInvoiceService.UpdateSalesInvoiceStatusAsync(invoiceDb.Id, Status.Cancelled, Status.Refund, cancellationToken);
+
+		}
+		else
+		{
+			await _salesInvoiceService.UpdateSalesInvoiceStatusAsync(invoiceDb.Id, Status.Cancelled, Status.Cancelled, cancellationToken);
+		}
+
+		TempData["success"] = "Order has Cancelled Successfully";
+		return RedirectToAction("Details", "Order", new { id = invoiceDb.Id });
+	}
 }

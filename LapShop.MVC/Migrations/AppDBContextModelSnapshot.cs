@@ -627,6 +627,9 @@ namespace LapShop.MVC.Migrations
                     b.Property<string>("SessionId")
                         .HasColumnType("nvarchar(max)");
 
+                    b.Property<DateTime>("ShippingDate")
+                        .HasColumnType("datetime2");
+
                     b.Property<decimal?>("Total")
                         .HasColumnType("decimal(18,2)");
 
@@ -941,8 +944,8 @@ namespace LapShop.MVC.Migrations
                     b.Property<DateTime>("DelivryDate")
                         .HasColumnType("datetime");
 
-                    b.Property<int?>("DelivryManId")
-                        .HasColumnType("int");
+                    b.Property<string>("DelivryManId")
+                        .HasColumnType("nvarchar(max)");
 
                     b.Property<string>("Email")
                         .HasMaxLength(256)

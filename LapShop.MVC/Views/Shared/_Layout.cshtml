@@ -426,15 +426,17 @@
                                                 aria-hidden="true"></i>
                                             </div>
                                         </li>
+                                        @if (User.IsInRole("Admin"))
+                                        {
+                                             <li>
+                                            <a asp-controller="Home" asp-action="Index" asp-area="admin">Admin</a>
+                                        </li>
+                                        }
+                                       
                                         <li>
                                             <a asp-controller="Home" asp-action="Index">Home</a>
                                         </li>
-                                        @if(User.Identity.IsAuthenticated)
-                                        {
-                                            <li>
-                                                <a asp-controller="Order" asp-action="MyOrders" >My Orders</a>
-                                            </li>
-                                        }
+                                       
                                         <li>
                                             <a asp-controller="Item" asp-action="Index">Products</a>
                                         </li>
