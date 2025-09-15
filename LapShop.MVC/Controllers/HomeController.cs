@@ -19,7 +19,7 @@ namespace LapShop.MVC.Controllers
 
 			var model = new VmHomePage
 			{
-				AllItems = items.Take(10).ToList(),
+				AllItems = items.Take(30).ToList(),
 				RecommendedItems = items.Skip(8).Take(10).ToList(),
 				NewItems = items.SkipLast(3).Take(10).ToList(),
 				FreeDelivery = items.TakeLast(4).ToList(),

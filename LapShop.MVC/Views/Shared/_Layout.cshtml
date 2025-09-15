@@ -354,6 +354,8 @@
                                     {
                                         <li><a asp-controller="Auth" asp-action="Logout" data-lng="es">Logout</a></li>
                                         <li><a asp-controller="Order" asp-action="MyOrders" data-lng="es">My Orders</a></li>
+                                        <li><a asp-controller="Account" asp-action="Profile" asp-route-id="kkkk" data-lng="es">Edit Profile</a></li>
+                                        @* todo: edit profile *@    
 
                                     }else
                                     {
@@ -429,7 +431,7 @@
                                         @if (User.IsInRole("Admin"))
                                         {
                                              <li>
-                                            <a asp-controller="Home" asp-action="Index" asp-area="admin">Admin</a>
+                                                <a asp-controller="Home" asp-action="Index" asp-area="admin"><span style="font-weight:bolder; color: #7DF600">Admin</span></a>
                                         </li>
                                         }
                                        
