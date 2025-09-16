@@ -83,14 +83,26 @@
 <!-- Product section -->
 <section class="pt-0 section-b-space ratio_asos">
     <div class="container">
-        <div class="row game-product grid-products">
+        
+        
+          @* before pagination :  *@
+        @* <div class="row game-product grid-products"> *@
 
-            @foreach (var item in Model.AllItems)
-            {
-                <div class="product-box col-xl-2 col-lg-3 col-sm-4 col-6">
-                    <partial name="_ItemBox" model="@item" />
-                </div>
-            }
+        @*     @foreach (var item in Model.AllItems) *@
+        @*     { *@
+        @*         <div class="product-box col-xl-2 col-lg-3 col-sm-4 col-6"> *@
+        @*             <partial name="_ItemBox" model="@item" /> *@
+        @*         </div> *@
+        @*     } *@
+        @* </div> *@
+        
+
+        @* Pagination using pagination.js *@
+            <div class="row game-product grid-products">
+
+
+            <div class="row margin-res" id="ItemArea"></div>
+            <div class="product-pagination" id="ItemPagination"></div>
         </div>
     </div>
 </section>
@@ -201,3 +213,40 @@
     </div>
 </section>
 <!-- product section end -->
+@section styles
+{
+    <link href="~/custome/css/pagination.css" rel="stylesheet" />
+
+    <style>
+        .product-box .img-wrapper .front {
+            width: 100%;
+            height: 220px; /* adjust depending on your design */
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+
+    
+
+        .product-box .img-wrapper img {
+            width: 100%;
+            height: 220px; 
+            object-fit: cover;
+            border-radius: 6px;
+        }
+
+        .paginationjs {
+            justify-content: center !important;
+        }
+    </style>
+}
+
+@section scripts
+{
+    <script src="~/custome/js/pagination.js"></script>
+    <script src="~/modules/items.js"></script>
+    <script>
+        ClsItems.GetAll();
+    </script>
+}

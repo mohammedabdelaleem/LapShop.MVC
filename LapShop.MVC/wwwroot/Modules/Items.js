@@ -6,7 +6,7 @@
 
                 $('#ItemPagination').pagination({
                     dataSource: data.data || data, // handle both cases
-                    pageSize: 5,
+                    pageSize: 15,
                     showGoInput: true,
                     showGoButton: true,
                     callback: function (data, pagination) {
@@ -25,57 +25,47 @@
             }, function () { });
     },
     DrawItem: function (item) {
+        const baseUrl = '/Uploads/Items/'; // set from Razor if needed
         return `
-        <div class="col-xl-3 col-6 col-grid-box">
-            <div class="product-box">
-                <div class="img-wrapper">
-                    <div class="front">
-                        <a href="#">
-                            <img src="/Uploads/Items/${item.imageName}" class="img-fluid blur-up lazyload bg-img" alt="">
-                        </a>
-                    </div>
-                    <div class="back">
-                        <a href="#">
-                            <img src="/Uploads/Items/${item.imageName}" class="img-fluid blur-up lazyload bg-img" alt="">
-                        </a>
-                    </div>
-                    <div class="cart-info cart-wrap">
-                        <button data-toggle="modal" data-target="#addtocart" title="Add to cart">
-                            <i class="ti-shopping-cart"></i>
-                        </button>
-                        <a href="javascript:void(0)" title="Add to Wishlist">
-                            <i class="ti-heart" aria-hidden="true"></i>
-                        </a>
-                        <a href="#" data-toggle="modal" data-target="#quick-view" title="Quick View">
-                            <i class="ti-search" aria-hidden="true"></i>
-                        </a>
-                        <a href="compare.html" title="Compare">
-                            <i class="ti-reload" aria-hidden="true"></i>
-                        </a>
-                    </div>
-                </div>
-                <div class="product-detail">
-                    <div class="rating">
-                        <i class="fa fa-star"></i>
-                        <i class="fa fa-star"></i>
-                        <i class="fa fa-star"></i>
-                        <i class="fa fa-star"></i>
-                        <i class="fa fa-star"></i>
-                    </div>
-                    <a href="product-page(no-sidebar).html">
-                        <h6>${item.itemName}</h6>
+            <div class="product-box col-xl-2 col-lg-3 col-sm-4 col-6" >
+
+            <div class="img-wrapper">
+                <div class="front">
+                    <a href="/Item/Details/${item.id}">
+                        <img  src="${baseUrl}${item.imageName}"
+                             class="img-fluid blur-up lazyload bg-img"
+                             alt="${item.itemName}">
                     </a>
-                    <p></p>
-                    <h4>$${item.salesPrice}</h4>
-                    <ul class="color-variant">
-                        <li class="bg-light0"></li>
-                        <li class="bg-light1"></li>
-                        <li class="bg-light2"></li>
-                    </ul>
                 </div>
+                <div class="cart-info cart-wrap">
+                    <a href="/Wishlist/Add/${item.id}" title="Add to Wishlist">
+                        <i class="ti-heart" aria-hidden="true"></i>
+                    </a>
+                    <a href="#" data-toggle="modal" data-target="#quick-view" title="Quick View">
+                        <i class="ti-search" aria-hidden="true"></i>
+                    </a>
+                    <a href="/Compare/Add/${item.id}" title="Compare">
+                        <i class="ti-reload" aria-hidden="true"></i>
+                    </a>
+                </div>
+                <a href="/Order/AddToCart?itemId=${item.id}" class="add-button">
+                    add to cart
+                </a>
             </div>
-        </div>
+            <div class="product-detail">
+                <div class="rating">
+                    <i class="fa fa-star"></i><i class="fa fa-star"></i>
+                    <i class="fa fa-star"></i><i class="fa fa-star"></i>
+                    <i class="fa fa-star"></i>
+                </div>
+                <a href="/Item/Details/${item.id}">
+                    <h6>${item.itemName}</h6>
+                </a>
+                <h4>${item.salesPrice}</h4>
+            </div>
+            </div>
     `;
     }
+
 
 }
