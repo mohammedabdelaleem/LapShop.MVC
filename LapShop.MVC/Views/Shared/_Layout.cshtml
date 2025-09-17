@@ -3,9 +3,15 @@
 
 @{
     var cart = new ShoppingCart();
+    int count = 0;
+    
+    // count: thanks allah this works 
+    // i know because the refresh 
+    // todo : i need to work with view component for learning
     if (User.Identity.IsAuthenticated)
     {
         cart = _cartService.Get(User.GetUserId());
+        count = _cartService.GetCartCount(User.GetUserId());
     }
 
 }
@@ -470,7 +476,7 @@
                                                     <img src="~/Frontend/images/icon/cart.png" />
                                                 </a>             
                                                  
-                                                <p class="cart-count">3</p>
+                                                <p class="cart-count">@count</p>
 
                                             </div>
                                             @if (User.Identity.IsAuthenticated && cart.Items.Count()>0)
