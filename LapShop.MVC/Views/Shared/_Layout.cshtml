@@ -465,10 +465,12 @@
                                     <ul>
 
                                         <li class="onhover-div mobile-cart">
-                                            <div>
+                                            <div class="cart-parent">
                                                 <a asp-controller="Order" asp-action="Cart">
                                                     <img src="~/Frontend/images/icon/cart.png" />
                                                 </a>             
+                                                 
+                                                <p class="cart-count">3</p>
 
                                             </div>
                                             @if (User.Identity.IsAuthenticated && cart.Items.Count()>0)

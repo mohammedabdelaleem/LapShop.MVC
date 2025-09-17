@@ -49,3 +49,21 @@ body {
         transform: translateY(-2px); /* subtle lift */
         box-shadow: 0 4px 8px rgba(0,0,0,0.15);
     }
+
+.cart-parent {
+    position: relative;
+    /*    border: 2px solid;*/
+    padding: 0 5px 5px 5px;
+}
+
+    .cart-count {
+        border: 3px solid black;
+        border-radius:50%;
+        color:white;
+        background-color:#258cfb;
+        padding:3px 5px;
+
+        position:absolute;
+        top:-20px;
+        right:-5px;
+    }
