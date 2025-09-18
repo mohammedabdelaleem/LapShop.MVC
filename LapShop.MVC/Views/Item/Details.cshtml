@@ -160,8 +160,10 @@
                             </div>
                         </div>
                         <div class="product-buttons">
-                            <a href="#" data-toggle="modal" data-target="#addtocart"
-                               class="btn btn-solid">add to cart</a> <a href="#" class="btn btn-solid">buy now</a>
+                            <a asp-controller="Order" asp-action="AddToCart" asp-route-itemId="@Model.Item.Id"
+                               class="btn btn-solid">add to cart</a>
+
+                               <a href="/" class="btn btn-solid">Back To Home </a>
                         </div>
                     </div>
                 </div>
