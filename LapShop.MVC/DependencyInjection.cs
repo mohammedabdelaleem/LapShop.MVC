@@ -35,6 +35,10 @@ public static class DependencyInjection
 
 		services.Configure<StripeKeys>(configuration.GetSection(nameof(StripeKeys)));
 
+		services.AddOptions<EmailSettings>()
+					.BindConfiguration(nameof(EmailSettings))
+					.ValidateDataAnnotations()
+					.ValidateOnStart();
 
 		#region Adding Custome Services
 		services.AddScoped<ICategoryService, CategoryService>();
@@ -51,6 +55,9 @@ public static class DependencyInjection
 		services.AddScoped<ICartService, CartService>();
 		services.AddScoped<IReviewService, ReviewService>();
 		services.AddScoped<IUserService, UserService>();
+
+		services.AddTransient<IEmailService, EmailService>();
+
 
 		#endregion
 

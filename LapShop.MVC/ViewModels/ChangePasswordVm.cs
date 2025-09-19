@@ -6,6 +6,9 @@ public class ChangePasswordVm
 	public string Email { get; set; }
 
 
+	[Required]
+	public string Token { get; set; }
+
 	[Required,Length( 7,40),DataType(DataType.Password),Display(Name ="New Password")]
 
 	public string NewPassword { get; set; }

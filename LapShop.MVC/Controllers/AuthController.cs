@@ -5,11 +5,13 @@ namespace LapShop.MVC.Controllers;
 public class AuthController
 	(UserManager<ApplicationUser> userManager,
 	SignInManager<ApplicationUser> signInManager, 
-	RoleManager<ApplicationRole> roleManager): Controller
+	RoleManager<ApplicationRole> roleManager,
+	IEmailService emailService) : Controller
 {
 	private readonly UserManager<ApplicationUser> _userManager = userManager;
 	private readonly SignInManager<ApplicationUser> _signInManager = signInManager;
 	private readonly RoleManager<ApplicationRole> _roleManager = roleManager;
+	private readonly IEmailService _emailService = emailService;
 
 	public async Task<IActionResult> Register(string returnUrl=null)
 	{
@@ -196,16 +198,30 @@ public class AuthController
 			return View(model);
 		}
 
-		return RedirectToAction("ChangePassword", new { email = model.Email });
+	var resetToken = await _userManager.GeneratePasswordResetTokenAsync(user);
+		var resetLink = Url.Action("ChangePassword", "Auth", new {email = user.Email , token = resetToken} , Request.Scheme);
+
+		var subject = "Reset Password";
+		var body = $"Please Reset Your Password By Clicking Here: <a href='{resetLink}'>Reset Password</a>";
+
+		await _emailService.SendEmailAsync(user.Email, subject, body);
+
+		return RedirectToAction("EmailSent");
 	}
 
 
-	public IActionResult ChangePassword(string email)
+	public IActionResult SentEmail()
 	{
-		if(string.IsNullOrEmpty(email))
+		return View();
+	}
+
+	public IActionResult ChangePassword(string email, string token)
+	{
+		if(string.IsNullOrEmpty(email) || string.IsNullOrEmpty(token))
 			return RedirectToAction(nameof(VerifyEmail));
 
-		return View(new ChangePasswordVm { Email = email }); 
+		
+		return View(new ChangePasswordVm { Email = email , Token = token, NewPassword="xxx", ConfirmedPassword="xxx"}); 
 	}
 
 
@@ -213,11 +229,11 @@ public class AuthController
 	[ValidateAntiForgeryToken]
 	public async Task<IActionResult> ChangePassword(ChangePasswordVm model)
 	{
-		if (!ModelState.IsValid)
-			{
-				ModelState.AddModelError("", "Something Went Wrong");
-				return View(model); 
-			}
+		//if (!ModelState.IsValid)
+		//	{
+		//		ModelState.AddModelError("", "Something Went Wrong");
+		//		return View(model); 
+		//	}
 
 		if (await _userManager.FindByEmailAsync(model.Email) is not { } user)
 		{
@@ -226,35 +242,18 @@ public class AuthController
 		}
 
 		
-		var result = await _userManager.RemovePasswordAsync(user);
-
-		if (result.Succeeded)
+		var resetResult = await _userManager.ResetPasswordAsync(user, model.Token, model.NewPassword);
+		if (!resetResult.Succeeded)
 		{
-			result = await _userManager.AddPasswordAsync(user, model.NewPassword);
-
-			if (result.Succeeded)
-			{
-				return RedirectToAction(nameof(Login));
-			}else
-			{
-				foreach (var error in result.Errors)
-					ModelState.AddModelError("", error.Description);
-
-				return View(model);
-			}
-
-		}else
-		{
-			foreach (var error in result.Errors)
+			foreach (var error in resetResult.Errors)
 				ModelState.AddModelError("", error.Description);
-			
+
 			return View(model);
 		}
 
+
+		return RedirectToAction("Login");
+
 	}
-
-
-
-
 
 }
