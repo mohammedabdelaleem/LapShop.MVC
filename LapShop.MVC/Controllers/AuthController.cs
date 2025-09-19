@@ -199,26 +199,59 @@ public class AuthController
 		return RedirectToAction("ChangePassword", new { email = model.Email });
 	}
 
-	//public IActionResult ChangePassword()
-	//{
-	//	return View();
-	//}
 
-	//[HttpPost]
+	public IActionResult ChangePassword(string email)
+	{
+		if(string.IsNullOrEmpty(email))
+			return RedirectToAction(nameof(VerifyEmail));
 
-	//public async Task<IActionResult> ChangePassword(ChangePasswordVm model)
-	//{
-	//	if (!ModelState.IsValid)
-	//		return View(model);
+		return View(new ChangePasswordVm { Email = email }); 
+	}
 
-	//	if (await _userManager.FindByEmailAsync(model.Email) is not { } user)
-	//	{
-	//		ModelState.AddModelError("", "User Not Found");
-	//		return View(model);
-	//	}
 
-	//	return RedirectToAction("ChangePassword", new { email = model.Email });
-	//}
+	[HttpPost]
+	[ValidateAntiForgeryToken]
+	public async Task<IActionResult> ChangePassword(ChangePasswordVm model)
+	{
+		if (!ModelState.IsValid)
+			{
+				ModelState.AddModelError("", "Something Went Wrong");
+				return View(model); 
+			}
+
+		if (await _userManager.FindByEmailAsync(model.Email) is not { } user)
+		{
+			ModelState.AddModelError("", "User Not Found");
+			return View(model);
+		}
+
+		
+		var result = await _userManager.RemovePasswordAsync(user);
+
+		if (result.Succeeded)
+		{
+			result = await _userManager.AddPasswordAsync(user, model.NewPassword);
+
+			if (result.Succeeded)
+			{
+				return RedirectToAction(nameof(Login));
+			}else
+			{
+				foreach (var error in result.Errors)
+					ModelState.AddModelError("", error.Description);
+
+				return View(model);
+			}
+
+		}else
+		{
+			foreach (var error in result.Errors)
+				ModelState.AddModelError("", error.Description);
+			
+			return View(model);
+		}
+
+	}
 
 
 
