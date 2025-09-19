@@ -177,7 +177,49 @@ public class AuthController
 			return View();
 	}
 
-	
+
+	public  IActionResult VerifyEmail()
+	{
+		return View();
+	}
+
+	[HttpPost]
+	[ValidateAntiForgeryToken]
+	public async Task<IActionResult> VerifyEmail(VerifyEmailVm model)
+	{
+		if(!ModelState.IsValid) 
+			return View(model);
+
+		if(await _userManager.FindByEmailAsync(model.Email) is not { } user)
+		{
+			ModelState.AddModelError("", "User Not Found");
+			return View(model);
+		}
+
+		return RedirectToAction("ChangePassword", new { email = model.Email });
+	}
+
+	//public IActionResult ChangePassword()
+	//{
+	//	return View();
+	//}
+
+	//[HttpPost]
+
+	//public async Task<IActionResult> ChangePassword(ChangePasswordVm model)
+	//{
+	//	if (!ModelState.IsValid)
+	//		return View(model);
+
+	//	if (await _userManager.FindByEmailAsync(model.Email) is not { } user)
+	//	{
+	//		ModelState.AddModelError("", "User Not Found");
+	//		return View(model);
+	//	}
+
+	//	return RedirectToAction("ChangePassword", new { email = model.Email });
+	//}
+
 
 
 

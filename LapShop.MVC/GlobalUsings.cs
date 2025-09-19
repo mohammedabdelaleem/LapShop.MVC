@@ -2,6 +2,7 @@
 
 global using Microsoft.EntityFrameworkCore;
 global using LapShop.MVC;
+
 global using Mapster;
 global using Microsoft.AspNetCore.Authorization;
 global using LapShop.MVC.Models;

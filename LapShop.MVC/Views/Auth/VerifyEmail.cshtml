@@ -1,0 +1,53 @@
+﻿@model VerifyEmailVm
+
+<!-- breadcrumb start -->
+<div class="breadcrumb-section">
+    <div class="container">
+        <div class="row">
+            <div class="col-sm-6">
+                <div class="page-title">
+                    <h2>Forget Password</h2>
+                </div>
+            </div>
+            <div class="col-sm-6">
+                <nav aria-label="breadcrumb" class="theme-breadcrumb">
+                    <ol class="breadcrumb">
+                        <li class="breadcrumb-item"><a href="/">Home</a></li>
+                        <li class="breadcrumb-item"><a asp-controller="Auth" asp-action="Login">Login</a></li>
+                        <li class="breadcrumb-item active" aria-current="page">Forget Password</li>
+                    </ol>
+                </nav>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- breadcrumb End -->
+
+<!--section start-->
+<section class="pwd-page section-b-space">
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-6 offset-lg-3">
+                <h2>Forget Your Password</h2>
+                <form asp-controller="Auth" asp-action="ForgotPassword" method="post" class="theme-form">
+                    <div asp-validation-summary="All" class="text-danger mb-3"></div>
+
+                    <div class="form-row">
+                        <div class="col-md-12">
+                            <input asp-for="Email" class="form-control" placeholder="Enter Your Email" required>
+                            <span asp-validation-for="Email" class="text-danger"></span>
+                        </div>
+
+                        <div class="form-group  w-100 d-flex justify-content-between align-items-center">
+                            <button type="submit" class="btn btn-solid" style="float:left;margin-left:15px">Send Reset Link</button>
+                            <a asp-controller="Auth" asp-action="Login" class="pr-3 fw-bold">Back to Login</a>
+                        </div>
+                    </div>
+                </form>
+
+
+            </div>
+        </div>
+    </div>
+</section>
+<!--Section ends-->

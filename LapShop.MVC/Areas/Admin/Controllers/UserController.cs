@@ -1,5 +1,4 @@
-﻿
-namespace LapShop.MVC.Areas.Admin.Controllers;
+﻿namespace LapShop.MVC.Areas.Admin.Controllers;
 
 [Area(DefaultRoles.Admin)]
 [Authorize(Roles = DefaultRoles.Admin)]

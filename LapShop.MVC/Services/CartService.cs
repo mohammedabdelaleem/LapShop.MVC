@@ -1,5 +1,4 @@
-﻿using LapShop.MVC.Models;
-using System.Security.Claims;
+﻿using System.Security.Claims;
 
 namespace LapShop.MVC.Services;
 

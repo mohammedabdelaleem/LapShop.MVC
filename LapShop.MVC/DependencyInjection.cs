@@ -17,7 +17,15 @@ public static class DependencyInjection
 			.AddDatabaseConfig(configuration).
 			AddMappsterrConfig();
 
-		services.AddIdentity<ApplicationUser, ApplicationRole>()
+		services.AddIdentity<ApplicationUser, ApplicationRole>(options =>
+		{
+
+				options.User.RequireUniqueEmail = true;
+				options.SignIn.RequireConfirmedAccount = false;
+				options.SignIn.RequireConfirmedEmail = false;
+				options.SignIn.RequireConfirmedPhoneNumber = false;
+
+		})
 				.AddEntityFrameworkStores<AppDBContext>()
 				.AddDefaultTokenProviders();
 

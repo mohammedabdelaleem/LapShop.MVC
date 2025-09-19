@@ -1,4 +1,4 @@
-﻿namespace LapShop.MVC.Models;
+﻿namespace LapShop.MVC.ViewModels;
 
 public class UserRolesVm
 {

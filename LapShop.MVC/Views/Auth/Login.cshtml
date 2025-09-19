@@ -47,7 +47,10 @@
                             <span asp-validation-for="Password" class="text-danger"></span>
                             </div>
                             <button type="submit" class="btn btn-solid">Login</button>
-                        </form>
+                            <a asp-controller="Auth" asp-action="VerifyEmail" class="float-right">
+                                Forgot Password?
+                            </a>
+                    </form>
                     </div>
                 </div>
                 <div class="col-lg-6 right-login">
