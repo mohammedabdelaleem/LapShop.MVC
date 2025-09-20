@@ -206,7 +206,7 @@ public class AuthController
 
 		await _emailService.SendEmailAsync(user.Email, subject, body);
 
-		return RedirectToAction("EmailSent");
+		return RedirectToAction("SentEmail");
 	}
 
 
