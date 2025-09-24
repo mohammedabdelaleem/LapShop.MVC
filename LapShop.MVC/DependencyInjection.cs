@@ -54,8 +54,6 @@ public static class DependencyInjection
 		services.AddScoped<IPageService, PageService>();
 		services.AddScoped<ICartService, CartService>();
 		services.AddScoped<IReviewService, ReviewService>();
-		services.AddScoped<IUserService, UserService>();
-
 		services.AddTransient<IEmailService, EmailService>();
 
 

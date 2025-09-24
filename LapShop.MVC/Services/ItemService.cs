@@ -143,6 +143,20 @@ public class ItemService(AppDBContext context,
 		}
 	}
 
+	
+	public async Task<bool> DeleteAsync(int id, CancellationToken cancellationToken = default)
+	{
+		var model = await GetAsync(id, cancellationToken);
+		model!.CurrentState = 0;
+
+
+		// delete all images for it 
+		await DeleteAllImagesForItemIdAsync(id, cancellationToken);
+
+		await _context.SaveChangesAsync(cancellationToken);
+		return true;
+	}
+
 	public async Task<bool> DeleteAllImagesForItemIdAsync(int itemId, CancellationToken cancellationToken = default)
 	{
 		var itemImages = await _context.TbItemImages
@@ -172,20 +186,6 @@ public class ItemService(AppDBContext context,
 		return true;
 	}
 
-	public async Task<bool> DeleteAsync(int id, CancellationToken cancellationToken = default)
-	{
-		var model = await GetAsync(id, cancellationToken);
-		model!.CurrentState = 0;
-
-
-		// delete all images for it 
-		await DeleteAllImagesForItemIdAsync(id, cancellationToken);
-
-		await _context.SaveChangesAsync(cancellationToken);
-		return true;
-	}
-
-	
 	public async Task<string> GetImageFileAsync(int itemId, CancellationToken cancellationToken)
 	{
 		var item = await GetAsync(itemId, cancellationToken);
@@ -200,4 +200,5 @@ public class ItemService(AppDBContext context,
 		var item = await GetAsync(itemId, cancellationToken);
 		item.ImageName = imageName; // choosen image
 	}
+
 }
