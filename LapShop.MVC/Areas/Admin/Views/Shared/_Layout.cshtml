@@ -320,6 +320,9 @@
 			<div class="main-panel">
 
 
+				<partial name="_Toaster" />
+
+
 				@RenderBody()
 
 
@@ -364,12 +367,11 @@
 	<script src="~/Admin/js/dashboard.js"></script>
 	<!-- End custom js for this page -->
 
-	<script src="//cdnjs.cloudflare.com/ajax/libs/toastr.js/latest/js/toastr.min.js"></script>
 
 
-	<partial name="_Toaster" />
+
 	<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
-	
+
 	@RenderSection("scripts", false)
 
 </body>
