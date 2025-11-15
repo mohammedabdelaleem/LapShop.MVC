@@ -11,7 +11,7 @@ public static class SharedData
 
 	public const string StateManagementKey = "Cart";
 
-   public class Status
+	public class Status
 	{
 		public const string Pending = "Pending";
 		public const string Approve = "Approved";

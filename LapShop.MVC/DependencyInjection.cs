@@ -22,7 +22,7 @@ public static class DependencyInjection
 
 				options.User.RequireUniqueEmail = true;
 				options.SignIn.RequireConfirmedAccount = false;
-				options.SignIn.RequireConfirmedEmail = false;
+				options.SignIn.RequireConfirmedEmail = true;
 				options.SignIn.RequireConfirmedPhoneNumber = false;
 
 		})

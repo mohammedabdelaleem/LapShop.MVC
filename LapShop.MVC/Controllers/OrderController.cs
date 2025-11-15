@@ -204,50 +204,5 @@ public class OrderController(
 
 
 
-	/*
 	
-
-        
-
-   
-		public IActionResult Plus(int cartid)
-        {
-            var shoppingcart = _unitOfWork.ShoppingCart.GetFirstorDefault(x => x.Id == cartid);
-            _unitOfWork.ShoppingCart.IncreaseCount(shoppingcart, 1);
-            _unitOfWork.Complete();
-            return RedirectToAction("Index");
-        }
-
-		public IActionResult Minus(int cartid)
-		{
-			var shoppingcart = _unitOfWork.ShoppingCart.GetFirstorDefault(x => x.Id == cartid);
-
-            if (shoppingcart.Count <= 1)
-            {
-                _unitOfWork.ShoppingCart.Remove(shoppingcart);
-                var count = _unitOfWork.ShoppingCart.GetAll(x => x.ApplicationUserId == shoppingcart.ApplicationUserId).ToList().Count() -1;
-                HttpContext.Session.SetInt32(SD.SessionKey, count);
-            }
-            else {
-				_unitOfWork.ShoppingCart.DecreaseCount(shoppingcart, 1);
-
-			}
-			_unitOfWork.Complete();
-			return RedirectToAction("Index");
-		}
-
-		public IActionResult Remove(int cartid)
-		{
-			var shoppingcart = _unitOfWork.ShoppingCart.GetFirstorDefault(x => x.Id == cartid);
-            _unitOfWork.ShoppingCart.Remove(shoppingcart);
-			_unitOfWork.Complete();
-            var count = _unitOfWork.ShoppingCart.GetAll(x => x.ApplicationUserId == shoppingcart.ApplicationUserId).ToList().Count();
-            HttpContext.Session.SetInt32(SD.SessionKey, count);
-            return RedirectToAction("Index");			
-		}
-
-
-	 * */
-
-
 }

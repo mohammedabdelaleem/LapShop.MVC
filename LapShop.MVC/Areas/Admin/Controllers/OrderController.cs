@@ -82,9 +82,6 @@ public class OrderController(
 
 	}
 
-
-
-
 	[HttpPost]
 	[ValidateAntiForgeryToken]
 	public async Task<IActionResult> StartProcessing(TbSalesInvoice invoice, CancellationToken cancellationToken)

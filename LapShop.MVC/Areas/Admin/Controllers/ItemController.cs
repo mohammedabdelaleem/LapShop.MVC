@@ -60,6 +60,8 @@ public class ItemController(
 		{
 			//add new  
 			return View(nameof(Edit), new TbItem());
+
+			//return View(); // instead of send new obj // razor view will do it 
 		}
 		else
 		{

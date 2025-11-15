@@ -1,9 +1,4 @@
-﻿
-
-using static System.Net.Mime.MediaTypeNames;
-using System.Threading;
-
-namespace LapShop.MVC.Services;
+﻿namespace LapShop.MVC.Services;
 
 public class ItemService(AppDBContext context,
 	IFileService fileService
@@ -12,8 +7,8 @@ public class ItemService(AppDBContext context,
 	private readonly AppDBContext _context = context;
 	private readonly IFileService _fileService = fileService;
 
-	public async Task<List<TbItem>> GetAllAsync(CancellationToken cancellationToken = default)
-			=> await _context.TbItems.Where(x => x.CurrentState != 0).ToListAsync(cancellationToken);
+		public async Task<List<TbItem>> GetAllAsync(CancellationToken cancellationToken = default)
+				=> await _context.TbItems.Where(x => x.CurrentState != 0).ToListAsync(cancellationToken);
 
 	public async Task<List<ItemResponse>> GetAllItemsDataAsync(int? categoryId = null, int? itemTypeId = null, int size = 10,  CancellationToken cancellationToken = default)
 	{

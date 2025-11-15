@@ -256,6 +256,7 @@ public partial class AppDBContext : IdentityDbContext<ApplicationUser>
 				.HasConstraintName("FK_TbPurchaseInvoiceItems_TbItems");
 		});
 
+
 		modelBuilder.Entity<TbSalesInvoice>(entity =>
 		{
 			entity.HasKey(e => e.Id);
@@ -290,6 +291,7 @@ public partial class AppDBContext : IdentityDbContext<ApplicationUser>
 				.OnDelete(DeleteBehavior.ClientSetNull)
 				.HasConstraintName("FK_TbSalesInvoiceItems_TbItems");
 		});
+
 
 		modelBuilder.Entity<TbSlider>(entity =>
 		{
