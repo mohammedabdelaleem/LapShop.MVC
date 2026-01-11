@@ -20,6 +20,7 @@ app.UseStaticFiles();
 
 app.UseRouting();
 
+// Stripe Config
 StripeConfiguration.ApiKey = builder.Configuration.GetSection("StripeKeys:SecretKey").Get<string>();
 
 app.UseAuthentication();

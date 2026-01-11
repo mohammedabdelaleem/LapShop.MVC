@@ -2,7 +2,7 @@
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.Extensions.Options;
 
-using Stripe.Checkout;
+using Stripe.Checkout; ///
 using System.Security.Claims;
 using System.Threading.Tasks;
 
@@ -123,6 +123,8 @@ public class OrderController(
 		#endregion
 
 		// stripe details 
+		// Stripe Config  
+		// after saving an order ,then payment process
 
 		var domain = "https://localhost:7128/";
 		var options = new SessionCreateOptions
@@ -161,6 +163,7 @@ public class OrderController(
 		Response.Headers.Add("Location", session.Url);
 		return new StatusCodeResult(303);
 
+		///////////////
 	}
 
 
@@ -177,6 +180,7 @@ public class OrderController(
 		if (invoice == null)
 			return NotFound();
 
+		 // Stripe Config
 		var service = new SessionService();
 		Session session = service.Get(invoice.SessionId);
 

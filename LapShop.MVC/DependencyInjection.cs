@@ -33,6 +33,8 @@ public static class DependencyInjection
 
 		services.AddRazorPages().AddRazorRuntimeCompilation();
 
+		// Stripe Config
+		// mapping 
 		services.Configure<StripeKeys>(configuration.GetSection(nameof(StripeKeys)));
 
 		services.AddOptions<EmailSettings>()

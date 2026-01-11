@@ -1,7 +1,4 @@
-﻿
-
-
-namespace LapShop.MVC.Persistance.EntitiesConfigurations;
+﻿namespace LapShop.MVC.Persistance.EntitiesConfigurations;
 
 
 public class RoleConfigurations : IEntityTypeConfiguration<ApplicationRole>

@@ -121,7 +121,7 @@ namespace LapShop.MVC.Migrations
                             ConcurrencyStamp = "01078f6e-267c-7c96-b179-d2e127b3bb2c",
                             Email = "admin@lap-shop.com",
                             EmailConfirmed = true,
-                            FirstName = "Survey Basket",
+                            FirstName = "Lap Shop",
                             IsDisabled = false,
                             LastName = "Admin",
                             LockoutEnabled = false,
@@ -133,6 +133,226 @@ namespace LapShop.MVC.Migrations
                             SecurityStamp = "35744942C16C49B9B2300A03094FAF85",
                             TwoFactorEnabled = false,
                             UserName = "admin@lap-shop.com"
+                        },
+                        new
+                        {
+                            Id = "11978f6e-267c-7c96-b179-d2e08d730001",
+                            AccessFailedCount = 0,
+                            Address = "23-st - Kopri Elopa",
+                            City = "Cairo",
+                            ConcurrencyStamp = "c1111111-267c-7c96-b179-d2e127b30001",
+                            Email = "member1@lap-shop.com",
+                            EmailConfirmed = true,
+                            FirstName = "Lap Shop",
+                            IsDisabled = false,
+                            LastName = "Member1",
+                            LockoutEnabled = false,
+                            NormalizedEmail = "MEMBER1@LAP-SHOP.COM",
+                            NormalizedUserName = "MEMBER1@LAP-SHOP.COM",
+                            PasswordHash = "AQAAAAIAAYagAAAAEOm19rPH9+gX4oopeWRXkyo+gPyFA3OBPZVkNori56HqKq38sCBNntaiBa7n8sADpA==",
+                            PhoneNumber = "0101000001",
+                            PhoneNumberConfirmed = false,
+                            SecurityStamp = "11111111C16C49B9B2300A03094FAF01",
+                            TwoFactorEnabled = false,
+                            UserName = "member1@lap-shop.com"
+                        },
+                        new
+                        {
+                            Id = "11978f6e-267c-7c96-b179-d2e08d730002",
+                            AccessFailedCount = 0,
+                            Address = "15-st - Nasr City",
+                            City = "Cairo",
+                            ConcurrencyStamp = "c2222222-267c-7c96-b179-d2e127b30002",
+                            Email = "member2@lap-shop.com",
+                            EmailConfirmed = true,
+                            FirstName = "Lap Shop",
+                            IsDisabled = false,
+                            LastName = "Member2",
+                            LockoutEnabled = false,
+                            NormalizedEmail = "MEMBER2@LAP-SHOP.COM",
+                            NormalizedUserName = "MEMBER2@LAP-SHOP.COM",
+                            PasswordHash = "AQAAAAIAAYagAAAAEOm19rPH9+gX4oopeWRXkyo+gPyFA3OBPZVkNori56HqKq38sCBNntaiBa7n8sADpA==",
+                            PhoneNumber = "0101000002",
+                            PhoneNumberConfirmed = false,
+                            SecurityStamp = "22222222C16C49B9B2300A03094FAF02",
+                            TwoFactorEnabled = false,
+                            UserName = "member2@lap-shop.com"
+                        },
+                        new
+                        {
+                            Id = "11978f6e-267c-7c96-b179-d2e08d730003",
+                            AccessFailedCount = 0,
+                            Address = "7-st - Heliopolis",
+                            City = "Cairo",
+                            ConcurrencyStamp = "c3333333-267c-7c96-b179-d2e127b30003",
+                            Email = "member3@lap-shop.com",
+                            EmailConfirmed = true,
+                            FirstName = "Lap Shop",
+                            IsDisabled = false,
+                            LastName = "Member3",
+                            LockoutEnabled = false,
+                            NormalizedEmail = "MEMBER3@LAP-SHOP.COM",
+                            NormalizedUserName = "MEMBER3@LAP-SHOP.COM",
+                            PasswordHash = "AQAAAAIAAYagAAAAEOm19rPH9+gX4oopeWRXkyo+gPyFA3OBPZVkNori56HqKq38sCBNntaiBa7n8sADpA==",
+                            PhoneNumber = "0101000003",
+                            PhoneNumberConfirmed = false,
+                            SecurityStamp = "33333333C16C49B9B2300A03094FAF03",
+                            TwoFactorEnabled = false,
+                            UserName = "member3@lap-shop.com"
+                        },
+                        new
+                        {
+                            Id = "11978f6e-267c-7c96-b179-d2e08d730004",
+                            AccessFailedCount = 0,
+                            Address = "10-st - Smouha",
+                            City = "Alexandria",
+                            ConcurrencyStamp = "c4444444-267c-7c96-b179-d2e127b30004",
+                            Email = "member4@lap-shop.com",
+                            EmailConfirmed = true,
+                            FirstName = "Lap Shop",
+                            IsDisabled = false,
+                            LastName = "Member4",
+                            LockoutEnabled = false,
+                            NormalizedEmail = "MEMBER4@LAP-SHOP.COM",
+                            NormalizedUserName = "MEMBER4@LAP-SHOP.COM",
+                            PasswordHash = "AQAAAAIAAYagAAAAEOm19rPH9+gX4oopeWRXkyo+gPyFA3OBPZVkNori56HqKq38sCBNntaiBa7n8sADpA==",
+                            PhoneNumber = "0101000004",
+                            PhoneNumberConfirmed = false,
+                            SecurityStamp = "44444444C16C49B9B2300A03094FAF04",
+                            TwoFactorEnabled = false,
+                            UserName = "member4@lap-shop.com"
+                        },
+                        new
+                        {
+                            Id = "11978f6e-267c-7c96-b179-d2e08d730005",
+                            AccessFailedCount = 0,
+                            Address = "21-st - Miami",
+                            City = "Alexandria",
+                            ConcurrencyStamp = "c5555555-267c-7c96-b179-d2e127b30005",
+                            Email = "member5@lap-shop.com",
+                            EmailConfirmed = true,
+                            FirstName = "Lap Shop",
+                            IsDisabled = false,
+                            LastName = "Member5",
+                            LockoutEnabled = false,
+                            NormalizedEmail = "MEMBER5@LAP-SHOP.COM",
+                            NormalizedUserName = "MEMBER5@LAP-SHOP.COM",
+                            PasswordHash = "AQAAAAIAAYagAAAAEOm19rPH9+gX4oopeWRXkyo+gPyFA3OBPZVkNori56HqKq38sCBNntaiBa7n8sADpA==",
+                            PhoneNumber = "0101000005",
+                            PhoneNumberConfirmed = false,
+                            SecurityStamp = "55555555C16C49B9B2300A03094FAF05",
+                            TwoFactorEnabled = false,
+                            UserName = "member5@lap-shop.com"
+                        },
+                        new
+                        {
+                            Id = "11978f6e-267c-7c96-b179-d2e08d730006",
+                            AccessFailedCount = 0,
+                            Address = "5-st - Faisal",
+                            City = "Giza",
+                            ConcurrencyStamp = "c6666666-267c-7c96-b179-d2e127b30006",
+                            Email = "member6@lap-shop.com",
+                            EmailConfirmed = true,
+                            FirstName = "Lap Shop",
+                            IsDisabled = false,
+                            LastName = "Member6",
+                            LockoutEnabled = false,
+                            NormalizedEmail = "MEMBER6@LAP-SHOP.COM",
+                            NormalizedUserName = "MEMBER6@LAP-SHOP.COM",
+                            PasswordHash = "AQAAAAIAAYagAAAAEOm19rPH9+gX4oopeWRXkyo+gPyFA3OBPZVkNori56HqKq38sCBNntaiBa7n8sADpA==",
+                            PhoneNumber = "0101000006",
+                            PhoneNumberConfirmed = false,
+                            SecurityStamp = "66666666C16C49B9B2300A03094FAF06",
+                            TwoFactorEnabled = false,
+                            UserName = "member6@lap-shop.com"
+                        },
+                        new
+                        {
+                            Id = "11978f6e-267c-7c96-b179-d2e08d730007",
+                            AccessFailedCount = 0,
+                            Address = "12-st - Haram",
+                            City = "Giza",
+                            ConcurrencyStamp = "c7777777-267c-7c96-b179-d2e127b30007",
+                            Email = "member7@lap-shop.com",
+                            EmailConfirmed = true,
+                            FirstName = "Lap Shop",
+                            IsDisabled = false,
+                            LastName = "Member7",
+                            LockoutEnabled = false,
+                            NormalizedEmail = "MEMBER7@LAP-SHOP.COM",
+                            NormalizedUserName = "MEMBER7@LAP-SHOP.COM",
+                            PasswordHash = "AQAAAAIAAYagAAAAEOm19rPH9+gX4oopeWRXkyo+gPyFA3OBPZVkNori56HqKq38sCBNntaiBa7n8sADpA==",
+                            PhoneNumber = "0101000007",
+                            PhoneNumberConfirmed = false,
+                            SecurityStamp = "77777777C16C49B9B2300A03094FAF07",
+                            TwoFactorEnabled = false,
+                            UserName = "member7@lap-shop.com"
+                        },
+                        new
+                        {
+                            Id = "11978f6e-267c-7c96-b179-d2e08d730008",
+                            AccessFailedCount = 0,
+                            Address = "3-st - El Mahalla",
+                            City = "Gharbia",
+                            ConcurrencyStamp = "c8888888-267c-7c96-b179-d2e127b30008",
+                            Email = "member8@lap-shop.com",
+                            EmailConfirmed = true,
+                            FirstName = "Lap Shop",
+                            IsDisabled = false,
+                            LastName = "Member8",
+                            LockoutEnabled = false,
+                            NormalizedEmail = "MEMBER8@LAP-SHOP.COM",
+                            NormalizedUserName = "MEMBER8@LAP-SHOP.COM",
+                            PasswordHash = "AQAAAAIAAYagAAAAEOm19rPH9+gX4oopeWRXkyo+gPyFA3OBPZVkNori56HqKq38sCBNntaiBa7n8sADpA==",
+                            PhoneNumber = "0101000008",
+                            PhoneNumberConfirmed = false,
+                            SecurityStamp = "88888888C16C49B9B2300A03094FAF08",
+                            TwoFactorEnabled = false,
+                            UserName = "member8@lap-shop.com"
+                        },
+                        new
+                        {
+                            Id = "11978f6e-267c-7c96-b179-d2e08d730009",
+                            AccessFailedCount = 0,
+                            Address = "8-st - Talkha",
+                            City = "Dakahlia",
+                            ConcurrencyStamp = "c9999999-267c-7c96-b179-d2e127b30009",
+                            Email = "member9@lap-shop.com",
+                            EmailConfirmed = true,
+                            FirstName = "Lap Shop",
+                            IsDisabled = false,
+                            LastName = "Member9",
+                            LockoutEnabled = false,
+                            NormalizedEmail = "MEMBER9@LAP-SHOP.COM",
+                            NormalizedUserName = "MEMBER9@LAP-SHOP.COM",
+                            PasswordHash = "AQAAAAIAAYagAAAAEOm19rPH9+gX4oopeWRXkyo+gPyFA3OBPZVkNori56HqKq38sCBNntaiBa7n8sADpA==",
+                            PhoneNumber = "0101000009",
+                            PhoneNumberConfirmed = false,
+                            SecurityStamp = "99999999C16C49B9B2300A03094FAF09",
+                            TwoFactorEnabled = false,
+                            UserName = "member9@lap-shop.com"
+                        },
+                        new
+                        {
+                            Id = "11978f6e-267c-7c96-b179-d2e08d730010",
+                            AccessFailedCount = 0,
+                            Address = "14-st - El Mansoura",
+                            City = "Dakahlia",
+                            ConcurrencyStamp = "cAAAAAAAA-267c-7c96-b179-d2e127b30010",
+                            Email = "member10@lap-shop.com",
+                            EmailConfirmed = true,
+                            FirstName = "Lap Shop",
+                            IsDisabled = false,
+                            LastName = "Member10",
+                            LockoutEnabled = false,
+                            NormalizedEmail = "MEMBER10@LAP-SHOP.COM",
+                            NormalizedUserName = "MEMBER10@LAP-SHOP.COM",
+                            PasswordHash = "AQAAAAIAAYagAAAAEOm19rPH9+gX4oopeWRXkyo+gPyFA3OBPZVkNori56HqKq38sCBNntaiBa7n8sADpA==",
+                            PhoneNumber = "0101000010",
+                            PhoneNumberConfirmed = false,
+                            SecurityStamp = "AAAAAAAAC16C49B9B2300A03094FAF10",
+                            TwoFactorEnabled = false,
+                            UserName = "member10@lap-shop.com"
                         });
                 });
 
@@ -1137,6 +1357,56 @@ namespace LapShop.MVC.Migrations
                         {
                             UserId = "01978f6e-267c-7c96-b179-d2e08d73f69b",
                             RoleId = "01979187-c392-77be-89d1-ffe5c2623fae"
+                        },
+                        new
+                        {
+                            UserId = "11978f6e-267c-7c96-b179-d2e08d730001",
+                            RoleId = "01979187-c392-77be-89d1-ffe7d2df25d4"
+                        },
+                        new
+                        {
+                            UserId = "11978f6e-267c-7c96-b179-d2e08d730002",
+                            RoleId = "01979187-c392-77be-89d1-ffe7d2df25d4"
+                        },
+                        new
+                        {
+                            UserId = "11978f6e-267c-7c96-b179-d2e08d730003",
+                            RoleId = "01979187-c392-77be-89d1-ffe7d2df25d4"
+                        },
+                        new
+                        {
+                            UserId = "11978f6e-267c-7c96-b179-d2e08d730004",
+                            RoleId = "01979187-c392-77be-89d1-ffe7d2df25d4"
+                        },
+                        new
+                        {
+                            UserId = "11978f6e-267c-7c96-b179-d2e08d730005",
+                            RoleId = "01979187-c392-77be-89d1-ffe7d2df25d4"
+                        },
+                        new
+                        {
+                            UserId = "11978f6e-267c-7c96-b179-d2e08d730006",
+                            RoleId = "01979187-c392-77be-89d1-ffe7d2df25d4"
+                        },
+                        new
+                        {
+                            UserId = "11978f6e-267c-7c96-b179-d2e08d730007",
+                            RoleId = "01979187-c392-77be-89d1-ffe7d2df25d4"
+                        },
+                        new
+                        {
+                            UserId = "11978f6e-267c-7c96-b179-d2e08d730008",
+                            RoleId = "01979187-c392-77be-89d1-ffe7d2df25d4"
+                        },
+                        new
+                        {
+                            UserId = "11978f6e-267c-7c96-b179-d2e08d730009",
+                            RoleId = "01979187-c392-77be-89d1-ffe7d2df25d4"
+                        },
+                        new
+                        {
+                            UserId = "11978f6e-267c-7c96-b179-d2e08d730010",
+                            RoleId = "01979187-c392-77be-89d1-ffe7d2df25d4"
                         });
                 });
 
