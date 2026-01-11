@@ -4,6 +4,7 @@ using Microsoft.Extensions.Options;
 
 using Stripe.Checkout;
 using System.Security.Claims;
+using System.Threading.Tasks;
 
 namespace LapShop.MVC.Controllers;
 
@@ -12,12 +13,14 @@ public class OrderController(
 	IItemService itemService,
 	ISalesInvoiceService salesInvoiceService,
 	ICartService cartService,
+	UserManager<ApplicationUser> userManager,
 	AppDBContext context 
 	) : Controller
 {
 	private readonly IItemService _itemService = itemService;
 	private readonly ISalesInvoiceService _salesInvoiceService = salesInvoiceService;
 	private readonly ICartService _cartService = cartService;
+	private readonly UserManager<ApplicationUser> _userManager = userManager;
 	private readonly AppDBContext _context = context;
 
 	#region Session - Cookie - Database
@@ -67,14 +70,25 @@ public class OrderController(
 		return Json(new { success = true, redirectUrl = Url.Action("Cart", "Order") });
 	}
 
-	public IActionResult Checkout()
+	public async Task<IActionResult> Checkout()
 	{
 		var userId = User.GetUserId();
 		var cart = _cartService.Get(userId);
 
+
+		// fill user info 
+		if( await _userManager.FindByIdAsync(userId) is not { } user)
+			return Unauthorized();
+
+
 		var model = new OrderVm
 		{
-			Cart = cart
+			Cart = cart,
+			CustomerName = user.FirstName + " " + user.LastName,
+			Phone = user.PhoneNumber,
+			City = user.City,
+			Address = user.Address,
+
 		};
 
 		return View(model);

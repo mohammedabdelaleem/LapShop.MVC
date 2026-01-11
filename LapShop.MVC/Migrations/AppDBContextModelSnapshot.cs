@@ -31,6 +31,14 @@ namespace LapShop.MVC.Migrations
                     b.Property<int>("AccessFailedCount")
                         .HasColumnType("int");
 
+                    b.Property<string>("Address")
+                        .HasMaxLength(100)
+                        .HasColumnType("nvarchar(100)");
+
+                    b.Property<string>("City")
+                        .HasMaxLength(30)
+                        .HasColumnType("nvarchar(30)");
+
                     b.Property<string>("ConcurrencyStamp")
                         .IsConcurrencyToken()
                         .HasColumnType("nvarchar(max)");
@@ -108,6 +116,8 @@ namespace LapShop.MVC.Migrations
                         {
                             Id = "01978f6e-267c-7c96-b179-d2e08d73f69b",
                             AccessFailedCount = 0,
+                            Address = "23-st - Kopri Elopa - Cairo",
+                            City = "Cairo",
                             ConcurrencyStamp = "01078f6e-267c-7c96-b179-d2e127b3bb2c",
                             Email = "admin@lap-shop.com",
                             EmailConfirmed = true,
@@ -118,6 +128,7 @@ namespace LapShop.MVC.Migrations
                             NormalizedEmail = "ADMIN@LAP-SHOP.COM",
                             NormalizedUserName = "ADMIN@LAP-SHOP.COM",
                             PasswordHash = "AQAAAAIAAYagAAAAEOm19rPH9+gX4oopeWRXkyo+gPyFA3OBPZVkNori56HqKq38sCBNntaiBa7n8sADpA==",
+                            PhoneNumber = "01030632293",
                             PhoneNumberConfirmed = false,
                             SecurityStamp = "35744942C16C49B9B2300A03094FAF85",
                             TwoFactorEnabled = false,
