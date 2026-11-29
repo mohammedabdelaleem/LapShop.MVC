@@ -11,7 +11,7 @@ public class ItemController(
 
 	public async Task<IActionResult> List(CancellationToken cancellationToken = default)
 	{
-		var items = await _itemService.GetAllItemsDataAsync(size: 50, cancellationToken: cancellationToken);
+		var items = await _itemService.GetAllItemsDataAsync(size: 300, cancellationToken: cancellationToken);
 
 		return View(nameof(List), items);
 	}
