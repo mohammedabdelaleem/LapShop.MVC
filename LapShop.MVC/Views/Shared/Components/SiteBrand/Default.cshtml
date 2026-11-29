@@ -1,0 +1,16 @@
+@model TbSettings
+@{
+    var name = string.IsNullOrWhiteSpace(Model.WebsiteName) ? "LapShop" : Model.WebsiteName;
+}
+
+<a class="navbar-brand brand" asp-area="" asp-controller="Home" asp-action="Index">
+    @if (!string.IsNullOrWhiteSpace(Model.Logo))
+    {
+        <img class="brand-logo" src="~/Uploads/Settings/@Model.Logo" alt="" />
+    }
+    else
+    {
+        <span class="brand-mark" aria-hidden="true"><i class="bi bi-laptop"></i></span>
+    }
+    <span>@name</span>
+</a>

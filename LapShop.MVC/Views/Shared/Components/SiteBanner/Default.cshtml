@@ -1,0 +1,22 @@
+@model TbSettings
+@{
+    var banners = new[] { Model.MiddleBanner, Model.LastBanner }
+        .Where(x => !string.IsNullOrWhiteSpace(x))
+        .ToList();
+}
+
+@if (banners.Count > 0)
+{
+    <section class="section" aria-label="Promotions">
+        <div class="container">
+            <div class="row g-3">
+                @foreach (var banner in banners)
+                {
+                    <div class="@(banners.Count == 1 ? "col-12" : "col-md-6")">
+                        <img class="promo-image" src="~/Uploads/Settings/@banner" alt="Current promotion" loading="lazy" />
+                    </div>
+                }
+            </div>
+        </div>
+    </section>
+}

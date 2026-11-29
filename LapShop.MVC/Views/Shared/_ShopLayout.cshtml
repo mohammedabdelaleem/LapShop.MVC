@@ -1,0 +1,100 @@
+@{
+    var pageTitle = ViewData["Title"] as string;
+    var controller = ViewContext.RouteData.Values["controller"] as string;
+    var action = ViewContext.RouteData.Values["action"] as string;
+    var pageId = ViewContext.RouteData.Values["id"]?.ToString();
+
+    string Active(string c, string a, string id = null) =>
+        string.Equals(controller, c, StringComparison.OrdinalIgnoreCase)
+        && string.Equals(action, a, StringComparison.OrdinalIgnoreCase)
+        && (id is null || id == pageId)
+            ? "active"
+            : null;
+}
+<!DOCTYPE html>
+<html lang="en" data-bs-theme="light">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>@(string.IsNullOrEmpty(pageTitle) ? "LapShop | Laptop store" : $"{pageTitle} | LapShop")</title>
+    <meta name="description" content="LapShop is an online store for laptops. Compare specifications and order online." />
+
+    @* Must run before the stylesheets so the page never flashes the wrong theme. *@
+    <script src="~/js/shop/theme-init.js" asp-append-version="true"></script>
+
+    <link rel="icon" href="~/favicon.ico" />
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/lib/bootstrap-icons/bootstrap-icons.min.css" />
+    <link rel="stylesheet" href="~/css/shop.css" asp-append-version="true" />
+    @await RenderSectionAsync("Styles", required: false)
+</head>
+<body>
+    <a class="skip-link" href="#main-content">Skip to content</a>
+
+    <header class="site-header">
+        <nav class="navbar navbar-expand-lg" aria-label="Main">
+            <div class="container">
+                @await Component.InvokeAsync("SiteBrand")
+
+                <div class="header-actions order-lg-2">
+                    <button type="button" class="btn btn-icon" id="theme-toggle" aria-label="Switch to dark mode">
+                        <i class="bi bi-moon-stars theme-icon-dark" aria-hidden="true"></i>
+                        <i class="bi bi-sun theme-icon-light" aria-hidden="true"></i>
+                    </button>
+
+                    <div class="dropdown">
+                        <button type="button" class="btn btn-icon" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Account menu">
+                            <i class="bi bi-person" aria-hidden="true"></i>
+                        </button>
+                        <ul class="dropdown-menu dropdown-menu-end">
+                            @if (User.Identity?.IsAuthenticated == true)
+                            {
+                                <li><h6 class="dropdown-header">@User.Identity.Name</h6></li>
+                                <li><a class="dropdown-item" asp-area="" asp-controller="Order" asp-action="MyOrders"><i class="bi bi-box-seam" aria-hidden="true"></i> My orders</a></li>
+                                @if (User.IsInRole("Admin"))
+                                {
+                                    <li><a class="dropdown-item" asp-area="Admin" asp-controller="Home" asp-action="Index"><i class="bi bi-speedometer2" aria-hidden="true"></i> Admin dashboard</a></li>
+                                }
+                                <li><hr class="dropdown-divider" /></li>
+                                <li><a class="dropdown-item" asp-area="" asp-controller="Auth" asp-action="Logout"><i class="bi bi-box-arrow-right" aria-hidden="true"></i> Log out</a></li>
+                            }
+                            else
+                            {
+                                <li><a class="dropdown-item" asp-area="" asp-controller="Auth" asp-action="Login">Log in</a></li>
+                                <li><a class="dropdown-item" asp-area="" asp-controller="Auth" asp-action="Register">Create account</a></li>
+                            }
+                        </ul>
+                    </div>
+
+                    @await Component.InvokeAsync("CartSummary")
+
+                    <button class="btn btn-icon d-lg-none" type="button" data-bs-toggle="collapse" data-bs-target="#main-nav"
+                            aria-controls="main-nav" aria-expanded="false" aria-label="Toggle navigation">
+                        <i class="bi bi-list" aria-hidden="true"></i>
+                    </button>
+                </div>
+
+                <div class="collapse navbar-collapse order-lg-1" id="main-nav">
+                    <ul class="navbar-nav mx-lg-auto">
+                        <li class="nav-item"><a class="nav-link @Active("Home", "Index")" asp-area="" asp-controller="Home" asp-action="Index">Home</a></li>
+                        <li class="nav-item"><a class="nav-link @Active("Item", "List")" asp-area="" asp-controller="Item" asp-action="List">Laptops</a></li>
+                        <li class="nav-item"><a class="nav-link @Active("Page", "Index", "1")" asp-area="" asp-controller="Page" asp-action="Index" asp-route-id="1">About</a></li>
+                        <li class="nav-item"><a class="nav-link @Active("Page", "ContactUs")" asp-area="" asp-controller="Page" asp-action="ContactUs">Contact</a></li>
+                    </ul>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main id="main-content">
+        @RenderBody()
+    </main>
+
+    @await Component.InvokeAsync("SiteFooter")
+
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/js/shop/shop.js" asp-append-version="true"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

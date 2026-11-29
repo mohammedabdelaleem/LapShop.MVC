@@ -1,0 +1,70 @@
+@model TbSettings
+@{
+    var name = string.IsNullOrWhiteSpace(Model.WebsiteName) ? "LapShop" : Model.WebsiteName;
+
+    // Only render absolute web links. This skips empty values, "#" and unsafe schemes such as "javascript:".
+    var socials = new (string Url, string Icon, string Label)[]
+        {
+            (Model.FacebookLink, "bi-facebook", "Facebook"),
+            (Model.TwitterLink, "bi-twitter-x", "X (Twitter)"),
+            (Model.InstgramLink, "bi-instagram", "Instagram"),
+            (Model.YoutubeLink, "bi-youtube", "YouTube"),
+            (Model.GoogleLink, "bi-google", "Google")
+        }
+        .Where(s => Uri.TryCreate(s.Url, UriKind.Absolute, out var uri)
+                    && (uri.Scheme == Uri.UriSchemeHttp || uri.Scheme == Uri.UriSchemeHttps))
+        .ToList();
+}
+
+<footer class="site-footer">
+    <div class="container">
+        <div class="row g-4">
+            <div class="col-lg-5">
+                <p class="footer-brand">@name</p>
+                @if (!string.IsNullOrWhiteSpace(Model.WebsiteDescription))
+                {
+                    <p class="footer-text">@Model.WebsiteDescription</p>
+                }
+                @if (socials.Count > 0)
+                {
+                    <ul class="footer-social">
+                        @foreach (var social in socials)
+                        {
+                            <li>
+                                <a href="@social.Url" target="_blank" rel="noopener noreferrer" aria-label="@social.Label">
+                                    <i class="bi @social.Icon" aria-hidden="true"></i>
+                                </a>
+                            </li>
+                        }
+                    </ul>
+                }
+            </div>
+            <div class="col-6 col-lg-2">
+                <h2 class="footer-heading">Shop</h2>
+                <ul class="footer-links">
+                    <li><a asp-area="" asp-controller="Item" asp-action="List">All laptops</a></li>
+                    <li><a asp-area="" asp-controller="Order" asp-action="Cart">Cart</a></li>
+                    <li><a asp-area="" asp-controller="Order" asp-action="MyOrders">My orders</a></li>
+                </ul>
+            </div>
+            <div class="col-6 col-lg-2">
+                <h2 class="footer-heading">Information</h2>
+                <ul class="footer-links">
+                    <li><a asp-area="" asp-controller="Page" asp-action="Index" asp-route-id="1">About us</a></li>
+                    <li><a asp-area="" asp-controller="Page" asp-action="Index" asp-route-id="3">Terms of use</a></li>
+                    <li><a asp-area="" asp-controller="Page" asp-action="ContactUs">Contact us</a></li>
+                </ul>
+            </div>
+            @if (!string.IsNullOrWhiteSpace(Model.ContactNumber))
+            {
+                <div class="col-lg-3">
+                    <h2 class="footer-heading">Need help?</h2>
+                    <a class="footer-phone" href="tel:@Model.ContactNumber">
+                        <i class="bi bi-telephone" aria-hidden="true"></i> @Model.ContactNumber
+                    </a>
+                </div>
+            }
+        </div>
+        <p class="footer-bottom">&copy; @DateTime.UtcNow.Year @name</p>
+    </div>
+</footer>
