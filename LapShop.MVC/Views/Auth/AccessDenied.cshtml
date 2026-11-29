@@ -1,36 +1,10 @@
-﻿<!-- breadcrumb start -->
-<div class="breadcrumb-section">
-    <div class="container">
-        <div class="row">
-            <div class="col-sm-6">
-                <div class="page-title">
-                    <h2>HTTP 403 page</h2>
-                </div>
-            </div>
-            <div class="col-sm-6">
-                <nav aria-label="breadcrumb" class="theme-breadcrumb">
-                    <ol class="breadcrumb">
-                        <li class="breadcrumb-item"><a href="index.html">Home</a></li>
-                        <li class="breadcrumb-item active" aria-current="page">HTTP 403 page</li>
-                    </ol>
-                </nav>
-            </div>
-        </div>
-    </div>
+﻿@{
+    ViewData["Title"] = "Access denied";
+}
+
+<div class="container empty-state">
+    <i class="bi bi-shield-lock" aria-hidden="true"></i>
+    <h1>You don't have access to this page</h1>
+    <p>Log in with an account that has permission, or go back to the store.</p>
+    <a class="btn btn-primary" asp-controller="Home" asp-action="Index">Back to home</a>
 </div>
-<!-- breadcrumb End -->
-<!-- section start -->
-<section class="p-0">
-    <div class="container">
-        <div class="row">
-            <div class="col-sm-12">
-                <div class="error-section">
-                    <h1>HTTP 403</h1>
-                    <h2>page Access Denied</h2>
-                    <a asp-controller="Home" asp-action="Index"  class="btn btn-solid">back to home</a>
-                </div>
-            </div>
-        </div>
-    </div>
-</section>
-<!-- Section ends -->

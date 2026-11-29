@@ -1,51 +1,28 @@
 ﻿@model TbPage
 
-    <!-- breadcrumb start -->
-    <div class="breadcrumb-section">
-        <div class="container">
-            <div class="row">
-                <div class="col-sm-6">
-                    <div class="page-title">
-                        <h2>about us</h2>
-                    </div>
-                </div>
-                <div class="col-sm-6">
-                    <nav aria-label="breadcrumb" class="theme-breadcrumb">
-                        <ol class="breadcrumb">
-                            <li class="breadcrumb-item"><a href="index.html">Home</a></li>
-                            <li class="breadcrumb-item active" aria-current="page">About us</li>
-                        </ol>
-                    </nav>
-                </div>
-            </div>
+@{
+    ViewData["Title"] = Model?.Title ?? "Page not found";
+}
+
+<div class="container">
+    @if (Model is null)
+    {
+        <div class="empty-state">
+            <i class="bi bi-file-earmark-x" aria-hidden="true"></i>
+            <h1>Page not found</h1>
+            <a class="btn btn-primary" asp-controller="Home" asp-action="Index">Back to home</a>
         </div>
-    </div>
-    <!-- breadcrumb end -->
-
-
-    <!-- about section start -->
-    <section class="about-page section-b-space">
-        <div class="container">
-            <div class="row">
-                <div class="col-lg-12">
-
-                    <div class="banner-section"><img src="~/Uploads/Pages/@Model.ImageName"
-                            class="img-fluid blur-up lazyload" alt=""></div>
-                </div>
-                <div class="col-sm-12">
-                    <h4>@Model.Title</h4>
-                   
-                   <p>
-                     @Html.Raw(@Model.Description)
-                   </p>
-                </div>
-            </div>
-        </div>
-    </section>
-    <!-- about section end -->
-
-
-
-
-
-
+    }
+    else
+    {
+        <partial name="_PageHeader" model="Model.Title" />
+        <article class="surface">
+            @if (!string.IsNullOrWhiteSpace(Model.ImageName))
+            {
+                <img class="page-banner mb-4" src="~/Uploads/Pages/@Model.ImageName" alt="" />
+            }
+            @* HTML from the admin text editor. Safe only while admins are the sole authors. *@
+            <div class="page-content">@Html.Raw(Model.Description)</div>
+        </article>
+    }
+</div>

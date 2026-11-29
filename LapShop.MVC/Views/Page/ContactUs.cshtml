@@ -1,112 +1,49 @@
 ﻿@model TbReview
 
-<!-- breadcrumb start -->
-<div class="breadcrumb-section py-3 bg-light border-bottom">
-    <div class="container">
-        <div class="row align-items-center">
-            <div class="col-sm-6">
-                <h2 class="h4 text-uppercase fw-bold mb-0">Contact</h2>
+@{
+    ViewData["Title"] = "Contact us";
+}
+
+<div class="container">
+    <partial name="_PageHeader" model='"Contact us"' />
+
+    <div class="row g-4">
+        <div class="col-lg-7">
+            <form class="surface" method="post" asp-controller="Page" asp-action="SendReview">
+                <h2 class="h5">Send us a message</h2>
+                <p class="small text-secondary">Your name, subject and message are shown on the <a asp-controller="Review" asp-action="Index">customer messages page</a>, so don't include private details.</p>
+                <input type="hidden" name="Id" value="0" />
+                <div class="row g-3">
+                    <div class="col-md-6">
+                        <label for="Name" class="form-label">Name</label>
+                        <input id="Name" name="Name" class="form-control" maxlength="200" autocomplete="name" required />
+                    </div>
+                    <div class="col-md-6">
+                        <label for="Email" class="form-label">Email</label>
+                        <input id="Email" name="Email" type="email" class="form-control" maxlength="100" autocomplete="email" required />
+                    </div>
+                    <div class="col-12">
+                        <label for="Subject" class="form-label">Subject</label>
+                        <input id="Subject" name="Subject" class="form-control" maxlength="300" required />
+                    </div>
+                    <div class="col-12">
+                        <label for="Message" class="form-label">Message</label>
+                        <textarea id="Message" name="Message" class="form-control" rows="6" maxlength="1000" required></textarea>
+                    </div>
+                </div>
+                <button type="submit" class="btn btn-primary mt-3"><i class="bi bi-send" aria-hidden="true"></i> Send message</button>
+            </form>
+        </div>
+        <div class="col-lg-5">
+            <div class="surface mb-4">
+                <ul class="contact-list mb-0">
+                    <li><i class="bi bi-geo-alt" aria-hidden="true"></i><span>Mit Ghamr - Mansoura</span></li>
+                    <li><i class="bi bi-envelope" aria-hidden="true"></i><a class="text-break" href="mailto:mohammedabdelaleem20@gmail.com">mohammedabdelaleem20@gmail.com</a></li>
+                    <li><i class="bi bi-whatsapp" aria-hidden="true"></i><a href="https://wa.me/201030632293" target="_blank" rel="noopener noreferrer">+201030632293</a></li>
+                </ul>
             </div>
-            <div class="col-sm-6 text-sm-end">
-                <nav aria-label="breadcrumb" class="theme-breadcrumb">
-                    <ol class="breadcrumb justify-content-sm-end mb-0">
-                        <li class="breadcrumb-item"><a href="/">Home</a></li>
-                        <li class="breadcrumb-item active">Contact</li>
-                    </ol>
-                </nav>
-            </div>
+            <iframe class="map-frame" title="Map showing our location" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen
+                    src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2482.709074381139!2d31.295065991343098!3d30.73413140880277!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x14f7ebbb2646180d%3A0x7ac6dcde3fd66998!2z2YXYs9is2K8g2KfZhNi52KzYsdmI2K_Zig!5e0!3m2!1sar!2seg!4v1756554416396!5m2!1sar!2seg"></iframe>
         </div>
     </div>
 </div>
-<!-- breadcrumb End -->
-<a asp-action="Index" asp-controller="Review" class="btn btn-primary mt-3 mb-3 w-50" style="margin-inline:auto" >Show All Reviews</a>
-<!--section start-->
-<section class="contact-page section-b-space py-5">
-    <div class="container">
-        <div class="row g-4">
-            <!-- Map -->
-            <div class="col-lg-7">
-                <div class="rounded shadow overflow-hidden">
-                    <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2482.709074381139!2d31.295065991343098!3d30.73413140880277!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x14f7ebbb2646180d%3A0x7ac6dcde3fd66998!2z2YXYs9is2K8g2KfZhNi52KzYsdmI2K_Zig!5e0!3m2!1sar!2seg!4v1756554416396!5m2!1sar!2seg" width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
-                </div>
-            </div>
-
-            <!-- Contact Info -->
-            <div class="col-lg-5">
-                <div class="contact-right">
-                    <div class="row g-3">
-                        <div class="col-md-12">
-                            <div class="info-box text-center p-4 shadow rounded bg-white">
-                                <div class="icon mb-2">
-                                    <i class="bx bx-map fs-1 text-primary"></i>
-                                </div>
-                                <h6 class="fw-bold mb-1">Our Address</h6>
-                                <p class="mb-0 text-muted">Mit Ghamr - Mansoura</p>
-                            </div>
-                        </div>
-                        <div class="col-md-6">
-                            <div class="info-box text-center p-4 shadow rounded bg-white">
-                                <div class="icon mb-2">
-                                    <a href="mailto:mohammedabdelaleem20@gmail.com" target="_blank">
-                                    <i class="bx bx-envelope fs-1 text-danger"></i>
-                                    </a>
-                                </div>
-                                <h6 class="fw-bold mb-1">Email</h6>
-                                <p class="mb-0 text-muted">mohammedabdelaleem20@gmail.com</p>
-                            </div>
-                        </div>
-                        <div class="col-md-6">
-                            <div class="info-box text-center p-4 shadow rounded bg-white">
-                                <div class="icon mb-2">
-                                    <a href="https://wa.me/201234567890" target="_blank">
-                                        <i class="bx bx-phone-call fs-1 text-success"></i>
-                                    </a>
-                                </div>
-                                <h6 class="fw-bold mb-1">Contact Us</h6>
-                                <p class="mb-0 text-muted">+201030632293</p>
-
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-
-        <!-- Contact Form -->
-        <div class="row mt-5">
-            <div class="col-sm-12">
-                <div class="shadow p-4 rounded bg-white">
-                    <h4 class="mb-4 fw-bold">Send us a message</h4>
-                    <form class="theme-form" method="post" asp-action="SendReview" asp-controller="Page">
-                        <div class="row g-3">
-                            <input hidden asp-for="Id" />
-                            <div class="col-md-6">
-                                <label asp-for="Name" class="form-label">Name</label>
-                                <input type="text" class="form-control rounded" asp-for="Name" required>
-                            </div>
-                            <div class="col-md-6">
-                                <label asp-for="Email" class="form-label">Email</label>
-                                <input type="email" class="form-control rounded" asp-for="Email" required>
-                            </div>
-                            <div class="col-md-6">
-                                <label asp-for="Subject" class="form-label">Subject</label>
-                                <input type="text" class="form-control rounded" asp-for="Subject" required>
-                            </div>
-                            <div class="col-md-12">
-                                <label asp-for="Message" class="form-label">Message</label>
-                                <textarea class="form-control rounded" asp-for="Message" rows="6" required></textarea>
-                            </div>
-                            <div class="col-md-12 text-end">
-                                <button class="btn btn-primary px-4 py-2 rounded-pill" type="submit">
-                                    <i class="bx bx-send"></i> Send Message
-                                </button>
-                            </div>
-                        </div>
-                    </form>
-                </div>
-            </div>
-        </div>
-
-    </div>
-</section>
-<!--Section ends-->
