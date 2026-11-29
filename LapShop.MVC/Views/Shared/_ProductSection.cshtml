@@ -1,0 +1,22 @@
+﻿@model (string Title, string Subtitle, List<ItemResponse> Items)
+
+@if (Model.Items.Count > 0)
+{
+    <section class="section">
+        <div class="container">
+            <div class="section-heading">
+                <div>
+                    <h2>@Model.Title</h2>
+                    <p>@Model.Subtitle</p>
+                </div>
+                <a asp-area="" asp-controller="Item" asp-action="List">View all laptops <i class="bi bi-arrow-right" aria-hidden="true"></i></a>
+            </div>
+            <div class="product-grid">
+                @foreach (var item in Model.Items)
+                {
+                    <partial name="_ItemBox" model="item" />
+                }
+            </div>
+        </div>
+    </section>
+}

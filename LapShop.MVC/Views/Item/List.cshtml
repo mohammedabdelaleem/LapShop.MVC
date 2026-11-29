@@ -1,14 +1,39 @@
 ﻿@model List<ItemResponse>
 
-<section class="pt-0 section-b-space ratio_asos">
-    <div class="container">
-        <div class="row game-product grid-products">
-           @foreach (var item in Model)
+@{
+    var isCategory = string.Equals(ViewContext.RouteData.Values["action"]?.ToString(), "GetItemsByCategory", StringComparison.OrdinalIgnoreCase);
+    var heading = isCategory && Model.Count > 0 ? Model[0].CategoryName : "Laptops";
+    ViewData["Title"] = heading;
+}
+
+<div class="container">
+    <div class="page-header">
+        <nav aria-label="breadcrumb">
+            <ol class="breadcrumb">
+                <li class="breadcrumb-item"><a asp-controller="Home" asp-action="Index">Home</a></li>
+                <li class="breadcrumb-item active" aria-current="page">@heading</li>
+            </ol>
+        </nav>
+        <h1>@heading</h1>
+        <p class="text-secondary mb-0">@Model.Count @(Model.Count == 1 ? "product" : "products")</p>
+    </div>
+
+    @if (Model.Count == 0)
+    {
+        <div class="surface empty-state">
+            <i class="bi bi-search" aria-hidden="true"></i>
+            <h2>No laptops here yet</h2>
+            <p>This category has no products at the moment.</p>
+            <a class="btn btn-primary" asp-controller="Item" asp-action="List">View all laptops</a>
+        </div>
+    }
+    else
+    {
+        <div class="product-grid">
+            @foreach (var item in Model)
             {
-                <div class="product-box col-xl-2 col-lg-3 col-sm-4 col-6">
-                    <partial name="_ItemBox" model="@item" />
-                </div>
+                <partial name="_ItemBox" model="item" />
             }
         </div>
-    </div>
-</section>
+    }
+</div>

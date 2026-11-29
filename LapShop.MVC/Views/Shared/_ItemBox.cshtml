@@ -1,39 +1,33 @@
 ﻿@model ItemResponse
 
-<div class="img-wrapper">
-    <div class="front">
-        <a asp-controller="Item" asp-action="Details" asp-route-id="@Model.Id">
-            <img src="~/Uploads/Items/@Model.ImageName"
-                 class="img-fluid blur-up lazyload bg-img" alt="">
-        </a>
-    </div>
-    <div class="cart-info cart-wrap">
-        <a asp-controller="Order" asp-action="AddToCart"
-           asp-route-itemId="@Model.Id"
-           title="Add to Wishlist" tabindex="0">
-            <i class="ti-heart"
-               aria-hidden="true"></i>
-        </a>
-        <a href="#" data-toggle="modal" data-target="#quick-view" title="Quick View" tabindex="0">
-            <i class="ti-search" aria-hidden="true"></i>
-        </a>
-        <a href="compare.html" title="Compare" tabindex="0">
-            <i class="ti-reload"
-               aria-hidden="true"></i>
-        </a>
-    </div>
-    <a asp-controller="Order" asp-action="AddToCart"
-       asp-route-itemId="@Model.Id" class="add-button">
-        add to
-        cart
+<article class="product-card">
+    <a class="product-media" asp-area="" asp-controller="Item" asp-action="Details" asp-route-id="@Model.Id" tabindex="-1" aria-hidden="true">
+        <img src="~/Uploads/Items/@Model.ImageName" alt="" loading="lazy" />
     </a>
-</div>
-<div class="product-detail">
-    <div class="rating">
-        <i class="fa fa-star"></i> <i class="fa fa-star"></i> <i class="fa fa-star"></i> <i class="fa fa-star"></i> <i class="fa fa-star"></i>
+    <div class="product-body">
+        <span class="product-category">@Model.CategoryName</span>
+        <h3 class="product-name">
+            <a asp-area="" asp-controller="Item" asp-action="Details" asp-route-id="@Model.Id">@Model.ItemName</a>
+        </h3>
+        <ul class="spec-list">
+            @if (!string.IsNullOrWhiteSpace(Model.Processor))
+            {
+                <li><i class="bi bi-cpu" aria-hidden="true"></i><span title="@Model.Processor">@Model.Processor</span></li>
+            }
+            @if (Model.RamSize > 0)
+            {
+                <li><i class="bi bi-memory" aria-hidden="true"></i><span>@Model.RamSize GB RAM</span></li>
+            }
+            @if (!string.IsNullOrWhiteSpace(Model.HardDisk))
+            {
+                <li><i class="bi bi-device-hdd" aria-hidden="true"></i><span title="@Model.HardDisk">@Model.HardDisk</span></li>
+            }
+        </ul>
+        <div class="product-footer">
+            <span class="price">@Model.SalesPrice.ToUsd()</span>
+            <a class="btn btn-primary" asp-area="" asp-controller="Order" asp-action="AddToCart" asp-route-itemId="@Model.Id" rel="nofollow">
+                <i class="bi bi-cart-plus" aria-hidden="true"></i> Add to cart
+            </a>
+        </div>
     </div>
-    <a href="product-page(no-sidebar).html">
-        <h6>@Model.ItemName</h6>
-    </a>
-    <h4>$@Model.SalesPrice</h4>
-</div>
+</article>

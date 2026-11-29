@@ -1,252 +1,105 @@
 ﻿@model VmHomePage
 
 @{
-    ViewData["Title"] = "Home Page";
+    // The controller slices one list into several, so the same laptop can appear in more than one of them.
+    // Show each laptop only once on the page.
+    var shown = new HashSet<int>();
+    List<ItemResponse> Take(IEnumerable<ItemResponse> items, int count)
+    {
+        var result = items.Where(x => !shown.Contains(x.Id)).Take(count).ToList();
+        shown.UnionWith(result.Select(x => x.Id));
+        return result;
+    }
 
+    var latest = Take(Model.NewItems, 8);
+    var recommended = Take(Model.RecommendedItems, 8);
+    var more = Take(Model.FeautureItems.Concat(Model.FreeDelivery), 8);
 }
 
+<h1 class="visually-hidden">LapShop laptop store</h1>
 
-<section class="p-0 layout-7">
-    <div class="slide-1 home-slider">
-        @foreach (var slider in Model.Sliders)
-        {
-            <div>
-                <div class="home text-left">
-                    <img src="~/Uploads/Sliders/@slider.ImageName" alt="" class="bg-img blur-up lazyload">
-                    <div class="container-fluid custom-container">
-                        <div class="row">
-                            <div class="col">
-                                <div class="slider-contain">
-                                    <div>
-                                        <h4>@slider.Description</h4>
-                                        <h1>@slider.Title</h1>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        }
-    </div>
-</section>
-<!-- Home slider end -->
-<!-- collection banner -->
-<section class="banner-padding banner-furniture ratio2_1" id="cat-id">
-    <div class="container-fluid">
-        <div class="row partition4">
-            @foreach (var category in Model.Categories)
-            {
-                <div class="col-lg-3 col-md-6">
-                    <a asp-controller="Item" asp-action="GetItemsByCategory" asp-route-categoryId="@category.Id">
-                        <div class="collection-banner p-right text-right">
-                            <div class="img-part">
-                                <img src="~/Uploads/Categories/@category.ImageName"
-                                     class="img-fluid blur-up lazyload bg-img">
-                            </div>
-                            <div class="contain-banner banner-4">
-                                <div>
-                                    <h4>@category.CategoryName</h4>
-                                </div>
-                            </div>
-                        </div>
-                    </a>
-                </div>
-            }
-        </div>
-    </div>
-</section>
-<!-- collection banner end -->
-<!-- Paragraph-->
-
-
-<div class="title1 section-t-space">
-    <h4>special offer</h4>
-    <h2 class="title-inner1">today's deal</h2>
-</div>
-<div class="container">
-    <div class="row">
-        <div class="col-lg-6 offset-lg-3">
-            <div class="product-para">
-                <p class="text-center">
-                    Lorem Ipsum is simply dummy text of the printing and typesetting industry.
-                    Lorem Ipsum has been the industry's standard dummy text ever since the 1500s,
-                </p>
-            </div>
-        </div>
-    </div>
-</div>
-
-
-
-<!-- Paragraph end -->
-<!-- Product section -->
-<section class="pt-0 section-b-space ratio_asos">
-    <div class="container">
-        
-        
-          @* before pagination :  *@
-        @* <div class="row game-product grid-products"> *@
-
-        @*     @foreach (var item in Model.AllItems) *@
-        @*     { *@
-        @*         <div class="product-box col-xl-2 col-lg-3 col-sm-4 col-6"> *@
-        @*             <partial name="_ItemBox" model="@item" /> *@
-        @*         </div> *@
-        @*     } *@
-        @* </div> *@
-        
-
-        @* Pagination using pagination.js *@
-            <div class="row game-product grid-products">
-
-
-            <div class="row margin-res" id="ItemArea"></div>
-            <div class="product-pagination" id="ItemPagination"></div>
-        </div>
-    </div>
-</section>
-<!-- Product section end -->
-<!-- Parallax banner -->
-<section class="p-0">
-    <div class="full-banner parallax text-center p-right" id="div-middleBanner">
-        <img id="middleBanner" src="~/Frontend/images/parallax/28.jpg" alt="" class="bg-img blur-up lazyload">
+@if (Model.Sliders.Count > 0)
+{
+    <section class="hero" aria-label="Highlights">
         <div class="container">
-            <div class="row">
-                <div class="col">
-                    <div class="banner-contain">
-                        <h2 class="white-text">sale</h2>
-                        <h3 class="white-text">fashion trends</h3>
-                        <h4 class="white-text">special offer</h4>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
-</section>
-<!-- Parallax banner end -->
-<!-- product section start -->
-<section class="tools_product bg-title section-b-space">
-    <div class="container">
-        <div class="row multiple-slider">
-            <div class="col-xl-4 col-lg-4 col-md-12">
-                <div class="theme-card">
-                    <h5 class="title-border">Under $20 | Free delivery</h5>
-                    <div class="offer-slider slide-1">
-                        <div>
-                            @foreach (var item in Model.FreeDelivery)
-                            {
-                                <div class="media">
-                                    <a href="product-page(no-sidebar).html">
-                                        <img class="img-fluid blur-up lazyload"
-                                             src="~/Uploads/Items/@item.ImageName">
-                                    </a>
-                                    <div class="media-body align-self-center">
-                                        <div class="rating">
-                                            <i class="fa fa-star"></i>
-                                            <i class="fa fa-star"></i>
-                                            <i class="fa fa-star"></i>
-                                            <i class="fa fa-star"></i>
-                                            <i class="fa fa-star"></i>
-                                        </div>
-                                        <a href="product-page(no-sidebar).html">
-                                            <h6> @item.ItemName</h6>
-                                        </a>
-                                        <h4>$@item.SalesPrice <del>$@item.PurchasePrice</del></h4>
-                                    </div>
+            <div id="hero-carousel" class="carousel slide" data-bs-ride="carousel" data-bs-interval="7000">
+                <div class="carousel-inner">
+                    @for (var i = 0; i < Model.Sliders.Count; i++)
+                    {
+                        var slider = Model.Sliders[i];
+                        <div class="carousel-item @(i == 0 ? "active" : null)">
+                            <div class="hero-slide">
+                                <div class="hero-copy">
+                                    <h2>@(string.IsNullOrWhiteSpace(slider.Title) ? "Find your next laptop" : slider.Title)</h2>
+                                    @if (!string.IsNullOrWhiteSpace(slider.Description))
+                                    {
+                                        <p>@slider.Description</p>
+                                    }
+                                    <a class="btn btn-primary btn-lg" asp-controller="Item" asp-action="List">Shop laptops</a>
                                 </div>
+                                <div class="hero-media">
+                                    <img src="~/Uploads/Sliders/@slider.ImageName" alt="" loading="@(i == 0 ? "eager" : "lazy")" />
+                                </div>
+                            </div>
+                        </div>
+                    }
+                </div>
+                @if (Model.Sliders.Count > 1)
+                {
+                    <div class="hero-controls">
+                        <button type="button" class="btn btn-icon" data-bs-target="#hero-carousel" data-bs-slide="prev" aria-label="Previous slide">
+                            <i class="bi bi-chevron-left" aria-hidden="true"></i>
+                        </button>
+                        <div class="carousel-indicators">
+                            @for (var i = 0; i < Model.Sliders.Count; i++)
+                            {
+                                <button type="button" data-bs-target="#hero-carousel" data-bs-slide-to="@i" class="@(i == 0 ? "active" : null)" aria-label="Slide @(i + 1)"></button>
                             }
-
                         </div>
-                    
+                        <button type="button" class="btn btn-icon" data-bs-target="#hero-carousel" data-bs-slide="next" aria-label="Next slide">
+                            <i class="bi bi-chevron-right" aria-hidden="true"></i>
+                        </button>
                     </div>
-                </div>
-            </div>
-            <div class="col-xl-8 col-lg-8 col-md-12">
-                <div class="theme-tab">
-                    <div class="bg-title-part">
-                        <h5 class="title-border">RECOMMENDATIONS FOR YOU</h5>
-                        <ul class="tabs tab-title">
-                            <li class="current">
-                                <a href="tab-4">New Products</a>
-                            </li>
-                            <li class="">
-                                <a href="tab-5">Featured Products</a>
-                            </li>
-                        </ul>
-                    </div>
-                    <div class="tab-content-cls ratio_asos">
-                        <div id="tab-4" class="tab-content active default">
-                            <div class="product-4 game-product product-m no-arrow">
-
-                                @foreach (var item in Model.RecommendedItems)
-                                {
-                                    <div class="product-box">
-                                    <partial name="_ItemBox" model="@item" />
-                                    </div>
-        
-                                }
-
-
-                            </div>
-
-                        </div>
-                        <div id="tab-5" class="tab-content">
-                            <div class="product-4 game-product product-m no-arrow">
-                                @foreach (var item in Model.FeautureItems)
-                                {
-                                    <div class="product-box">
-                                    <partial name="_ItemBox" model="@item" />
-                                    </div>
-                                }
-
-               
-                            </div>
-                        </div>
-                    </div>
-                </div>
-                <div class="banner-tools">
-                    <img id="lastBanner" src="~/Frontend/images/offer-banner1.jpg" alt="" class="img-fluid">
-                </div>
+                }
             </div>
         </div>
-    </div>
-</section>
-<!-- product section end -->
-@section styles
-{
-    <link href="~/custome/css/pagination.css" rel="stylesheet" />
-
-    <style>
-        .product-box .img-wrapper .front {
-            width: 100%;
-            height: 220px; /* adjust depending on your design */
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            overflow: hidden;
-        }
-
-    
-
-        .product-box .img-wrapper img {
-            width: 100%;
-            height: 220px; 
-            object-fit: cover;
-            border-radius: 6px;
-        }
-
-        .paginationjs {
-            justify-content: center !important;
-        }
-    </style>
+    </section>
 }
 
-@section scripts
+@if (Model.Categories.Count > 0)
 {
-    <script src="~/custome/js/pagination.js"></script>
-    <script src="~/modules/items.js"></script>
-    <script>
-        ClsItems.GetAll();
-    </script>
+    <section class="section" id="cat-id">
+        <div class="container">
+            <div class="section-heading">
+                <h2>Shop by category</h2>
+            </div>
+            <div class="row g-3">
+                @foreach (var category in Model.Categories)
+                {
+                    <div class="col-6 col-lg-3">
+                        <a class="category-card" asp-controller="Item" asp-action="GetItemsByCategory" asp-route-categoryId="@category.Id">
+                            <img src="~/Uploads/Categories/@category.ImageName" alt="" loading="lazy" />
+                            <span>@category.CategoryName <i class="bi bi-arrow-right" aria-hidden="true"></i></span>
+                        </a>
+                    </div>
+                }
+            </div>
+        </div>
+    </section>
+}
+
+<partial name="_ProductSection" model='("Latest arrivals", "Recently added to the store.", latest)' />
+
+@await Component.InvokeAsync("SiteBanner")
+
+<partial name="_ProductSection" model='("Recommended for you", "A selection from our catalog.", recommended)' />
+<partial name="_ProductSection" model='("More to explore", "Keep browsing.", more)' />
+
+@if (latest.Count + recommended.Count + more.Count == 0)
+{
+    <div class="container empty-state">
+        <i class="bi bi-laptop" aria-hidden="true"></i>
+        <h2>No laptops to show yet</h2>
+        <a class="btn btn-primary" asp-controller="Item" asp-action="List">Browse the catalog</a>
+    </div>
 }
