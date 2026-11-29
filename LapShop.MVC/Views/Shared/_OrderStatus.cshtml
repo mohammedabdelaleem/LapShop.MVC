@@ -1,0 +1,16 @@
+﻿@model string
+
+@{
+    // Compare with the constants the application actually stores.
+    var css = Model switch
+    {
+        SharedData.Status.Approve or SharedData.Status.Shipped => "text-bg-success",
+        SharedData.Status.Cancelled or SharedData.Status.Rejected => "text-bg-danger",
+        SharedData.Status.Proccessing => "text-bg-info",
+        SharedData.Status.Pending => "text-bg-warning",
+        _ => "text-bg-secondary"
+    };
+    var label = Model == SharedData.Status.Proccessing ? "Processing" : Model ?? "Unknown";
+}
+
+<span class="badge @css">@label</span>

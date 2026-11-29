@@ -1,83 +1,72 @@
 ﻿@model OrderVm
-@using LapShop.MVC.ViewModels
 
-@using Microsoft.Extensions.Options
-@inject IOptions<StripeKeys> Stripe
+@{
+    ViewData["Title"] = "Checkout";
+    // The cart is null when PlaceOrder redisplays this view, because the form doesn't post it.
+    var items = Model.Cart?.Items ?? [];
+}
 
-<h2>Checkout</h2>
 <div class="container">
+    <partial name="_PageHeader" model='"Checkout"' />
 
-    <div class="row">
-        <div class="col-md-7">
-            <form asp-action="PlaceOrder" method="post">
-                <div asp-validation-summary="All" class="text-danger"></div> 
-                <div class="form-group">
-                    <label>Full Name</label>
-                    <input asp-for="CustomerName" class="form-control" required/>
-                    <span asp-validation-for="CustomerName" class="text-danger"></span>
+    <div class="row g-4">
+        <div class="col-lg-7">
+            <form class="surface" asp-action="PlaceOrder" method="post">
+                <h2 class="h5 mb-3">Delivery details</h2>
+                <div asp-validation-summary="All"></div>
+                <div class="row g-3">
+                    <div class="col-12">
+                        <label asp-for="CustomerName" class="form-label">Full name</label>
+                        <input asp-for="CustomerName" class="form-control" autocomplete="name" required />
+                        <span asp-validation-for="CustomerName" class="text-danger"></span>
+                    </div>
+                    <div class="col-md-6">
+                        <label asp-for="Phone" class="form-label">Phone</label>
+                        <input asp-for="Phone" type="tel" class="form-control" autocomplete="tel" required />
+                        <span asp-validation-for="Phone" class="text-danger"></span>
+                    </div>
+                    <div class="col-md-6">
+                        <label asp-for="City" class="form-label">City</label>
+                        <input asp-for="City" class="form-control" autocomplete="address-level2" required />
+                        <span asp-validation-for="City" class="text-danger"></span>
+                    </div>
+                    <div class="col-12">
+                        <label asp-for="Address" class="form-label">Address</label>
+                        <input asp-for="Address" class="form-control" autocomplete="street-address" required />
+                        <span asp-validation-for="Address" class="text-danger"></span>
+                    </div>
+                    <div class="col-12">
+                        <label asp-for="Notes" class="form-label">Delivery notes (optional)</label>
+                        <textarea asp-for="Notes" class="form-control" rows="3" data-val="false"></textarea>
+                    </div>
                 </div>
-                <div class="form-group">
-                    <label>Address</label>
-                    <input asp-for="Address" class="form-control" required />
-                    <span asp-validation-for="CustomerName" class="text-danger"></span>
-
-                </div>
-                <div class="form-group">
-                    <label>Phone</label>
-                    <input asp-for="Phone" class="form-control" required />
-                    <span asp-validation-for="CustomerName" class="text-danger"></span>
-
-                </div>
-                <div class="form-group">
-                    <label>City</label>
-                    <input asp-for="City" class="form-control" required />
-                    <span asp-validation-for="CustomerName" class="text-danger"></span>
-
-                </div>
-                <div class="form-group">
-                    <label>Notes</label>
-                    <textarea asp-for="Notes" class="form-control" ></textarea>
-                    <span asp-validation-for="CustomerName" class="text-danger"></span>
-
-                </div>
-
-                <div class="row cart-buttons">
-                    <button type="submit" class="btn btn-success col-4">Confirm Order</button>
-                    <div class="col-6"><a asp-controller="Home" asp-action="Index" class="btn btn-solid">continue shopping</a></div>
-                </div>
+                <button type="submit" class="btn btn-primary btn-lg w-100 mt-4" disabled="@(items.Count == 0)">
+                    <i class="bi bi-lock" aria-hidden="true"></i> Continue to payment
+                </button>
+                <p class="small text-secondary text-center mt-2 mb-0">You will complete payment on Stripe's secure page.</p>
             </form>
         </div>
 
-        <div class="col-md-5">
-            <h4>Your Invoice</h4>
-            <table class="table table-bordered">
-                <thead>
-                    <tr>
-                        <th>Item</th>
-                        <th>Qty</th>
-                        <th>Price</th>
-                        <th>Total</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    @foreach (var item in Model.Cart.Items)
-                    {
-                        <tr>
-                            <td>@item.ItemName</td>
-                            <td>@item.Quantity</td>
-                            <td>@item.Price</td>
-                            <td>@item.Total</td>
-                        </tr>
-                    }
-                </tbody>
-                <tfoot>
-                    <tr>
-                        <td colspan="3" class="text-right"><b>Grand Total</b></td>
-                        <td>@Model.Cart.Total</td>
-                    </tr>
-                </tfoot>
-            </table>
+        <div class="col-lg-5">
+            <aside class="surface summary-card" aria-label="Order summary">
+                <h2 class="h5">Order summary</h2>
+                @foreach (var item in items)
+                {
+                    <div class="summary-row">
+                        <span class="text-break">@item.ItemName <span class="text-secondary">&times; @item.Quantity</span></span>
+                        <span class="text-nowrap">@item.Total.ToUsd()</span>
+                    </div>
+                }
+                <div class="summary-row summary-total">
+                    <span>Total</span>
+                    <span>@((Model.Cart?.Total ?? 0m).ToUsd())</span>
+                </div>
+                <a asp-controller="Order" asp-action="Cart">Edit cart</a>
+            </aside>
         </div>
     </div>
-
 </div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}
