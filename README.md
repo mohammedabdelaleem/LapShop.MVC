@@ -1,4 +1,3 @@
-<<<<<<< HEAD
 # LapShop
 
 LapShop is a laptop e-commerce web application built with **ASP.NET Core MVC (.NET 9)**, **Entity Framework Core** and **SQL Server**. Customers browse a laptop catalog, keep a cart, check out and track their orders. Administrators manage the catalog, product images and orders from a separate admin area.
