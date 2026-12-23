@@ -473,6 +473,10 @@ Details: [product seeding report](docs/testing/LapShop_Product_Seeding_Report.md
 
 Captured with headless Microsoft Edge against the local app while signed out, using the seeded demo data.
 
+**Home page hero:** the slider with five slides loaded from the `TbSlider` table, above the category tiles.
+
+![LapShop home page with the hero slider showing the Unleash Your Potential slide](docs/screenshots/storefront-home-slider.png)
+
 **Home page:** category tiles (the first four home-page categories) and the latest-arrivals section.
 
 ![LapShop storefront home page with category tiles and latest arrivals](docs/screenshots/storefront-home.png)
@@ -484,6 +488,10 @@ Captured with headless Microsoft Edge against the local app while signed out, us
 **Product details:** gallery with thumbnails, description, specification table and related laptops.
 
 ![LapShop product details page with image gallery and specifications](docs/screenshots/product-details-gallery.png)
+
+**Customer messages:** sample feedback from the demo member accounts, loaded from the `TbReviews` table.
+
+![LapShop customer messages page listing feedback from demo members](docs/screenshots/customer-messages.png)
 
 Screenshots that would still help, and do not exist yet: the cart with quantities, the checkout form, **My orders**, the admin product list, and the admin image-gallery page.
 
