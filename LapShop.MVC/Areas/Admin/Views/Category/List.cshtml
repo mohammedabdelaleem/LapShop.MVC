@@ -1,85 +1,83 @@
-﻿  @model List<TbCategory>
+@model List<TbCategory>
+@{
+    ViewData["Title"] = "Categories";
+    ViewData["Subtitle"] = "Categories group products and act as brands in the store.";
+}
 
+@section PageActions {
+    <a class="btn btn-primary" asp-controller="Category" asp-action="Edit"><i class="bi bi-plus-lg" aria-hidden="true"></i> New category</a>
+}
 
-@section styles
-  {
-    <!-- Plugin css for this page -->
-    <link rel="stylesheet" href="~/Admin/vendors/datatables.net-bs4/dataTables.bootstrap4.css">
-    <!-- End plugin css for this page -->
-  }
-
-
-<div class="container-fluid page-body-wrapper">
-    <div class="main-panel">
-        <div class="content-wrapper">
-            <div class="page-header">
-                <h3 class="page-title"> Data table </h3>
-                <nav aria-label="breadcrumb">
-                    <ol class="breadcrumb">
-                        <li class="breadcrumb-item"><a href="#">Tables</a></li>
-                        <li class="breadcrumb-item active" aria-current="page">Data table</li>
-                    </ol>
-                </nav>
-            </div>
-            <div class="card">
-                <div class="card-body">
-                    <h4 class="card-title">Data table</h4>
-                    <div class="row">
-                        <div class="col-12">
-                            <a href="/Admin/Category/Edit" class="btn btn-success btn-fw">@ResGeneral.lblNew</a>
-                            <table id="order-listing" class="table table-hover ">
-                                <thead>
-                                    <tr>
-                                        <th>Image</th>
-                                        <th>Category Name </th>
-                                        <th>Actions</th>
-                                    </tr>
-                                </thead>
-                                <tbody>
-                                    @foreach (var cat in Model)
-                                    {
-                                        <tr style="margin:0px;padding:0px;">
-                                            <td>
-                                                <img src="/Uploads/Categories/@cat.ImageName" />
-                                            </td>
-                                            <td class="col-md-8">@cat.CategoryName</td>
-                                            <td class="col-md-4" style="margin:0px;padding:0px;">
-                                                <a style="height:max-content"
-                                                   asp-controller="Category" asp-action="Edit" asp-route-id="@cat.Id"
-                                                   class="btn btn-info btn-fw">@ResGeneral.lblEdit</a>
-
-
-                                                <a asp-controller="Category" asp-action="Delete" asp-route-id="@cat.Id"
-                                                   class="btn btn-danger btn-fw"
-                                                   onclick="return confirm('Are you sure?');">@ResGeneral.lblDelete</a>
-                                            </td>
-                                        </tr>
-                                    }
-
-                                </tbody>
-                            </table>
-                        </div>
-                    </div>
-                </div>
-            </div>
+<section class="admin-card" aria-label="Category list">
+    <div class="admin-toolbar">
+        <div class="search-field">
+            <i class="bi bi-search" aria-hidden="true"></i>
+            <label class="visually-hidden" for="category-search">Search categories</label>
+            <input id="category-search" type="search" class="form-control" placeholder="Search categories…" data-table-filter="#categories-table" autocomplete="off" />
         </div>
-        <!-- content-wrapper ends -->
+        <span class="toolbar-meta" data-filter-count="#categories-table" data-noun="categories" aria-live="polite">@Model.Count categories</span>
     </div>
-    <!-- main-panel ends -->
-</div>
 
-@section scripts
-  {
-    <!-- plugins:js -->
-    <script src="~/Admin/vendors/js/vendor.bundle.base.js"></script>
-    <!-- endinject -->
-    <!-- Plugin js for this page -->
-    <script src="~/Admin/vendors/datatables.net/jquery.dataTables.js"></script>
-    <script src="~/Admin/vendors/datatables.net-bs4/dataTables.bootstrap4.js"></script>
-    <!-- End plugin js for this page -->
-    <!-- Custom js for this page -->
-    <script src="~/Admin/js/data-table.js"></script>
-    <!-- End custom js for this page -->
-  }
-
-
+    @if (Model.Count == 0)
+    {
+        <div class="empty-state">
+            <i class="bi bi-tags" aria-hidden="true"></i>
+            <h2>No categories yet</h2>
+            <p>Create a category before adding products.</p>
+            <a class="btn btn-primary" asp-action="Edit"><i class="bi bi-plus-lg" aria-hidden="true"></i> New category</a>
+        </div>
+    }
+    else
+    {
+        <div class="table-responsive">
+            <table id="categories-table" class="table admin-table table-hover">
+                <thead>
+                    <tr>
+                        <th scope="col">Category</th>
+                        <th scope="col" class="d-none d-sm-table-cell">Home page</th>
+                        <th scope="col" class="d-none d-md-table-cell">Created</th>
+                        <th scope="col" class="cell-actions"><span class="visually-hidden">Actions</span></th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var cat in Model)
+                    {
+                        <tr>
+                            <td>
+                                <div class="cell-with-thumb">
+                                    <img class="table-thumb" src="~/Uploads/Categories/@cat.ImageName" alt="" loading="lazy" />
+                                    <div class="min-w-0">
+                                        <a class="cell-title text-decoration-none" asp-action="Edit" asp-route-id="@cat.Id">@cat.CategoryName</a>
+                                        <span class="cell-sub">#@cat.Id<span class="d-sm-none"> · @(cat.ShowInHomePage ? "On home page" : "Hidden from home page")</span></span>
+                                    </div>
+                                </div>
+                            </td>
+                            <td class="d-none d-sm-table-cell">
+                                @if (cat.ShowInHomePage)
+                                {
+                                    <span class="status-badge status-success">Shown</span>
+                                }
+                                else
+                                {
+                                    <span class="status-badge status-neutral">Hidden</span>
+                                }
+                            </td>
+                            <td class="d-none d-md-table-cell">@cat.CreatedDate.ToString("dd MMM yyyy")</td>
+                            <td class="cell-actions">
+                                <div class="table-actions">
+                                    <a class="btn btn-icon btn-icon-sm" asp-action="Edit" asp-route-id="@cat.Id" title="Edit" aria-label="Edit @cat.CategoryName"><i class="bi bi-pencil" aria-hidden="true"></i></a>
+                                    <a class="btn btn-icon btn-icon-sm text-danger" asp-controller="Category" asp-action="Delete" asp-route-id="@cat.Id" title="Delete" aria-label="Delete @cat.CategoryName"
+                                       data-confirm="&quot;@cat.CategoryName&quot; will be removed from the admin lists and the home page. Its products are not deleted and stay visible in the store."
+                                       data-confirm-title="Delete this category?">
+                                        <i class="bi bi-trash3" aria-hidden="true"></i>
+                                    </a>
+                                </div>
+                            </td>
+                        </tr>
+                    }
+                    <tr class="filter-empty"><td colspan="4">No category matches your search.</td></tr>
+                </tbody>
+            </table>
+        </div>
+    }
+</section>

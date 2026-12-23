@@ -1,96 +1,76 @@
-﻿@model IEnumerable<TbPage>
+@model IEnumerable<TbPage>
+@{
+    ViewData["Title"] = "Pages";
+    ViewData["Subtitle"] = "Content pages such as About. The store links to page 1 as “About”.";
+    var pages = Model.ToList();
+    string Trim(string value, int length) => string.IsNullOrEmpty(value) ? "" : value.Length > length ? value.Substring(0, length) + "…" : value;
+}
 
-<div class="container mt-4">
-    @* Adds left/right margins *@
-    <div class="d-flex justify-content-between align-items-center mb-3">
-        <h2>Pages</h2>
-        <a asp-action="Edit" class="btn btn-primary">+ Create New Page</a>
+@section PageActions {
+    <a class="btn btn-primary" asp-action="Edit"><i class="bi bi-plus-lg" aria-hidden="true"></i> New page</a>
+}
+
+<section class="admin-card" aria-label="Page list">
+    <div class="admin-toolbar">
+        <div class="search-field">
+            <i class="bi bi-search" aria-hidden="true"></i>
+            <label class="visually-hidden" for="page-search">Search pages</label>
+            <input id="page-search" type="search" class="form-control" placeholder="Search pages…" data-table-filter="#pages-table" autocomplete="off" />
+        </div>
+        <span class="toolbar-meta" data-filter-count="#pages-table" data-noun="pages" aria-live="polite">@pages.Count pages</span>
     </div>
 
-    <table id="table_id" class="table table-striped table-bordered table-hover">
-        <thead class="table-dark">
-            <tr>
-                <th>Title</th>
-                <th>Meta Keyword</th>
-                <th style="width:300px">Meta Description</th>
-                <th>Image</th>
-                <th>Created Date</th>
-                <th>Actions</th>
-            </tr>
-        </thead>
-        <tbody>
-            @foreach (var item in Model)
-            {
-                <tr>
-                    <td>
-                        @(string.IsNullOrEmpty(item.Title)
-                            ? ""
-                            : item.Title.Length > 10
-                            ? item.Title.Substring(0, 10) + "..."
-                            : item.Title)
-                    </td>
-                    <td>
-                        @(string.IsNullOrEmpty(item.MetaKeyword)
-                            ? ""
-                            : item.MetaKeyword.Length > 50
-                            ? item.MetaKeyword.Substring(0, 50) + "..."
-                            : item.MetaKeyword)
-                    </td>
-                    <td>
-                        @(string.IsNullOrEmpty(item.MetaDescription)
-                            ? ""
-                            : item.MetaDescription.Length > 50
-                            ? item.MetaDescription.Substring(0, 50) + "..."
-                            : item.MetaDescription)
-                    </td>
-                    <td>
-                        @if (!string.IsNullOrEmpty(item.ImageName))
-                        {
-                            <img src="/Uploads/Pages/@item.ImageName"
-                                 alt="@item.Title"
-                                 class="img-thumbnail"
-                                 style="max-width: 80px; max-height: 80px;" />
-                        }
-                        else
-                        {
-                            <span class="text-muted">No Image</span>
-                        }
-                    </td>
-                    <td>@item.CreatedDate.ToString("yyyy-MM-dd")</td>
-                    <td>
-                        <div class="btn-group btn-group-sm">
-                            <a asp-action="Edit" asp-route-id="@item.Id" class="btn btn-warning">Edit</a>
-                            <a asp-action="Details" asp-route-id="@item.Id" class="btn btn-info">Details</a>
-                            <a asp-action="Delete" asp-route-id="@item.Id" class="btn btn-danger"
-                               onclick="return confirm('Are you sure you want to delete this page?');">
-                                Delete
-                            </a>
-                        </div>
-                    </td>
-                </tr>
-            }
-        </tbody>
-    </table>
-</div>
-
-
-
-
-@section styles {
-    <link rel="stylesheet" href="https://cdn.datatables.net/2.3.3/css/dataTables.dataTables.css" />
-}
-
-@section scripts {
-
-    <script src="https://cdn.datatables.net/2.3.3/js/dataTables.js"></script>
-
-    <script>
-        $(document).ready(function () {
-            $('#table_id').DataTable();
-        });
-    </script>
-
-}
-
-
-
+    @if (pages.Count == 0)
+    {
+        <div class="empty-state">
+            <i class="bi bi-file-earmark-text" aria-hidden="true"></i>
+            <h2>No pages yet</h2>
+            <p>Create an About page and other content for the store.</p>
+            <a class="btn btn-primary" asp-action="Edit"><i class="bi bi-plus-lg" aria-hidden="true"></i> New page</a>
+        </div>
+    }
+    else
+    {
+        <div class="table-responsive">
+            <table id="pages-table" class="table admin-table table-hover">
+                <thead>
+                    <tr>
+                        <th scope="col">Page</th>
+                        <th scope="col" class="d-none d-lg-table-cell">Meta description</th>
+                        <th scope="col" class="d-none d-md-table-cell">Created</th>
+                        <th scope="col" class="cell-actions"><span class="visually-hidden">Actions</span></th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var item in pages)
+                    {
+                        <tr>
+                            <td>
+                                <div class="cell-with-thumb">
+                                    <img class="table-thumb is-wide" src="~/Uploads/Pages/@(string.IsNullOrEmpty(item.ImageName) ? "x.png" : item.ImageName)" alt="" loading="lazy" />
+                                    <div class="min-w-0">
+                                        <a class="cell-title text-decoration-none" asp-action="Details" asp-route-id="@item.Id">@Trim(item.Title, 60)</a>
+                                        <span class="cell-sub">#@item.Id · @Trim(item.MetaKeyword, 50)</span>
+                                    </div>
+                                </div>
+                            </td>
+                            <td class="d-none d-lg-table-cell text-body-secondary small">@Trim(item.MetaDescription, 80)</td>
+                            <td class="d-none d-md-table-cell">@item.CreatedDate.ToString("dd MMM yyyy")</td>
+                            <td class="cell-actions">
+                                <div class="table-actions">
+                                    <a class="btn btn-icon btn-icon-sm" asp-action="Details" asp-route-id="@item.Id" title="Details" aria-label="Details of @item.Title"><i class="bi bi-eye" aria-hidden="true"></i></a>
+                                    <a class="btn btn-icon btn-icon-sm" asp-action="Edit" asp-route-id="@item.Id" title="Edit" aria-label="Edit @item.Title"><i class="bi bi-pencil" aria-hidden="true"></i></a>
+                                    <a class="btn btn-icon btn-icon-sm text-danger" asp-action="Delete" asp-route-id="@item.Id" title="Delete" aria-label="Delete @item.Title"
+                                       data-confirm="&quot;@Trim(item.Title, 60)&quot; will be removed from the store." data-confirm-title="Delete this page?">
+                                        <i class="bi bi-trash3" aria-hidden="true"></i>
+                                    </a>
+                                </div>
+                            </td>
+                        </tr>
+                    }
+                    <tr class="filter-empty"><td colspan="4">No page matches your search.</td></tr>
+                </tbody>
+            </table>
+        </div>
+    }
+</section>

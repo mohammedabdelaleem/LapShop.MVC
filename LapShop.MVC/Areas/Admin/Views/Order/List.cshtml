@@ -1,89 +1,62 @@
-﻿  @model List<VwSalesInvoice>
+@model List<VwSalesInvoice>
+@{
+    ViewData["Title"] = "Orders";
+    ViewData["Subtitle"] = "Every order placed in the store, newest first.";
+}
 
-
-@section styles
-{
-        <!-- Plugin css for this page -->
-        <link rel="stylesheet" href="~/Admin/vendors/datatables.net-bs4/dataTables.bootstrap4.css">
-        <!-- End plugin css for this page -->
-  }
-
-
-<div class="container-fluid page-body-wrapper">
-    <div class="main-panel">
-        <div class="content-wrapper">
-            <div class="page-header">
-                <h3 class="page-title"> Data table </h3>
-                <nav aria-label="breadcrumb">
-                    <ol class="breadcrumb">
-                        <li class="breadcrumb-item"><a href="#">Tables</a></li>
-                        <li class="breadcrumb-item active" aria-current="page">Data table</li>
-                    </ol>
-                </nav>
-            </div>
-            <div class="card">
-                <div class="card-body">
-                    <h4 class="card-title">Data table</h4>
-                    <div class="row">
-                        <div class="col-12">
-                            <table id="order-listing" class="table table-hover ">
-                                <thead>
-                                    <tr>
-                                        <th>Id</th>
-                                        <th>Name </th>
-                                        <th>Phone </th>
-                                        <th>Email </th>
-                                        <th>Order Status </th>
-                                        <th>Total </th>
-                                        <th>Actions</th>
-                                    </tr>
-                                </thead>
-                                <tbody>
-                                    @foreach (var item in Model)
-                                    {
-                                        <tr>
-                                            <td>@item.InvoiceId</td>
-                                            <td>@item.Name </td>
-                                            <td>@item.Phone</td>
-                                            <td>@item.Email</td>
-                                            <td>@item.OrderStatus</td>
-                                            <td>@item.Total.ToString("C")</td> <!-- formatted currency -->
-                                            <td>
-                                                <a asp-controller="Order"
-                                                   asp-action="Details"
-                                                   asp-area="admin"
-                                                   asp-route-id="@item.InvoiceId"
-                                                   class="btn p-2 btn-sm btn-warning">
-                                                    @ResGeneral.lblDetails
-                                                </a>
-                                            </td>
-                                        </tr>
-                                    }
-
-                                </tbody>
-                            </table>
-                        </div>
-                    </div>
-                </div>
-            </div>
+<section class="admin-card" aria-label="Order list">
+    <div class="admin-toolbar">
+        <div class="search-field">
+            <i class="bi bi-search" aria-hidden="true"></i>
+            <label class="visually-hidden" for="order-search">Search orders</label>
+            <input id="order-search" type="search" class="form-control" placeholder="Search order, customer, status…" data-table-filter="#orders-table" autocomplete="off" />
         </div>
-        <!-- content-wrapper ends -->
+        <span class="toolbar-meta" data-filter-count="#orders-table" data-noun="orders" aria-live="polite">@Model.Count orders</span>
     </div>
-    <!-- main-panel ends -->
-</div>
 
-@section scripts
-{
-        <!-- plugins:js -->
-        <script src="~/Admin/vendors/js/vendor.bundle.base.js"></script>
-        <!-- endinject -->
-        <!-- Plugin js for this page -->
-        <script src="~/Admin/vendors/datatables.net/jquery.dataTables.js"></script>
-        <script src="~/Admin/vendors/datatables.net-bs4/dataTables.bootstrap4.js"></script>
-        <!-- End plugin js for this page -->
-        <!-- Custom js for this page -->
-        <script src="~/Admin/js/data-table.js"></script>
-        <!-- End custom js for this page -->
-  }
-
-
+    @if (Model.Count == 0)
+    {
+        <div class="empty-state">
+            <i class="bi bi-receipt" aria-hidden="true"></i>
+            <h2>No orders yet</h2>
+            <p>Orders appear here as soon as customers check out.</p>
+        </div>
+    }
+    else
+    {
+        <div class="table-responsive">
+            <table id="orders-table" class="table admin-table table-hover">
+                <thead>
+                    <tr>
+                        <th scope="col">Order</th>
+                        <th scope="col">Customer</th>
+                        <th scope="col" class="d-none d-lg-table-cell">Phone</th>
+                        <th scope="col" class="d-none d-md-table-cell">Date</th>
+                        <th scope="col">Status</th>
+                        <th scope="col" class="d-none d-xl-table-cell">Payment</th>
+                        <th scope="col" class="cell-num d-none d-sm-table-cell">Total</th>
+                        <th scope="col" class="cell-actions d-none d-sm-table-cell"><span class="visually-hidden">Actions</span></th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var item in Model)
+                    {
+                        <tr>
+                            <td><a class="cell-title text-decoration-none" asp-controller="Order" asp-action="Details" asp-area="Admin" asp-route-id="@item.InvoiceId">#@item.InvoiceId</a></td>
+                            <td><span class="cell-title">@item.Name</span>@if (item.Email != item.Name) {<span class="cell-sub">@item.Email</span>}</td>
+                            <td class="d-none d-lg-table-cell">@item.Phone</td>
+                            <td class="d-none d-md-table-cell">@item.InvoiceDate.ToString("dd MMM yyyy")</td>
+                            <td><partial name="_StatusBadge" model="item.OrderStatus" /><span class="cell-sub d-sm-none mt-1">@item.Total.ToString("C")</span></td>
+                            <td class="d-none d-xl-table-cell"><partial name="_StatusBadge" model="item.PaymentStatus" /></td>
+                            <td class="cell-num cell-title d-none d-sm-table-cell">@item.Total.ToString("C")</td>
+                            <td class="cell-actions d-none d-sm-table-cell">
+                                <a class="btn btn-sm btn-secondary-soft" asp-controller="Order" asp-action="Details" asp-area="Admin" asp-route-id="@item.InvoiceId" aria-label="Details for order @item.InvoiceId">@ResGeneral.lblDetails</a>
+                            </td>
+                        </tr>
+                    }
+                    <tr class="filter-empty"><td colspan="8">No order matches your search.</td></tr>
+                </tbody>
+            </table>
+        </div>
+    }
+</section>

@@ -1,220 +1,159 @@
-﻿@model TbSalesInvoice
-@using LapShop.MVC.Abstractions.Consts;
-
-<form method="post">
-	<div class="container">
-		<div asp-validation-summary="All" class="text-danger mb-3"></div>
-		<div>
-			<input hidden asp-for="Id" />
-			<input hidden asp-for="UserId" />
-			<input hidden asp-for="CurrentState" />
-			<input hidden asp-for="CreatedBy" />
-			<input hidden asp-for="CreatedDate" />
-			<input hidden asp-for="InvoiceDate" />
-			<input hidden asp-for="DelivryDate" />
-			<input hidden asp-for="PaymentDate" />
-
-			<input hidden asp-for="Total" />
-			<input hidden asp-for="Notes" />
-
-			<input hidden asp-for="OrderStatus" />
-			<input hidden asp-for="PaymentStatus" />
-			<input hidden asp-for="PaymentIntentId" />
-			<input hidden asp-for="SessionId" />
-
-
-
-
-			<div class="container rounded p-2">
-				<div class="row">
-					<div class="col-12 col-lg-6 pb-4">
-						<div class="row">
-							<h4 class="d-flex justify-content-between align-items-center mb-3">
-								<span>PickUp Details</span>
-							</h4>
-						</div>
-						<div class="row my-1">
-							<div class="col-3">Name</div>
-							<div class="col-9">
-
-								<input asp-for="UserName" type="text" class="form-control" />
-								<span asp-validation-for="UserName" class="text-danger"></span>
-
-							</div>
-						</div>
-						<div class="row my-1">
-							<div class="col-3">Phone</div>
-							<div class="col-9">
-								<input asp-for="Phone" type="text" class="form-control" />
-								<span asp-validation-for="Phone" class="text-danger"></span>
-							</div>
-						</div>
-						<div class="row my-1">
-							<div class="col-3">Address</div>
-							<div class="col-9">
-
-								<input asp-for="Address" type="text" class="form-control" />
-								<span asp-validation-for="Address" class="text-danger"></span>
-							</div>
-						</div>
-						<div class="row my-1">
-							<div class="col-3">City</div>
-							<div class="col-9">
-								<input type="text" asp-for="City" class="form-control" />
-								<span asp-validation-for="City" class="text-danger"></span>
-							</div>
-						</div>
-
-						<div class="row my-1">
-							<div class="col-3">Email</div>
-							<div class="col-9">
-								<input asp-for="@Model.User.Email" readonly type="text" class="form-control" />
-							</div>
-						</div>
-						<div class="row my-1">
-							<div class="col-3">Order Date</div>
-							<div class="col-9">
-
-								<input value="@Model.InvoiceDate.ToShortDateString()" readonly type="text" class="form-control" />
-
-							</div>
-						</div>
-						<div class="row my-1">
-							<div class="col-3">Carrier</div>
-							<div class="col-9">
-
-								<input asp-for="DelivryManId" id="carrier" type="text" class="form-control" />
-
-							</div>
-						</div>
-						<div class="row my-1">
-							<div class="col-3">Tracking Number</div>
-							<div class="col-9">
-
-								<input asp-for="TrackingNumber" id="tracking" type="text" class="form-control" />
-							</div>
-						</div>
-						<div class="row my-1">
-							<div class="col-3">Shipping Date</div>
-							<div class="col-9">
-								<input value="@Model.DelivryDate.ToShortDateString()" type="text" class="form-control" />
-							</div>
-						</div>
-						<div class="row my-1">
-							<div class="col-3">Session ID</div>
-							<div class="col-9">
-								<input type="text" asp-for="SessionId" readonly class="form-control" />
-							</div>
-						</div>
-						<div class="row my-1">
-							<div class="col-3">Payment Intent ID</div>
-							<div class="col-9">
-								<input type="text" asp-for="PaymentIntentId" readonly class="form-control" />
-							</div>
-						</div>
-
-						<div class="row my-1">
-
-							<div class="col-3">Payment Date</div>
-							<div class="col-9">
-								<input value="@Model.PaymentDate.ToShortDateString()" type="text" class="form-control" />
-							</div>
-
-						</div>
-						<div class="row my-1">
-							<div class="col-3">Payment Status</div>
-							<div class="col-9">
-								<input type="text" asp-for="PaymentStatus" class="form-control" />
-							</div>
-						</div>
-						<input type="submit" asp-action="UpdatePickupDetails" class="btn btn-primary form-control my-1" value="Update Pickup Details" />
-
-
-
-					</div>
-					<div class="col-12 col-lg-5 offset-lg-1">
-						<h4 class="d-flex justify-content-between align-items-center mb-3">
-							<span>Order Summary</span>
-						</h4>
-						<label class="btn btn-outline-primary form-control my-2">Order Status - @Model.OrderStatus</label>
-
-						<ul class="list-group mb-3">
-							@foreach (var item in Model.TbSalesInvoiceItems)
-							{
-								<li class="list-group-item d-flex justify-content-between p-2">
-									<div class="row container">
-										<div class="col-8">
-
-											<h6 class="my-0 text-primary">@item.Item.ItemName</h6>
-											<small class="text-muted">Price : @item.Item.SalesPrice</small><br />
-											<small class="text-muted">Quantity : @item.Qty</small>
-										</div>
-										<div class="col-4 text-end">
-											<p class="text-success">@((item.Qty * item.InvoicePrice).ToString("c"))</p>
-										</div>
-									</div>
-								</li>
-							}
-
-
-							<li class="list-group-item bg-dark">
-								<div class="row container">
-									<div class="col-6">
-										<h5 class="text-white">TOTAL </h5>
-									</div>
-									<div class="col-6 text-end">
-										<h5 class="text-white">@(Model.Total?.ToString("c"))</h5>
-									</div>
-								</div>
-							</li>
-						</ul>
-						@if (Model.OrderStatus == SharedData.Status.Approve)
-						{
-							<input type="submit" asp-action="StartProcessing" class="btn btn-primary" value="Start Proccess" />
-						}
-						@if (Model.OrderStatus == SharedData.Status.Proccessing)
-						{
-							<input type="submit" asp-action="StartShipping" onclick="return CheckData()" class="btn btn-success" value="Start Shipping" />
-						}
-						@if (Model.OrderStatus != SharedData.Status.Cancelled || Model.OrderStatus != SharedData.Status.Refund)
-						{
-							<input type="submit" class="btn btn-danger" asp-action="CancelOrder" value="Cancel Order" />
-						}
-					</div>
-				</div>
-			</div>
-		</div>
-	</div>
-</form>
-
-
-@section Scripts {
-
-	<script>
-
-		function CheckData() {
-			if(document.getElementById("carrier").value == ''){
-				Swal.fire({
-					title: 'There is an error',
-					text: "Please Enter Carrier",
-					icon: 'error',
-					confirmButtonColor: '#3085d6',
-					cancelButtonColor: '#d33',
-				});
-				return false;
-			}
-			if(document.getElementById("tracking").value == ''){
-			Swal.fire({
-				title: 'There is an error',
-				text: "Please Enter Tracking Number",
-				icon: 'error',
-				confirmButtonColor: '#3085d6',
-				cancelButtonColor: '#d33',
-			});
-			return false;
-		}
-		return true;
-		}
-	</script>
-
+@model TbSalesInvoice
+@{
+    ViewData["Title"] = $"Order #{Model.Id}";
+    ViewData["Subtitle"] = $"Placed {Model.InvoiceDate:dd MMM yyyy, HH:mm} by {Model.User?.Email}";
+    ViewData["ParentTitle"] = "Orders";
+    ViewData["ParentUrl"] = Url.Action("List", "Order", new { area = "Admin" });
+    string DateOrDash(DateTime value) => value == default ? "—" : value.ToString("dd MMM yyyy");
 }
+
+@section PageActions {
+    <partial name="_StatusBadge" model="Model.OrderStatus" />
+}
+
+@* The submit buttons post this whole form to different actions (formaction). The hidden fields must stay
+   first and unchanged: UpdatePickupDetails maps the posted invoice onto the stored one. *@
+<form method="post">
+    <input hidden asp-for="Id" />
+    <input hidden asp-for="UserId" />
+    <input hidden asp-for="CurrentState" />
+    <input hidden asp-for="CreatedBy" />
+    <input hidden asp-for="CreatedDate" />
+    <input hidden asp-for="InvoiceDate" />
+    <input hidden asp-for="DelivryDate" />
+    <input hidden asp-for="PaymentDate" />
+    <input hidden asp-for="Total" />
+    <input hidden asp-for="Notes" />
+    <input hidden asp-for="OrderStatus" />
+    <input hidden asp-for="PaymentStatus" />
+    <input hidden asp-for="PaymentIntentId" />
+    <input hidden asp-for="SessionId" />
+
+    <div asp-validation-summary="All"></div>
+
+    <div class="row g-4">
+        <div class="col-lg-7">
+            <section class="admin-card" aria-labelledby="pickup-title">
+                <div class="admin-card-header">
+                    <div>
+                        <h2 id="pickup-title">Delivery details</h2>
+                        <p>Entered by the customer at checkout. You can correct them here.</p>
+                    </div>
+                </div>
+                <div class="admin-card-body">
+                    <div class="row g-3">
+                        <div class="col-md-6">
+                            <label asp-for="UserName" class="form-label">Name</label>
+                            <input asp-for="UserName" class="form-control" />
+                            <span asp-validation-for="UserName" class="text-danger"></span>
+                        </div>
+                        <div class="col-md-6">
+                            <label asp-for="Phone" class="form-label">Phone</label>
+                            <input asp-for="Phone" class="form-control" />
+                            <span asp-validation-for="Phone" class="text-danger"></span>
+                        </div>
+                        <div class="col-md-8">
+                            <label asp-for="Address" class="form-label">Address</label>
+                            <input asp-for="Address" class="form-control" />
+                            <span asp-validation-for="Address" class="text-danger"></span>
+                        </div>
+                        <div class="col-md-4">
+                            <label asp-for="City" class="form-label">City</label>
+                            <input asp-for="City" class="form-control" />
+                            <span asp-validation-for="City" class="text-danger"></span>
+                        </div>
+                        <div class="col-md-6">
+                            <label asp-for="User.Email" class="form-label">Customer email</label>
+                            <input asp-for="User.Email" readonly class="form-control" />
+                        </div>
+                        <div class="col-md-6">
+                            <span class="form-label d-block">Notes</span>
+                            <div class="read-only-value">@(string.IsNullOrWhiteSpace(Model.Notes) ? "No notes" : Model.Notes)</div>
+                        </div>
+                    </div>
+
+                    <h3 class="form-section-title mt-4">Shipping</h3>
+                    <div class="row g-3">
+                        <div class="col-md-6">
+                            <label for="carrier" class="form-label">Carrier</label>
+                            <input asp-for="DelivryManId" id="carrier" class="form-control" />
+                            <div class="invalid-feedback">Enter the carrier before shipping.</div>
+                        </div>
+                        <div class="col-md-6">
+                            <label for="tracking" class="form-label">Tracking number</label>
+                            <input asp-for="TrackingNumber" id="tracking" class="form-control" />
+                            <div class="invalid-feedback">Enter the tracking number before shipping.</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="admin-card-footer form-actions">
+                    <button type="submit" asp-action="UpdatePickupDetails" class="btn btn-primary"><i class="bi bi-check2" aria-hidden="true"></i> Update delivery details</button>
+                </div>
+            </section>
+
+            <section class="admin-card" aria-labelledby="payment-title">
+                <div class="admin-card-header"><h2 id="payment-title">Payment</h2></div>
+                <div class="admin-card-body">
+                    <dl class="detail-list">
+                        <dt>Payment status</dt>
+                        <dd><partial name="_StatusBadge" model="Model.PaymentStatus" /></dd>
+                        <dt>Payment date</dt>
+                        <dd>@DateOrDash(Model.PaymentDate)</dd>
+                        <dt>Expected delivery</dt>
+                        <dd>@DateOrDash(Model.DelivryDate)</dd>
+                        <dt>Stripe session</dt>
+                        <dd><code>@(Model.SessionId ?? "—")</code></dd>
+                        <dt>Payment intent</dt>
+                        <dd><code>@(Model.PaymentIntentId ?? "—")</code></dd>
+                    </dl>
+                </div>
+            </section>
+        </div>
+
+        <div class="col-lg-5">
+            <section class="admin-card sticky-aside" aria-labelledby="summary-title">
+                <div class="admin-card-header">
+                    <h2 id="summary-title">Order summary</h2>
+                    <partial name="_StatusBadge" model="Model.OrderStatus" />
+                </div>
+                <div class="admin-card-body">
+                    <ul class="order-lines">
+                        @foreach (var item in Model.TbSalesInvoiceItems)
+                        {
+                            <li>
+                                <div class="cell-with-thumb min-w-0">
+                                    <img class="table-thumb" src="~/Uploads/Items/@item.Item.ImageName" alt="" loading="lazy" />
+                                    <div class="min-w-0">
+                                        <span class="cell-title d-block">@item.Item.ItemName</span>
+                                        <span class="small text-body-secondary">@item.Qty × @item.InvoicePrice.ToString("C")</span>
+                                    </div>
+                                </div>
+                                <span class="fw-semibold text-nowrap">@((item.Qty * item.InvoicePrice).ToString("C"))</span>
+                            </li>
+                        }
+                    </ul>
+                    <div class="order-total"><span>Total</span><span>@(Model.Total?.ToString("C"))</span></div>
+                </div>
+                <div class="admin-card-footer form-actions">
+                    @if (Model.OrderStatus == SharedData.Status.Approve)
+                    {
+                        <button type="submit" asp-action="StartProcessing" class="btn btn-primary"><i class="bi bi-gear" aria-hidden="true"></i> Start processing</button>
+                    }
+                    @if (Model.OrderStatus == SharedData.Status.Proccessing)
+                    {
+                        <button type="submit" asp-action="StartShipping" class="btn btn-success" data-require-fields="#carrier,#tracking"><i class="bi bi-truck" aria-hidden="true"></i> Start shipping</button>
+                    }
+                    @* Same condition as before the redesign (it is always true), so Cancel stays available on every order. *@
+                    @if (Model.OrderStatus != SharedData.Status.Cancelled || Model.OrderStatus != SharedData.Status.Refund)
+                    {
+                        <button type="submit" asp-action="CancelOrder" class="btn btn-outline-danger"
+                                data-confirm="The order will be marked as cancelled. If it was paid through Stripe, a refund is requested."
+                                data-confirm-title="Cancel this order?" data-confirm-button="Cancel order">
+                            <i class="bi bi-x-circle" aria-hidden="true"></i> Cancel order
+                        </button>
+                    }
+                </div>
+            </section>
+        </div>
+    </div>
+</form>

@@ -1,171 +1,121 @@
-﻿@model List<ItemResponse>
-
-@section Styles {
-	<!-- Plugin css for this page -->
-	<link rel="stylesheet" href="~/Admin/vendors/datatables.net-bs4/dataTables.bootstrap4.css" />
+@model List<ItemResponse>
+@{
+    ViewData["Title"] = "Products";
+    ViewData["Subtitle"] = "Manage the laptops sold in the store.";
+    var categories = (IEnumerable<CategoryResponse>)ViewBag.Categories ?? [];
+    var itemTypes = (IEnumerable<ItemTypeResponse>)ViewBag.ItemTypes ?? [];
+    var selectedCategory = ViewBag.SelectedCategoryId as int?;
+    var selectedType = ViewBag.SelectedItemTypeId as int?;
+    var isFiltered = (selectedCategory ?? 0) != 0 || (selectedType ?? 0) != 0;
 }
 
-<div class="container-fluid page-body-wrapper">
-	<div class="main-panel">
-		<div class="content-wrapper">
-			<div class="page-header">
-				<h3 class="page-title">Data Table</h3>
-				<nav aria-label="breadcrumb">
-					<ol class="breadcrumb">
-						<li class="breadcrumb-item"><a href="#">Tables</a></li>
-						<li class="breadcrumb-item active" aria-current="page">Data Table</li>
-					</ol>
-				</nav>
-			</div>
-
-			<div class="card">
-				<div class="card-body">
-					<h4 class="card-title">Items</h4>
-
-					<!-- Filters -->
-					<div class="row mb-4">
-						<div class="form-group col-md-6 mb-3">
-							<label for="categorySelect" class="form-label">Filter by Category:</label>
-							<select id="categorySelect" class="form-control"
-									asp-items="@(new SelectList(ViewBag.Categories, "Id", "CategoryName", ViewBag.SelectedCategoryId ?? "0"))"
-									onchange="Search()">
-								<option selected value="0">-- All --</option>
-							</select>
-						</div>
-
-						<div class="form-group col-md-6 mb-3">
-							<label for="typeSelect" class="form-label">Filter by Item Type:</label>
-							<select id="typeSelect" class="form-control"
-									asp-items="@(new SelectList(ViewBag.ItemTypes, "Id", "ItemTypeName", ViewBag.SelectedItemTypeId ?? "0"))"
-									onchange="Search()">
-								<option selected value="0">-- All --</option>
-							</select>
-						</div>
-					</div>
-
-					<!-- New Item Button -->
-					<div class="mb-3">
-						<a asp-controller="Item" asp-action="Edit" asp-area="@DefaultRoles.Admin"
-						   class="btn btn-success">@ResGeneral.lblNew</a>
-					</div>
-
-					<!-- Data Table -->
-					<table id="order-listing" class="table table-striped table-hover">
-						<thead class="thead-dark">
-							<tr>
-								<th>@ResAdmin.lblImage</th>
-								<th>@ResAdmin.lblItemName</th>
-								<th>@ResAdmin.lblCategoryName</th>
-								<th>@ResAdmin.lblItemType</th>
-								<th>@ResAdmin.lblPrice</th>
-								<th>@ResGeneral.lblActions</th>
-							</tr>
-						</thead>
-						<tbody>
-							@foreach (var item in Model)
-							{
-								<tr data-id="@item.Id">
-									<td>
-										<img src="/Uploads/Items/@item.ImageName" />
-									</td>
-									<td>@item.ItemName</td>
-									<td>@item.CategoryName</td>
-									<td>@item.ItemTypeName</td>
-									<td>@item.SalesPrice</td>
-									<td>
-
-										<a asp-controller="ItemImages" asp-action="List" asp-route-ItemId="@item.Id"
-										   class="btn btn-warning btn-sm">@ResAdmin.lblImages</a>
-
-										<a asp-controller="Item" asp-action="Details" asp-route-id="@item.Id" asp-area=""
-										   class="btn btn-primary btn-sm">@ResGeneral.lblDetails</a>
-
-										<a asp-controller="Item" asp-action="Edit" asp-route-id="@item.Id"
-										   class="btn btn-info btn-sm">@ResGeneral.lblEdit</a>
-
-
-										<a onclick="deleteItem(@item.Id)"
-										   class="btn btn-danger btn-sm">
-											@ResGeneral.lblDelete
-										</a>
-
-
-									</td>
-								</tr>
-							}
-						</tbody>
-					</table>
-				</div>
-			</div>
-		</div>
-	</div>
-</div>
+@section PageActions {
+    <a class="btn btn-primary" asp-controller="Item" asp-action="Edit"><i class="bi bi-plus-lg" aria-hidden="true"></i> New product</a>
+}
 
 @Html.AntiForgeryToken()
 
+<section class="admin-card" aria-label="Product list">
+    <form class="admin-toolbar" method="get" asp-controller="Item" asp-action="Search" role="search">
+        <div class="search-field">
+            <i class="bi bi-search" aria-hidden="true"></i>
+            <label class="visually-hidden" for="product-search">Search products on this page</label>
+            <input id="product-search" type="search" class="form-control" placeholder="Search name, category, type…" data-table-filter="#products-table" autocomplete="off" />
+        </div>
 
-@section Scripts {
-	<!-- plugins:js -->
-	<script src="~/Admin/vendors/js/vendor.bundle.base.js"></script>
-	<!-- Plugin js for this page -->
-	<script src="~/Admin/vendors/datatables.net/jquery.dataTables.js"></script>
-	<script src="~/Admin/vendors/datatables.net-bs4/dataTables.bootstrap4.js"></script>
-	<!-- Custom js for this page -->
-	<script src="~/Admin/js/data-table.js"></script>
+        <label class="visually-hidden" for="categoryId">Category</label>
+        <select id="categoryId" name="categoryId" class="form-select toolbar-select" data-auto-submit>
+            <option value="0">All categories</option>
+            @foreach (var c in categories)
+            {
+                <option value="@c.Id" selected="@(selectedCategory == c.Id)">@c.CategoryName</option>
+            }
+        </select>
 
-	<script>
-		function Search() {
-			const categoryId = document.getElementById("categorySelect").value;
-			const itemTypeId = document.getElementById("typeSelect").value;
+        <label class="visually-hidden" for="itemTypeId">Item type</label>
+        <select id="itemTypeId" name="itemTypeId" class="form-select toolbar-select" data-auto-submit>
+            <option value="0">All types</option>
+            @foreach (var t in itemTypes)
+            {
+                <option value="@t.Id" selected="@(selectedType == t.Id)">@t.ItemTypeName</option>
+            }
+        </select>
 
-			const query = [];
-			if (categoryId) query.push(`categoryId=${categoryId}`);
-			if (itemTypeId) query.push(`itemTypeId=${itemTypeId}`);
+        <noscript><button type="submit" class="btn btn-secondary-soft">Apply</button></noscript>
+        @if (isFiltered)
+        {
+            <a class="btn btn-link px-1" asp-action="List">Clear filters</a>
+        }
+        <span class="toolbar-meta" data-filter-count="#products-table" data-noun="products" aria-live="polite">@Model.Count products</span>
+    </form>
 
-			const queryString = query.length ? "?" + query.join("&") : "";
-			window.location.href = `/admin/Item/Search${queryString}`;
-		}
-	</script>
+    @if (isFiltered)
+    {
+        <div class="px-3 pt-3 small text-body-secondary"><i class="bi bi-info-circle" aria-hidden="true"></i> Filtered results show at most 10 products, newest first.</div>
+    }
 
-	<script>
-		  function deleteItem(itemId) {
-			 Swal.fire({
-		title: "Are you sure?",
-		text: "You won't be able to revert this!",
-		icon: "warning",
-		showCancelButton: true,
-		confirmButtonColor: "#3085d6",
-		cancelButtonColor: "#d33",
-		confirmButtonText: "Yes, delete it!"
-
-			}).then((result) => {
-				if (result.isConfirmed) {
-					$.ajax({
-						url: '@Url.Action("Delete", "Item", new { area = "Admin" })',
-						type: "POST",
-						data: {
-							__RequestVerificationToken: $('input[name="__RequestVerificationToken"]').val(),
-							id: itemId
-						},
-						success: function (response) {
-							if (response.success) {
-								toastr.success(response.message);
-
-								// remove row dynamically
-								$(`tr[data-id='${itemId}']`).remove();
-
-								Swal.fire("Deleted!", "Your item has been deleted.", "success");
-							} else {
-								toastr.error("Error: " + response.message);
-							}
-						},
-						error: function (xhr, status, error) {
-							toastr.error("Something went wrong: " + error);
-						}
-					});
-				}
-			});
-		}
-
-	</script>
-}
+    @if (Model.Count == 0)
+    {
+        <div class="empty-state">
+            <i class="bi bi-laptop" aria-hidden="true"></i>
+            <h2>No products found</h2>
+            <p>@(isFiltered ? "No product matches these filters." : "Add your first product to start selling.")</p>
+            <a class="btn btn-primary" asp-action="Edit"><i class="bi bi-plus-lg" aria-hidden="true"></i> New product</a>
+        </div>
+    }
+    else
+    {
+        <div class="table-responsive">
+            <table id="products-table" class="table admin-table table-hover">
+                <thead>
+                    <tr>
+                        <th scope="col">Product</th>
+                        <th scope="col" class="d-none d-md-table-cell">Category</th>
+                        <th scope="col" class="d-none d-lg-table-cell">Type</th>
+                        <th scope="col" class="cell-num d-none d-sm-table-cell">Price</th>
+                        <th scope="col" class="cell-actions"><span class="visually-hidden">Actions</span></th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var item in Model)
+                    {
+                        <tr>
+                            <td>
+                                <div class="cell-with-thumb">
+                                    <img class="table-thumb" src="~/Uploads/Items/@item.ImageName" alt="" loading="lazy" />
+                                    <div class="min-w-0">
+                                        <a class="cell-title text-decoration-none" asp-action="Edit" asp-route-id="@item.Id">@item.ItemName</a>
+                                        <span class="cell-sub">#@item.Id<span class="d-md-none"> · @item.CategoryName</span> · @item.Processor</span>
+                                        <span class="cell-title d-block d-sm-none mt-1">@item.SalesPrice.ToString("C")</span>
+                                    </div>
+                                </div>
+                            </td>
+                            <td class="d-none d-md-table-cell">@item.CategoryName</td>
+                            <td class="d-none d-lg-table-cell"><span class="status-badge status-neutral">@item.ItemTypeName</span></td>
+                            <td class="cell-num d-none d-sm-table-cell">
+                                <span class="cell-title">@item.SalesPrice.ToString("C")</span>
+                                <span class="cell-sub">Cost @item.PurchasePrice.ToString("C")</span>
+                            </td>
+                            <td class="cell-actions">
+                                <div class="table-actions">
+                                    <a class="btn btn-icon btn-icon-sm hide-xs" asp-controller="ItemImages" asp-action="List" asp-route-itemId="@item.Id" title="Images" aria-label="Manage images of @item.ItemName"><i class="bi bi-images" aria-hidden="true"></i></a>
+                                    <a class="btn btn-icon btn-icon-sm hide-xs" asp-area="" asp-controller="Item" asp-action="Details" asp-route-id="@item.Id" target="_blank" rel="noopener" title="View in store" aria-label="View @item.ItemName in the store (new tab)"><i class="bi bi-box-arrow-up-right" aria-hidden="true"></i></a>
+                                    <a class="btn btn-icon btn-icon-sm" asp-action="Edit" asp-route-id="@item.Id" title="Edit" aria-label="Edit @item.ItemName"><i class="bi bi-pencil" aria-hidden="true"></i></a>
+                                    <button type="button" class="btn btn-icon btn-icon-sm text-danger" title="Delete" aria-label="Delete @item.ItemName"
+                                            data-confirm="&quot;@item.ItemName&quot; will be removed from the store, and its uploaded images will be deleted."
+                                            data-confirm-title="Delete this product?"
+                                            data-confirm-handler="delete-item"
+                                            data-item-id="@item.Id"
+                                            data-url="@Url.Action("Delete", "Item", new { area = "Admin" })">
+                                        <i class="bi bi-trash3" aria-hidden="true"></i>
+                                    </button>
+                                </div>
+                            </td>
+                        </tr>
+                    }
+                    <tr class="filter-empty"><td colspan="5">No product on this page matches your search.</td></tr>
+                </tbody>
+            </table>
+        </div>
+    }
+</section>

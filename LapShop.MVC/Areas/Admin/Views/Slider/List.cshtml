@@ -1,83 +1,71 @@
-﻿@model List<SliderResponse>
-
-
-@section Styles {
-    <!-- Plugin css for this page -->
-    <link rel="stylesheet" href="~/Admin/vendors/datatables.net-bs4/dataTables.bootstrap4.css" />
+@model List<SliderResponse>
+@{
+    ViewData["Title"] = "Home sliders";
+    ViewData["Subtitle"] = "Slides for the home page carousel.";
 }
 
-<div class="container-fluid page-body-wrapper">
-    <div class="main-panel">
-        <div class="content-wrapper">
-            <div class="page-header">
-                <h3 class="page-title">Data Table</h3>
-                <nav aria-label="breadcrumb">
-                    <ol class="breadcrumb">
-                        <li class="breadcrumb-item"><a href="#">Tables</a></li>
-                        <li class="breadcrumb-item active" aria-current="page">Data Table</li>
-                    </ol>
-                </nav>
-            </div>
+@section PageActions {
+    <a class="btn btn-primary" asp-controller="Slider" asp-action="Edit"><i class="bi bi-plus-lg" aria-hidden="true"></i> New slide</a>
+}
 
-            <div class="card">
-                <div class="card-body">
-                    <h4 class="card-title">Items</h4>
-
-                    
-                    <!-- New Item Button -->
-                    <div class="mb-3">
-                        <a asp-controller="Slider" asp-action="Edit" asp-area="@DefaultRoles.Admin"
-                           class="btn btn-success">@ResGeneral.lblNew</a>
-                    </div>
-
-                    <!-- Data Table -->
-                    <table id="order-listing" class="table table-striped table-hover">
-                        <thead class="thead-dark">
-                            <tr>
-                                <th>@ResAdmin.lblImage</th>
-                                <th>@ResGeneral.lblTitle</th>
-                                <th>@ResGeneral.lblDescription</th>
-                                <th>@ResGeneral.lblActions</th>
-                            </tr>
-                        </thead>
-                        <tbody>
-                            @foreach (var item in Model)
-                            {
-                                <tr>
-                                    <td>
-                                        <img src="/Uploads/Sliders/@item.ImageName" />
-                                    </td>
-                                    <td>@item.Title</td>
-                                    <td>@item.Description</td>
-                                    <td>
-                                        <a asp-controller="Slider" asp-action="Details" asp-route-id="@item.Id"
-                                           class="btn btn-primary btn-sm">@ResGeneral.lblDetails</a>
-
-                                        <a asp-controller="Slider" asp-action="Edit" asp-route-id="@item.Id"
-                                           class="btn btn-info btn-sm">@ResGeneral.lblEdit</a>
-
-                                        <a asp-controller="Slider" asp-action="Delete" asp-route-id="@item.Id"
-                                           class="btn btn-danger btn-sm"
-                                           onclick="return confirm('Are you sure?');">@ResGeneral.lblDelete</a>
-                                    </td>
-                                </tr>
-                            }
-                        </tbody>
-                    </table>
-                </div>
-            </div>
+<section class="admin-card" aria-label="Slide list">
+    <div class="admin-toolbar">
+        <div class="search-field">
+            <i class="bi bi-search" aria-hidden="true"></i>
+            <label class="visually-hidden" for="slider-search">Search slides</label>
+            <input id="slider-search" type="search" class="form-control" placeholder="Search slides…" data-table-filter="#sliders-table" autocomplete="off" />
         </div>
+        <span class="toolbar-meta" data-filter-count="#sliders-table" data-noun="slides" aria-live="polite">@Model.Count slides</span>
     </div>
-</div>
 
-@section Scripts {
-    <!-- plugins:js -->
-    <script src="~/Admin/vendors/js/vendor.bundle.base.js"></script>
-    <!-- Plugin js for this page -->
-    <script src="~/Admin/vendors/datatables.net/jquery.dataTables.js"></script>
-    <script src="~/Admin/vendors/datatables.net-bs4/dataTables.bootstrap4.js"></script>
-    <!-- Custom js for this page -->
-    <script src="~/Admin/js/data-table.js"></script>
-
-   
-}
+    @if (Model.Count == 0)
+    {
+        <div class="empty-state">
+            <i class="bi bi-images" aria-hidden="true"></i>
+            <h2>No slides yet</h2>
+            <p>Add a slide to feature products or offers on the home page.</p>
+            <a class="btn btn-primary" asp-action="Edit"><i class="bi bi-plus-lg" aria-hidden="true"></i> New slide</a>
+        </div>
+    }
+    else
+    {
+        <div class="table-responsive">
+            <table id="sliders-table" class="table admin-table table-hover">
+                <thead>
+                    <tr>
+                        <th scope="col">Slide</th>
+                        <th scope="col" class="d-none d-md-table-cell">Description</th>
+                        <th scope="col" class="cell-actions"><span class="visually-hidden">Actions</span></th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var item in Model)
+                    {
+                        <tr>
+                            <td>
+                                <div class="cell-with-thumb">
+                                    <img class="table-thumb is-wide" src="~/Uploads/Sliders/@item.ImageName" alt="" loading="lazy" />
+                                    <div class="min-w-0">
+                                        <a class="cell-title text-decoration-none" asp-action="Edit" asp-route-id="@item.Id">@(string.IsNullOrEmpty(item.Title) ? "Untitled slide" : item.Title)</a>
+                                        <span class="cell-sub">#@item.Id</span>
+                                    </div>
+                                </div>
+                            </td>
+                            <td class="d-none d-md-table-cell text-body-secondary small">@item.Description</td>
+                            <td class="cell-actions">
+                                <div class="table-actions">
+                                    <a class="btn btn-icon btn-icon-sm" asp-controller="Slider" asp-action="Edit" asp-route-id="@item.Id" title="Edit" aria-label="Edit slide @item.Title"><i class="bi bi-pencil" aria-hidden="true"></i></a>
+                                    <a class="btn btn-icon btn-icon-sm text-danger" asp-controller="Slider" asp-action="Delete" asp-route-id="@item.Id" title="Delete" aria-label="Delete slide @item.Title"
+                                       data-confirm="This slide will be removed from the home page." data-confirm-title="Delete this slide?">
+                                        <i class="bi bi-trash3" aria-hidden="true"></i>
+                                    </a>
+                                </div>
+                            </td>
+                        </tr>
+                    }
+                    <tr class="filter-empty"><td colspan="3">No slide matches your search.</td></tr>
+                </tbody>
+            </table>
+        </div>
+    }
+</section>

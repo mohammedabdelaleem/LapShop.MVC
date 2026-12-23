@@ -1,90 +1,82 @@
-﻿@model TbCategory
+@model TbCategory
+@{
+    var isNew = Model.Id == 0;
+    ViewData["Title"] = isNew ? "New category" : "Edit category";
+    ViewData["Subtitle"] = isNew ? "Add a category (brand) for products." : Model.CategoryName;
+    ViewData["ParentTitle"] = "Categories";
+    ViewData["ParentUrl"] = Url.Action("List", "Category", new { area = "Admin" });
+    var hasImage = !string.IsNullOrEmpty(Model.ImageName) && Model.ImageName != "x.png";
+}
 
+<form method="post" enctype="multipart/form-data" asp-controller="Category" asp-action="Save" novalidate>
+    <input asp-for="CurrentState" type="hidden" />
+    <input asp-for="Id" type="hidden" />
+    <input asp-for="CreatedBy" type="hidden" />
+    <input asp-for="CreatedDate" type="hidden" />
+    <input asp-for="ImageName" type="hidden" />
 
-<div class="content-wrapper">
-    <div class="page-header">
-        <h3 class="page-title"> Form elements </h3>
-        <nav aria-label="breadcrumb">
-            <ol class="breadcrumb">
-                <li class="breadcrumb-item"><a href="#">Forms</a></li>
-                <li class="breadcrumb-item active" aria-current="page">Form elements</li>
-            </ol>
-        </nav>
-    </div>
-    <div class="row">
-        <div class="col-md-8 grid-margin stretch-card">
-            <div class="card">
-                <div class="card-body">
-                    <h4 class="card-title">Default form</h4>
-                    <p class="card-description"> Basic form layout </p>
-                    <form class="forms-sample" method="post" enctype="multipart/form-data"
-                    asp-controller="Category" asp-action="Save" role="form">
-                        <input asp-for="CurrentState" type="hidden" />
-                        <input asp-for="Id" type="hidden" />
-                        <input asp-for="CreatedBy" type="hidden" />
-                        <input asp-for="CreatedDate" type="hidden" />
-                        <input asp-for="ImageName" type="hidden" />
+    <div asp-validation-summary="ModelOnly"></div>
 
-                        <div class="form-group">
-                            <label asp-for="CategoryName">@ResAdmin.lblCategoryName</label>
-                            <input asp-for="CategoryName" type="text" class="form-control" placeholder="Category Name">
-                            <span class="text-danger" asp-validation-for="CategoryName"></span>
-                        </div>
+    <div class="row g-4">
+        <div class="col-lg-7">
+            <section class="admin-card" aria-labelledby="category-details-title">
+                <div class="admin-card-header"><h2 id="category-details-title">Details</h2></div>
+                <div class="admin-card-body">
+                    <div class="mb-4">
+                        <label asp-for="CategoryName" class="form-label">@ResAdmin.lblCategoryName</label>
+                        <input asp-for="CategoryName" class="form-control" maxlength="50" placeholder="e.g. Dell" />
+                        <div class="form-text">2 to 50 characters.</div>
+                        <span asp-validation-for="CategoryName" class="text-danger"></span>
+                    </div>
 
-                        <div class="form-group">
-                            <label asp-for="ShowInHomePage">@ResAdmin.lblShowHomePage</label>
-                            <input asp-for="ShowInHomePage" type="checkbox" checked="@Model.ShowInHomePage" />
-                        </div>
-
-                        <div class="form-group">
-                            <label >
-                                @ResAdmin.lblImage
-                            </label>
-                            <input asp-for="ImageName" type="file" name="file"
-                            class="form-control" placeholder="@ResAdmin.lblImage"
-                            onchange="Upload.UploadDefaultImg(event)" accept=".jpg, .jpeg, .png, ,.gif">
-
-                        </div>
-
-                        <button type="submit" formmethod="post" class="btn btn-gradient-primary me-2">@ResGeneral.lblSave</button>
-                        <a class="btn btn-light" asp-action="List" asp-controller="Category">Back To List</a>
-                    </form>
+                    <label class="form-switch-card form-switch" for="ShowInHomePage">
+                        <span>
+                            <strong>@ResAdmin.lblShowHomePage</strong>
+                            <span>The home page shows the first four visible categories, in alphabetical order.</span>
+                        </span>
+                        <input asp-for="ShowInHomePage" class="form-check-input" type="checkbox" role="switch" />
+                    </label>
                 </div>
-            </div>
+                <div class="admin-card-footer form-actions">
+                    <button type="submit" class="btn btn-primary"><i class="bi bi-check2" aria-hidden="true"></i> @(isNew ? "Create category" : "Save changes")</button>
+                    <a class="btn btn-secondary-soft" asp-action="List">Cancel</a>
+                </div>
+            </section>
         </div>
 
-        <div class="col-md-4 grid-margin stretch-card">
-            <div class="card">
-                <div class="card-body">
-                    <span id="tbImgName"></span>
-                    <div id="tbImgSrc">
-                        <img src="~/Uploads/Categories/@Model.ImageName" style="width:95%; height:300px;" />
+        <div class="col-lg-5">
+            <section class="admin-card" aria-labelledby="category-image-title">
+                <div class="admin-card-header">
+                    <div>
+                        <h2 id="category-image-title">@ResAdmin.lblImage</h2>
+                        <p>Shown on the category tile.</p>
                     </div>
                 </div>
-            </div>
+                <div class="admin-card-body">
+                    <div class="image-preview mb-3" id="category-image-preview">
+                        @if (hasImage)
+                        {
+                            <img src="~/Uploads/Categories/@Model.ImageName" alt="Current category image" />
+                        }
+                        else
+                        {
+                            <span class="image-preview-empty"><i class="bi bi-image" aria-hidden="true"></i>No image yet</span>
+                        }
+                    </div>
+                    <div class="upload-zone">
+                        <i class="bi bi-cloud-arrow-up" aria-hidden="true"></i>
+                        <strong>Choose an image</strong>
+                        <small>or drop it here · JPG, PNG or GIF</small>
+                        <input type="file" name="file" id="category-file" accept=".jpg,.jpeg,.png,.gif"
+                               aria-label="Category image file" data-image-preview="#category-image-preview" data-file-name="#category-file-name" />
+                    </div>
+                    <span class="upload-file-name" id="category-file-name" aria-live="polite"></span>
+                </div>
+            </section>
         </div>
     </div>
-</div>
+</form>
 
-@section scripts
-{
-    <script>
-        var Upload = {
-        UploadDefaultImg: function(e) {
-        const file = e.target.files[0];
-        const reader = new FileReader();
-        reader.onloadend = () => {
-        CourseMediaImgName = file.name;
-        CourseMediaImgBase64 = reader.result.slice(reader.result.indexOf('base64,') + 7);
-        $("#tbImgName").html(file.name)
-        $("#tbImgSrc").html(`<img class="thumbnail" src = "${reader.result}"  style = "width: 200px;height: 300px;border-radius: 5px;border: 1px solid #d9d9d9;padding: 1px;" />`)
-        };
-        reader.readAsDataURL(file);
-        }
-        }
-    </script>
-
-    @{
-        await Html.RenderPartialAsync("_ValidationScriptsPartial");
-    }
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
 }

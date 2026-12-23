@@ -1,55 +1,124 @@
-﻿@using LapShop.MVC.ViewModels
 @model List<UserRolesVm>
-
-<table class="table table-hover">
-
-	<thead>
-		<tr>
-			<th>Id</th>
-			<th>Name</th>
-			<th>Phone</th>
-			<th>Roles</th>
-			<th>Actions</th>
-		</tr>
-	</thead>
-
-	<tbody>
-		@foreach(var item in Model)
-		{
-			<tr>
-				<td>@item.User.Id</td>
-				<td>@item.User.UserName</td>
-				<td>@item.User.PhoneNumber</td>
-				<td>
-					@foreach (var role in ViewBag.AllRoles)
-				{
-						@if (item.UserRoles.Contains(role.ToString()))
-					{
-							<a asp-action="UpdateUserRole" asp-route-UserId="@item.User.Id" asp-route-RoleName="@role" class="btn btn-primary">@role</a>
-					}
-					else
-					{
-							<a asp-action="UpdateUserRole" asp-route-UserId="@item.User.Id" asp-route-RoleName="@role" class="btn btn-outline-primary">@role</a>
-						}
-					}
-				</td>
-
-				<td>
-					<a class="btn @(item.User.LockoutEnd != null && item.User.LockoutEnd > DateTime.UtcNow ? "btn-danger" : "btn-success")"
-					   asp-action="LockUnlock"
-					   asp-controller="User"
-					   asp-route-id="@item.User.Id">
-						<i class="fas @(item.User.LockoutEnd != null && item.User.LockoutEnd > DateTime.UtcNow ? "fa-lock" : "fa-lock-open")"></i>
-					</a>
-
-					<a class="btn btn-danger" asp-action="Delete" asp-controller="User">Delete</a>
-
-				</td>
-			</tr>
-		}
-	</tbody>
-</table>
-
-@section styles {
-	<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" rel="stylesheet">
+@{
+    ViewData["Title"] = "Users";
+    ViewData["Subtitle"] = "Accounts registered in the store (your own account is not listed).";
+    var allRoles = (IEnumerable<ApplicationRole>)ViewBag.AllRoles ?? [];
 }
+
+<section class="admin-card" aria-label="User list">
+    <div class="admin-toolbar">
+        <div class="search-field">
+            <i class="bi bi-search" aria-hidden="true"></i>
+            <label class="visually-hidden" for="user-search">Search users</label>
+            <input id="user-search" type="search" class="form-control" placeholder="Search name, email, phone…" data-table-filter="#users-table" autocomplete="off" />
+        </div>
+        <span class="toolbar-meta" data-filter-count="#users-table" data-noun="users" aria-live="polite">@Model.Count users</span>
+    </div>
+
+    <div class="px-3 pt-3 small text-body-secondary">
+        <i class="bi bi-info-circle" aria-hidden="true"></i> Click a role to add it to or remove it from a user. Filled buttons are roles the user has.
+    </div>
+
+    @if (Model.Count == 0)
+    {
+        <div class="empty-state">
+            <i class="bi bi-people" aria-hidden="true"></i>
+            <h2>No other users</h2>
+            <p>Accounts appear here when customers register.</p>
+        </div>
+    }
+    else
+    {
+        <div class="table-responsive">
+            <table id="users-table" class="table admin-table table-hover">
+                <thead>
+                    <tr>
+                        <th scope="col">User</th>
+                        <th scope="col" class="d-none d-md-table-cell">Phone</th>
+                        <th scope="col">Roles</th>
+                        <th scope="col" class="d-none d-sm-table-cell">Status</th>
+                        <th scope="col" class="cell-actions d-none d-sm-table-cell"><span class="visually-hidden">Actions</span></th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var item in Model)
+                    {
+                        var locked = item.User.LockoutEnd != null && item.User.LockoutEnd > DateTime.UtcNow;
+                        var initial = string.IsNullOrEmpty(item.User.UserName) ? "?" : item.User.UserName.Substring(0, 1);
+                        <tr>
+                            <td>
+                                <div class="cell-with-thumb">
+                                    <span class="admin-avatar hide-xs" aria-hidden="true">@initial</span>
+                                    <div class="min-w-0">
+                                        <span class="cell-title d-block">@item.User.FullName</span>
+                                        <span class="cell-sub">@item.User.UserName</span>
+                                        <span class="d-flex d-sm-none align-items-center gap-2 mt-1">
+                                            @if (locked)
+                                            {
+                                                <span class="status-badge status-danger">Locked</span>
+                                                <a class="btn btn-sm btn-link p-0" asp-action="LockUnlock" asp-controller="User" asp-route-id="@item.User.Id">Unlock</a>
+                                            }
+                                            else
+                                            {
+                                                <span class="status-badge status-success">Active</span>
+                                                <a class="btn btn-sm btn-link link-danger p-0" asp-action="LockUnlock" asp-controller="User" asp-route-id="@item.User.Id"
+                                                   data-confirm="@item.User.UserName will not be able to sign in until you unlock the account."
+                                                   data-confirm-title="Lock this account?" data-confirm-button="Lock account">Lock</a>
+                                            }
+                                        </span>
+                                    </div>
+                                </div>
+                            </td>
+                            <td class="d-none d-md-table-cell">@item.User.PhoneNumber</td>
+                            <td>
+                                <div class="d-flex flex-wrap gap-1 text-nowrap">
+                                    @foreach (var role in allRoles)
+                                    {
+                                        var has = item.UserRoles.Contains(role.ToString());
+                                        <a class="btn role-toggle @(has ? "btn-primary" : "btn-secondary-soft")"
+                                           asp-action="UpdateUserRole" asp-route-UserId="@item.User.Id" asp-route-RoleName="@role"
+                                           aria-pressed="@(has ? "true" : "false")"
+                                           title="@(has ? $"Remove the {role} role" : $"Add the {role} role")">
+                                            @if (has)
+                                            {
+                                                <i class="bi bi-check2" aria-hidden="true"></i>
+                                            }
+                                            @role
+                                        </a>
+                                    }
+                                </div>
+                            </td>
+                            <td class="d-none d-sm-table-cell">
+                                @if (locked)
+                                {
+                                    <span class="status-badge status-danger">Locked</span>
+                                }
+                                else
+                                {
+                                    <span class="status-badge status-success">Active</span>
+                                }
+                            </td>
+                            <td class="cell-actions d-none d-sm-table-cell">
+                                @if (locked)
+                                {
+                                    <a class="btn btn-sm btn-secondary-soft" asp-action="LockUnlock" asp-controller="User" asp-route-id="@item.User.Id">
+                                        <i class="bi bi-unlock" aria-hidden="true"></i> Unlock
+                                    </a>
+                                }
+                                else
+                                {
+                                    <a class="btn btn-sm btn-outline-danger" asp-action="LockUnlock" asp-controller="User" asp-route-id="@item.User.Id"
+                                       data-confirm="@item.User.UserName will not be able to sign in until you unlock the account."
+                                       data-confirm-title="Lock this account?" data-confirm-button="Lock account">
+                                        <i class="bi bi-lock" aria-hidden="true"></i> Lock
+                                    </a>
+                                }
+                            </td>
+                        </tr>
+                    }
+                    <tr class="filter-empty"><td colspan="5">No user matches your search.</td></tr>
+                </tbody>
+            </table>
+        </div>
+    }
+</section>

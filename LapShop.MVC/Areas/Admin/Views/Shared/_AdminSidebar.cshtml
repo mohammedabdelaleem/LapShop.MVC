@@ -1,0 +1,58 @@
+@{
+    var controller = (ViewContext.RouteData.Values["controller"] as string ?? "").ToLowerInvariant();
+
+    // Product images are part of Products; every other section maps to one controller.
+    string Active(params string[] controllers) => controllers.Contains(controller) ? "active" : null;
+    string Current(params string[] controllers) => controllers.Contains(controller) ? "page" : null;
+}
+<aside class="admin-sidebar offcanvas-lg offcanvas-start" tabindex="-1" id="admin-sidebar" aria-label="Admin navigation">
+    <div class="admin-sidebar-inner">
+        <div class="offcanvas-header d-lg-none">
+            <span class="fw-bold">Menu</span>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#admin-sidebar" aria-label="Close navigation"></button>
+        </div>
+
+        <a class="admin-brand" asp-area="Admin" asp-controller="Home" asp-action="Index" title="LapShop admin">
+            <span class="brand-mark" aria-hidden="true"><i class="bi bi-laptop"></i></span>
+            <span class="admin-brand-text">LapShop<small>Admin</small></span>
+        </a>
+
+        <nav class="admin-nav">
+            <div class="admin-nav-section">
+                <span class="admin-nav-label"><span>Overview</span></span>
+                <ul>
+                    <li><a class="admin-nav-link @Active("home")" aria-current="@Current("home")" asp-area="Admin" asp-controller="Home" asp-action="Index" title="Dashboard"><i class="bi bi-grid-1x2" aria-hidden="true"></i><span class="admin-nav-text">Dashboard</span></a></li>
+                </ul>
+            </div>
+
+            <div class="admin-nav-section">
+                <span class="admin-nav-label"><span>Catalog</span></span>
+                <ul>
+                    <li><a class="admin-nav-link @Active("item", "itemimages")" aria-current="@Current("item", "itemimages")" asp-area="Admin" asp-controller="Item" asp-action="List" title="Products"><i class="bi bi-laptop" aria-hidden="true"></i><span class="admin-nav-text">Products</span></a></li>
+                    <li><a class="admin-nav-link @Active("category")" aria-current="@Current("category")" asp-area="Admin" asp-controller="Category" asp-action="List" title="Categories"><i class="bi bi-tags" aria-hidden="true"></i><span class="admin-nav-text">Categories</span></a></li>
+                </ul>
+            </div>
+
+            <div class="admin-nav-section">
+                <span class="admin-nav-label"><span>Sales</span></span>
+                <ul>
+                    <li><a class="admin-nav-link @Active("order")" aria-current="@Current("order")" asp-area="Admin" asp-controller="Order" asp-action="List" title="Orders"><i class="bi bi-receipt" aria-hidden="true"></i><span class="admin-nav-text">Orders</span></a></li>
+                    <li><a class="admin-nav-link @Active("user")" aria-current="@Current("user")" asp-area="Admin" asp-controller="User" asp-action="List" title="Users"><i class="bi bi-people" aria-hidden="true"></i><span class="admin-nav-text">Users</span></a></li>
+                </ul>
+            </div>
+
+            <div class="admin-nav-section">
+                <span class="admin-nav-label"><span>Content</span></span>
+                <ul>
+                    <li><a class="admin-nav-link @Active("page")" aria-current="@Current("page")" asp-area="Admin" asp-controller="Page" asp-action="List" title="Pages"><i class="bi bi-file-earmark-text" aria-hidden="true"></i><span class="admin-nav-text">Pages</span></a></li>
+                    <li><a class="admin-nav-link @Active("slider")" aria-current="@Current("slider")" asp-area="Admin" asp-controller="Slider" asp-action="List" title="Home sliders"><i class="bi bi-images" aria-hidden="true"></i><span class="admin-nav-text">Home sliders</span></a></li>
+                    <li><a class="admin-nav-link @Active("settings")" aria-current="@Current("settings")" asp-area="Admin" asp-controller="Settings" asp-action="List" title="Site settings"><i class="bi bi-sliders" aria-hidden="true"></i><span class="admin-nav-text">Site settings</span></a></li>
+                </ul>
+            </div>
+        </nav>
+
+        <div class="admin-sidebar-footer">
+            <a class="admin-nav-link" asp-area="" asp-controller="Home" asp-action="Index" title="Back to store"><i class="bi bi-arrow-left-square" aria-hidden="true"></i><span class="admin-nav-text">Back to store</span></a>
+        </div>
+    </div>
+</aside>

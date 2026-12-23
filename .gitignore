@@ -361,3 +361,56 @@ MigrationBackup/
 
 # Fody - auto-generated XML schema
 FodyWeavers.xsd
+
+# =====================================================================
+# LapShop project-specific rules
+# Everything above is GitHub's standard VisualStudio.gitignore template,
+# which already covers bin/, obj/, .vs/, *.user, *.suo, logs, *.pdb,
+# *.cache, publish/, TestResults, BenchmarkDotNet, *.mdf/*.ldf and
+# node_modules/. The rules below only add what the template lacks.
+# See docs/repository/GITIGNORE_CONFIGURATION_REPORT.md.
+# =====================================================================
+
+# --- IDEs not covered by the template (JetBrains Rider) ---
+.idea/
+*.sln.iml
+
+# --- Backups, merge leftovers and temporary exports ---
+*.bak
+*.old
+*.orig
+# SQL Server data-tier exports
+*.bacpac
+# Ad-hoc patch/diff exports at the repository root (git format-patch output)
+/*.patch
+/*.diff
+
+# --- Local secrets and private configuration ---
+# Keep a sanitized .env.example if one is ever added.
+.env
+.env.*
+*.env
+!.env.example
+**/appsettings.Local.json
+**/appsettings.*.Local.json
+**/appsettings.*.local.json
+**/secrets.json
+# Private keys and certificate bundles (*.pfx is already ignored above)
+*.pem
+*.key
+*.p12
+
+# --- Runtime uploads written by the Admin panel ---
+# FileService saves every admin upload as wwwroot/Uploads/<folder>/<guid>.<ext>.
+# The demo catalog images in these folders are ALREADY TRACKED, and .gitignore
+# never affects tracked files, so they stay in the repository. These rules only
+# stop new uploads (made while testing or running the site locally) from
+# showing up as untracked files.
+# To add a new image on purpose (for example for the demo seed):
+#   git add -f LapShop.MVC/wwwroot/Uploads/Items/<file>
+LapShop.MVC/wwwroot/Uploads/Items/*
+LapShop.MVC/wwwroot/Uploads/Categories/*
+LapShop.MVC/wwwroot/Uploads/Pages/*
+LapShop.MVC/wwwroot/Uploads/Sliders/*
+LapShop.MVC/wwwroot/Uploads/Settings/*
+!LapShop.MVC/wwwroot/Uploads/*/.gitkeep

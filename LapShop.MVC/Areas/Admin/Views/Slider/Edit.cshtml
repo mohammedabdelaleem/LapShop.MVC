@@ -1,93 +1,78 @@
-﻿@model TbSlider
-
-
-<div class="content-wrapper">
-    <div class="page-header">
-        <h3 class="page-title"> Form elements </h3>
-        <nav aria-label="breadcrumb">
-            <ol class="breadcrumb">
-                <li class="breadcrumb-item"><a href="#">Forms</a></li>
-                <li class="breadcrumb-item active" aria-current="page">Form elements</li>
-            </ol>
-        </nav>
-    </div>
-    <div class="row">
-        <div class="col-md-8 grid-margin stretch-card">
-            <div class="card">
-                <div class="card-body">
-                    <h4 class="card-title">Default form</h4>
-                    <p class="card-description"> Basic form layout </p>
-                    <form class="forms-sample" method="post" enctype="multipart/form-data"
-                    asp-controller="Slider" asp-action="Save" role="form">
-
-                        <input asp-for="Id" type="hidden" />
-                        <input asp-for="CreatedBy" type="hidden" />
-                        <input asp-for="CreatedDate" type="hidden" />
-                        <input asp-for="UpdatedBy" type="hidden" />
-                        <input asp-for="UpdatedDate" type="hidden" />
-                        <input asp-for="ImageName" type="hidden" />
-
-                        <div class="form-group">
-                            <label asp-for="Title">Title</label>
-                            <input asp-for="Title" type="text" class="form-control" placeholder="Title">
-                            <span class="text-danger" asp-validation-for="Title"></span>
-                        </div>
-
-                        <div class="form-group">
-                            <label asp-for="Description">Description</label>
-                            <textarea asp-for="Description" class="form-control" placeholder="Adding Description"></textarea>
-                        </div>
-
-                        <div class="form-group">
-                            <label >
-                                @ResAdmin.lblImage
-                            </label>
-                            <input  asp-for="ImageName" type="file" name="file"
-                            class="form-control" placeholder="@ResAdmin.lblImage"
-                            onchange="Upload.UploadDefaultImg(event)" accept=".jpg, .jpeg, .png, ,.gif">
-
-                        </div>
-
-                        <button type="submit" formmethod="post" class="btn btn-gradient-primary me-2">@ResGeneral.lblSave</button>
-                        <a class="btn btn-light" asp-action="List" asp-controller="Category">Back To List</a>
-                    </form>
-                </div>
-            </div>
-        </div>
-
-        <div class="col-md-4 grid-margin stretch-card">
-            <div class="card">
-                <div class="card-body">
-                    <span id="tbImgName"></span>
-                    <div id="tbImgSrc">
-                        <img src="~/Uploads/Sliders/@Model.ImageName" style="width:95%; height:300px;" />
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
-</div>
-
-@section scripts
-{
-    <script>
-        var Upload = {
-        UploadDefaultImg: function(e) {
-            const file = e.target.files[0];
-            const reader = new FileReader();
-            reader.onloadend = () => {
-                    CourseMediaImgName = file.name;
-                    CourseMediaImgBase64 = reader.result.slice(reader.result.indexOf('base64,') + 7);
-                    $("#tbImgName").html(file.name)
-                    $("#tbImgSrc").html(`<img class="thumbnail" src = "${reader.result}"  style = "width: 200px;height: 300px;border-radius: 5px;border: 1px solid #d9d9d9;padding: 1px;" />`)
-            };
-            reader.readAsDataURL(file);
-            }
-        }
-    </script>
-
-    @{
-        await Html.RenderPartialAsync("_ValidationScriptsPartial");
-    }
+@model TbSlider
+@{
+    var isNew = Model.Id == 0;
+    ViewData["Title"] = isNew ? "New slide" : "Edit slide";
+    ViewData["Subtitle"] = isNew ? "Add a slide to the home page carousel." : Model.Title;
+    ViewData["ParentTitle"] = "Home sliders";
+    ViewData["ParentUrl"] = Url.Action("List", "Slider", new { area = "Admin" });
+    var hasImage = !string.IsNullOrEmpty(Model.ImageName);
 }
 
+<form method="post" enctype="multipart/form-data" asp-controller="Slider" asp-action="Save">
+    <input asp-for="Id" type="hidden" />
+    <input asp-for="CreatedBy" type="hidden" />
+    <input asp-for="CreatedDate" type="hidden" />
+    <input asp-for="UpdatedBy" type="hidden" />
+    <input asp-for="UpdatedDate" type="hidden" />
+    <input asp-for="ImageName" type="hidden" />
+
+    <div asp-validation-summary="ModelOnly"></div>
+
+    <div class="row g-4">
+        <div class="col-lg-6">
+            <section class="admin-card" aria-labelledby="slide-text-title">
+                <div class="admin-card-header"><h2 id="slide-text-title">Text</h2></div>
+                <div class="admin-card-body">
+                    <div class="mb-3">
+                        <label asp-for="Title" class="form-label">Title</label>
+                        <input asp-for="Title" class="form-control" placeholder="e.g. New gaming laptops" />
+                        <span class="text-danger" asp-validation-for="Title"></span>
+                    </div>
+                    <div>
+                        <label asp-for="Description" class="form-label">Description</label>
+                        <textarea asp-for="Description" class="form-control" rows="4" placeholder="A short line under the title."></textarea>
+                        <span class="text-danger" asp-validation-for="Description"></span>
+                    </div>
+                </div>
+                <div class="admin-card-footer form-actions">
+                    <button type="submit" class="btn btn-primary"><i class="bi bi-check2" aria-hidden="true"></i> @(isNew ? "Create slide" : "Save changes")</button>
+                    <a class="btn btn-secondary-soft" asp-controller="Slider" asp-action="List">Cancel</a>
+                </div>
+            </section>
+        </div>
+        <div class="col-lg-6">
+            <section class="admin-card" aria-labelledby="slide-image-title">
+                <div class="admin-card-header">
+                    <div>
+                        <h2 id="slide-image-title">@ResAdmin.lblImage</h2>
+                        <p>A wide image works best.</p>
+                    </div>
+                </div>
+                <div class="admin-card-body">
+                    <div class="image-preview is-banner mb-3" id="slide-image-preview">
+                        @if (hasImage)
+                        {
+                            <img src="~/Uploads/Sliders/@Model.ImageName" alt="Current slide image" />
+                        }
+                        else
+                        {
+                            <span class="image-preview-empty"><i class="bi bi-image" aria-hidden="true"></i>No image yet</span>
+                        }
+                    </div>
+                    <div class="upload-zone">
+                        <i class="bi bi-cloud-arrow-up" aria-hidden="true"></i>
+                        <strong>Choose an image</strong>
+                        <small>or drop it here · JPG, PNG or GIF</small>
+                        <input type="file" name="file" id="slide-file" accept=".jpg,.jpeg,.png,.gif"
+                               aria-label="Slide image file" data-image-preview="#slide-image-preview" data-file-name="#slide-file-name" />
+                    </div>
+                    <span class="upload-file-name" id="slide-file-name" aria-live="polite"></span>
+                </div>
+            </section>
+        </div>
+    </div>
+</form>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

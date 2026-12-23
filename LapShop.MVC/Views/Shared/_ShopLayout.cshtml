@@ -25,6 +25,7 @@
     <link rel="icon" href="~/favicon.ico" />
     <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
     <link rel="stylesheet" href="~/lib/bootstrap-icons/bootstrap-icons.min.css" />
+    <link rel="stylesheet" href="~/css/lapshop-base.css" asp-append-version="true" />
     <link rel="stylesheet" href="~/css/shop.css" asp-append-version="true" />
     @await RenderSectionAsync("Styles", required: false)
 </head>
@@ -37,7 +38,7 @@
                 @await Component.InvokeAsync("SiteBrand")
 
                 <div class="header-actions order-lg-2">
-                    <button type="button" class="btn btn-icon" id="theme-toggle" aria-label="Switch to dark mode">
+                    <button type="button" class="btn btn-icon" id="theme-toggle" data-theme-toggle aria-label="Switch to dark mode">
                         <i class="bi bi-moon-stars theme-icon-dark" aria-hidden="true"></i>
                         <i class="bi bi-sun theme-icon-light" aria-hidden="true"></i>
                     </button>
@@ -94,6 +95,7 @@
 
     <script src="~/lib/jquery/dist/jquery.min.js"></script>
     <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/js/theme.js" asp-append-version="true"></script>
     <script src="~/js/shop/shop.js" asp-append-version="true"></script>
     @await RenderSectionAsync("Scripts", required: false)
 </body>

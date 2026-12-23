@@ -1,168 +1,182 @@
-﻿@model TbItem
-
-<div class="content-wrapper">
-    <div class="page-header">
-        <h3 class="page-title"> Form elements </h3>
-        <nav aria-label="breadcrumb">
-            <ol class="breadcrumb">
-                <li class="breadcrumb-item"><a href="#">Forms</a></li>
-                <li class="breadcrumb-item active" aria-current="page">Form elements</li>
-            </ol>
-        </nav>
-
-    </div>
-
-    <form class="forms-sample" method="post" enctype="multipart/form-data"
-    asp-controller="Item" asp-action="Save" role="form">
-        <div class="row">
-
-            <div class="col-md-6 grid-margin stretch-card">
-                <div class="card">
-                    <div class="card-body">
-                        <h4 class="card-title">Default form</h4>
-                        <p class="card-description"> Basic form layout </p>
-
-                        <input asp-for="Id" type="hidden" />
-                        <input asp-for="CreatedBy" type="hidden" />
-                        <input asp-for="CreatedDate" type="hidden" />
-                        <input asp-for="CurrentState" type="hidden" />
-                        <input asp-for="ImageName" type="hidden" />
-                        <div class="form-group">
-                            <label for="exampleInputUsername1">@ResAdmin.lblItemName</label>
-                            <input asp-for="ItemName" type="text" class="form-control" placeholder="@ResAdmin.lblItemName">
-                            <span asp-validation-for="ItemName" class="text-danger"></span>
-                        </div>
-
-                        <div class="form-group">
-                            <label for="exampleInputUsername1">@ResAdmin.lblCategoryName</label>
-                            <select class="form-control" asp-for="CategoryId" asp-items="@(new SelectList(ViewBag.Categories,"Id","CategoryName", Model.CategoryId))"></select>
-                            <span asp-validation-for="CategoryId"class="text-danger"></span>
-                        </div>
-
-                        <div class="form-group">
-                            <label for="exampleInputUsername1">@ResAdmin.lblItemType</label>
-                            <select class="form-control" asp-for="ItemTypeId" asp-items="@(new SelectList(ViewBag.ItemTypes,"Id","ItemTypeName", Model.ItemTypeId))"></select>
-                            <span asp-validation-for="ItemTypeId"class="text-danger"></span>
-                        </div>
-
-                        <div class="form-group">
-                            <label for="exampleInputUsername1">@ResAdmin.lblOs</label>
-                            <select class="form-control" asp-for="OsId" asp-items="@(new SelectList(ViewBag.Os,"Id","OsName", Model.OsId))"></select>
-                            <span asp-validation-for="ItemTypeId"class="text-danger"></span>
-                        </div>
-
-                        <div class="form-group">
-                            <label for="exampleInputUsername1">@ResAdmin.lblSalesPrice</label>
-                            <input asp-for="SalesPrice" type="text" class="form-control" placeholder="@ResAdmin.lblSalesPrice">
-                            <span asp-validation-for="SalesPrice"class="text-danger"></span>
-                        </div>
-
-                        <div class="form-group">
-                            <label for="exampleInputUsername1">@ResAdmin.lblPurchasePrice</label>
-                            <input asp-for="PurchasePrice" type="text" class="form-control" placeholder="@ResAdmin.lblPurchasePrice">
-                            <span asp-validation-for="PurchasePrice"class="text-danger"></span>
-                        </div>
-
-                        <div class="form-group">
-                            <label for="exampleInputUsername1">@ResAdmin.lblWeight</label>
-                            <input asp-for="Weight" type="text" class="form-control" placeholder="@ResAdmin.lblWeight">
-                            <span  asp-validation-for="Weight" class="text-danger"></span>
-                        </div>
-
-                        <div class="form-group">
-                            <label for="exampleInputUsername1">
-                                @ResAdmin.lblImage
-                            </label>
-                            <input asp-for="ImageName" type="file" name="file" multiple
-                            class="form-control" placeholder="@ResAdmin.lblImage"
-                            onchange="Upload.UploadDefaultImg(event)" accept=".jpg, .jpeg, .png, ,.gif">
-
-                        </div>
-
-                        <button type="submit" formmethod="post" class="btn btn-gradient-primary me-2">@ResGeneral.lblSave</button>
-                        <button class="btn btn-light">@ResGeneral.lblNew</button>
-
-                    </div>
-                </div>
-            </div>
-
-            <div class="col-md-6 grid-margin stretch-card">
-                <div class="card">
-                    <div class="card-body">
-                        <h4 class="card-title">Main Data</h4>
-                        <p class="card-description"> Basic form layout </p>
-
-                        <div class="form-group">
-                            <label for="Gpu">@ResAdmin.lblGpu</label>
-                            <input asp-for="Gpu" type="text" class="form-control" placeholder="@ResAdmin.lblGpu">
-                            <span  asp-validation-for="Gpu"class="text-danger"></span>
-                        </div>
-
-                        <div class="form-group">
-                            <label for="exampleInputUsername1">@ResAdmin.lblProcessor</label>
-                            <input asp-for="Processor" type="text" class="form-control" placeholder="@ResAdmin.lblProcessor">
-                            <span  asp-validation-for="Processor"class="text-danger"></span>
-                        </div>
-
-                        <div class="form-group">
-                            <label for="exampleInputUsername1">@ResAdmin.lblHardDisk</label>
-                            <input asp-for="HardDisk" type="text" class="form-control" placeholder="@ResAdmin.lblHardDisk">
-                            <span  asp-validation-for="HardDisk"class="text-danger"></span>
-                        </div>
-
-                        <div class="form-group">
-                            <label for="exampleInputUsername1">@ResAdmin.lblRamSize</label>
-                            <input asp-for="RamSize" type="number" class="form-control" placeholder="@ResAdmin.lblRamSize">
-                            <span  asp-validation-for="RamSize" class="text-danger"></span>
-                        </div>
-
-                        <div class="form-group">
-                            <label for="exampleInputUsername1">@ResAdmin.lblScreenReslution</label>
-                            <input asp-for="ScreenReslution" type="text" class="form-control" placeholder="@ResAdmin.lblScreenReslution">
-                            <span  asp-validation-for="ScreenReslution"class="text-danger"></span>
-                        </div>
-
-                        <div class="form-group">
-                            <label for="exampleInputUsername1">@ResAdmin.lblScreenSize</label>
-                            <input asp-for="ScreenSize" type="text" class="form-control" placeholder="@ResAdmin.lblScreenSize">
-                            <span  asp-validation-for="ScreenSize"class="text-danger"></span>
-                        </div>
-                        
-                        @* Image Display *@
-                        <span id="tbImgName"></span>
-                        <div id="tbImgSrc">
-                            <img src="/Uploads/Items/@Model.ImageName" style="width:95%; height:300px;" />
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-
-        </div>
-    </form>
-</div>
-
-@section Scripts
-{
-
-    @{
-        await Html.RenderPartialAsync("_ValidationScriptsPartial");
-    }
-
-    <script>
-        var Upload = {
-            UploadDefaultImg: function(e) {
-                const file = e.target.files[0];
-                const reader = new FileReader();
-                reader.onloadend = () => {
-                    CourseMediaImgName = file.name;
-                    CourseMediaImgBase64 = reader.result.slice(reader.result.indexOf('base64,') + 7);
-                    $("#tbImgName").html(file.name)
-                    $("#tbImgSrc").html(`<img class="thumbnail" src = "${reader.result}"  style = "width: 200px;height: 300px;border-radius: 5px;border: 1px solid #d9d9d9;padding: 1px;" />`)
-                };
-                reader.readAsDataURL(file);
-            }
-        }
-    </script>
+@model TbItem
+@{
+    var isNew = Model.Id == 0;
+    ViewData["Title"] = isNew ? "New product" : "Edit product";
+    ViewData["Subtitle"] = isNew ? "Add a laptop to the catalog." : Model.ItemName;
+    ViewData["ParentTitle"] = "Products";
+    ViewData["ParentUrl"] = Url.Action("List", "Item", new { area = "Admin" });
+    var hasImage = !string.IsNullOrEmpty(Model.ImageName) && Model.ImageName != "x.png";
 }
 
+@section PageActions {
+    @if (!isNew)
+    {
+        <a class="btn btn-secondary-soft" asp-controller="ItemImages" asp-action="List" asp-route-itemId="@Model.Id"><i class="bi bi-images" aria-hidden="true"></i> Image gallery</a>
+        <a class="btn btn-secondary-soft" asp-area="" asp-controller="Item" asp-action="Details" asp-route-id="@Model.Id" target="_blank" rel="noopener"><i class="bi bi-box-arrow-up-right" aria-hidden="true"></i> View in store</a>
+    }
+}
+
+<form method="post" enctype="multipart/form-data" asp-controller="Item" asp-action="Save" novalidate>
+    <input asp-for="Id" type="hidden" />
+    <input asp-for="CreatedBy" type="hidden" />
+    <input asp-for="CreatedDate" type="hidden" />
+    <input asp-for="CurrentState" type="hidden" />
+    <input asp-for="ImageName" type="hidden" />
+
+    <div asp-validation-summary="ModelOnly"></div>
+
+    <div class="row g-4">
+        <div class="col-lg-8">
+            <section class="admin-card" aria-labelledby="basic-title">
+                <div class="admin-card-header"><h2 id="basic-title">Basic information</h2></div>
+                <div class="admin-card-body">
+                    <div class="mb-3">
+                        <label asp-for="ItemName" class="form-label">@ResAdmin.lblItemName</label>
+                        <input asp-for="ItemName" class="form-control" maxlength="100" placeholder="e.g. Dell XPS 15 9530" />
+                        <span asp-validation-for="ItemName" class="text-danger"></span>
+                    </div>
+                    <div class="mb-3">
+                        <label asp-for="Description" class="form-label">Description</label>
+                        <textarea asp-for="Description" class="form-control" rows="4" maxlength="500" placeholder="A short description shown on the product page."></textarea>
+                        <div class="form-text">Up to 500 characters. Shown on the product page.</div>
+                        <span asp-validation-for="Description" class="text-danger"></span>
+                    </div>
+                    <div class="row g-3">
+                        <div class="col-md-4">
+                            <label asp-for="CategoryId" class="form-label">@ResAdmin.lblCategoryName</label>
+                            <select asp-for="CategoryId" class="form-select" asp-items="@(new SelectList(ViewBag.Categories, "Id", "CategoryName", Model.CategoryId))"></select>
+                            <span asp-validation-for="CategoryId" class="text-danger"></span>
+                        </div>
+                        <div class="col-md-4">
+                            <label asp-for="ItemTypeId" class="form-label">@ResAdmin.lblItemType</label>
+                            <select asp-for="ItemTypeId" class="form-select" asp-items="@(new SelectList(ViewBag.ItemTypes, "Id", "ItemTypeName", Model.ItemTypeId))"></select>
+                            <span asp-validation-for="ItemTypeId" class="text-danger"></span>
+                        </div>
+                        <div class="col-md-4">
+                            <label asp-for="OsId" class="form-label">@ResAdmin.lblOs</label>
+                            <select asp-for="OsId" class="form-select" asp-items="@(new SelectList(ViewBag.Os, "Id", "OsName", Model.OsId))"></select>
+                            <span asp-validation-for="OsId" class="text-danger"></span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="admin-card" aria-labelledby="pricing-title">
+                <div class="admin-card-header"><h2 id="pricing-title">Pricing</h2></div>
+                <div class="admin-card-body">
+                    <div class="row g-3">
+                        <div class="col-sm-6">
+                            <label asp-for="SalesPrice" class="form-label">@ResAdmin.lblSalesPrice</label>
+                            <div class="input-group">
+                                <span class="input-group-text">$</span>
+                                <input asp-for="SalesPrice" class="form-control" inputmode="decimal" />
+                            </div>
+                            <div class="form-text">The price customers pay.</div>
+                            <span asp-validation-for="SalesPrice" class="text-danger"></span>
+                        </div>
+                        <div class="col-sm-6">
+                            <label asp-for="PurchasePrice" class="form-label">@ResAdmin.lblPurchasePrice</label>
+                            <div class="input-group">
+                                <span class="input-group-text">$</span>
+                                <input asp-for="PurchasePrice" class="form-control" inputmode="decimal" />
+                            </div>
+                            <div class="form-text">Your cost. Not shown in the store.</div>
+                            <span asp-validation-for="PurchasePrice" class="text-danger"></span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="admin-card" aria-labelledby="specs-title">
+                <div class="admin-card-header"><h2 id="specs-title">Specifications</h2></div>
+                <div class="admin-card-body">
+                    <div class="row g-3">
+                        <div class="col-md-6">
+                            <label asp-for="Processor" class="form-label">@ResAdmin.lblProcessor</label>
+                            <input asp-for="Processor" class="form-control" maxlength="100" placeholder="e.g. Intel Core i7-13700H" />
+                            <span asp-validation-for="Processor" class="text-danger"></span>
+                        </div>
+                        <div class="col-md-6">
+                            <label asp-for="Gpu" class="form-label">@ResAdmin.lblGpu</label>
+                            <input asp-for="Gpu" class="form-control" maxlength="100" placeholder="e.g. NVIDIA GeForce RTX 4060" />
+                            <span asp-validation-for="Gpu" class="text-danger"></span>
+                        </div>
+                        <div class="col-md-6">
+                            <label asp-for="RamSize" class="form-label">@ResAdmin.lblRamSize</label>
+                            <div class="input-group">
+                                <input asp-for="RamSize" type="number" min="1" max="512" class="form-control" />
+                                <span class="input-group-text">GB</span>
+                            </div>
+                            <span asp-validation-for="RamSize" class="text-danger"></span>
+                        </div>
+                        <div class="col-md-6">
+                            <label asp-for="HardDisk" class="form-label">@ResAdmin.lblHardDisk</label>
+                            <input asp-for="HardDisk" class="form-control" maxlength="100" placeholder="e.g. 1TB PCIe NVMe SSD" />
+                            <span asp-validation-for="HardDisk" class="text-danger"></span>
+                        </div>
+                        <div class="col-md-4">
+                            <label asp-for="ScreenSize" class="form-label">@ResAdmin.lblScreenSize</label>
+                            <input asp-for="ScreenSize" class="form-control" maxlength="50" placeholder="e.g. 15.6&quot;" />
+                            <span asp-validation-for="ScreenSize" class="text-danger"></span>
+                        </div>
+                        <div class="col-md-4">
+                            <label asp-for="ScreenReslution" class="form-label">@ResAdmin.lblScreenReslution</label>
+                            <input asp-for="ScreenReslution" class="form-control" maxlength="100" placeholder="e.g. 1920 × 1080" />
+                            <span asp-validation-for="ScreenReslution" class="text-danger"></span>
+                        </div>
+                        <div class="col-md-4">
+                            <label asp-for="Weight" class="form-label">@ResAdmin.lblWeight</label>
+                            <input asp-for="Weight" class="form-control" maxlength="50" placeholder="e.g. 1.8 kg" />
+                            <span asp-validation-for="Weight" class="text-danger"></span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <div class="col-lg-4">
+            <div class="sticky-aside">
+                <section class="admin-card" aria-labelledby="image-title">
+                    <div class="admin-card-header">
+                        <div>
+                            <h2 id="image-title">Main image</h2>
+                            <p>@(isNew ? "Shown on product cards and as the first gallery image." : "Upload a file to replace the main image.")</p>
+                        </div>
+                    </div>
+                    <div class="admin-card-body">
+                        <div class="image-preview mb-3" id="item-image-preview">
+                            @if (hasImage)
+                            {
+                                <img src="~/Uploads/Items/@Model.ImageName" alt="Current main image" />
+                            }
+                            else
+                            {
+                                <span class="image-preview-empty"><i class="bi bi-image" aria-hidden="true"></i>No image yet</span>
+                            }
+                        </div>
+                        <div class="upload-zone">
+                            <i class="bi bi-cloud-arrow-up" aria-hidden="true"></i>
+                            <strong>Choose an image</strong>
+                            <small>or drop it here · JPG, PNG or GIF</small>
+                            <input type="file" name="file" id="item-file" accept=".jpg,.jpeg,.png,.gif"
+                                   aria-label="Main image file" data-image-preview="#item-image-preview" data-file-name="#item-file-name" />
+                        </div>
+                        <span class="upload-file-name" id="item-file-name" aria-live="polite"></span>
+                        @if (!isNew)
+                        {
+                            <p class="form-text mt-3 mb-0"><i class="bi bi-info-circle" aria-hidden="true"></i> Known issue: each save adds the main image to the gallery again, and replacing it removes the old file while its gallery entry stays. Review the gallery after saving.</p>
+                        }
+                    </div>
+                    <div class="admin-card-footer form-actions">
+                        <button type="submit" class="btn btn-primary flex-grow-1"><i class="bi bi-check2" aria-hidden="true"></i> @(isNew ? "Create product" : "Save changes")</button>
+                        <a class="btn btn-secondary-soft" asp-action="List">Cancel</a>
+                    </div>
+                </section>
+            </div>
+        </div>
+    </div>
+</form>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

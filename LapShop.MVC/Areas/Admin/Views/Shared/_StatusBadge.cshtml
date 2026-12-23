@@ -1,0 +1,15 @@
+@model string
+@* Order and payment status strings come from SharedData.Status. *@
+@{
+    var css = Model switch
+    {
+        SharedData.Status.Pending => "status-pending",
+        SharedData.Status.Approve => "status-success",
+        SharedData.Status.Proccessing => "status-info",
+        SharedData.Status.Shipped => "status-primary",
+        SharedData.Status.Cancelled or SharedData.Status.Refund or SharedData.Status.Rejected => "status-danger",
+        _ => "status-neutral"
+    };
+    var label = Model == SharedData.Status.Proccessing ? "Processing" : (string.IsNullOrEmpty(Model) ? "Unknown" : Model);
+}
+<span class="status-badge @css">@label</span>

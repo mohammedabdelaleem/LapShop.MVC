@@ -1,46 +1,18 @@
-﻿@{
-    string style = "success";
-    string message = "";
+@* Turns TempData messages set by the admin controllers into toasts (shown by admin.js). *@
+@{
+    var success = TempData["success"]?.ToString();
+    var error = TempData["error"]?.ToString();
 
-    if (TempData["success"] != null)
-    {
-        message = TempData["success"].ToString();
-
-        if (message.Contains("Created"))
-        {
-            style = "success";
-        }
-        else if (message.Contains("Updated"))
-        {
-            style = "info";
-        }
-        else if (message.Contains("Deleted"))
-        {
-            style = "error";
-        }
-        else
-        {
-            style = "warning"; // like shipped 
-        }
-    }
+    // The controllers write messages such as "Item Has Created Successfuly"; created/updated/deleted are all successes.
+    string SuccessType(string message) =>
+        message.Contains("Created") || message.Contains("Updated") || message.Contains("Deleted") || message.Contains("Shipped") || message.Contains("Cancelled")
+            ? "success" : "info";
 }
-
-@if (!string.IsNullOrEmpty(message))
+@if (!string.IsNullOrEmpty(success))
 {
-    <script src="~/lib/jquery/dist/jquery.min.js"></script>
-    <script src="//cdnjs.cloudflare.com/ajax/libs/toastr.js/latest/js/toastr.min.js"></script>
-
-    <script type="text/javascript">
-        toastr["@(style)"]("@message");
-    </script>
+    <span hidden data-server-toast="@success" data-toast-type="@SuccessType(success)"></span>
 }
-
-@if (TempData["error"] != null)
+@if (!string.IsNullOrEmpty(error))
 {
-    <script src="~/lib/jquery/dist/jquery.min.js"></script>
-    <script src="//cdnjs.cloudflare.com/ajax/libs/toastr.js/latest/js/toastr.min.js"></script>
-
-    <script type="text/javascript">
-        toastr["error"]("@TempData["error"]");
-    </script>
+    <span hidden data-server-toast="@error" data-toast-type="error"></span>
 }

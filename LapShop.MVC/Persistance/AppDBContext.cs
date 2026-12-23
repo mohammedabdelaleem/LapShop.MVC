@@ -3,16 +3,8 @@ using System.Reflection;
 
 namespace LapShop.MVC.Persistance;
 
-public partial class AppDBContext : IdentityDbContext<ApplicationUser>
+public partial class AppDBContext(DbContextOptions<AppDBContext> options) : IdentityDbContext<ApplicationUser>(options)
 {
-	public AppDBContext()
-	{
-	}
-
-	public AppDBContext(DbContextOptions<AppDBContext> options)
-		: base(options)
-	{
-	}
 
 	#region Tables = DBSETs
 	public virtual DbSet<TbBusinessInfo> TbBusinessInfos { get; set; }

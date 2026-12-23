@@ -1,92 +1,92 @@
-﻿@model TbSettings
+@model TbSettings
+@{
+    ViewData["Title"] = "Site settings";
+    ViewData["Subtitle"] = "Store name, contact details, social links and banners.";
+    (string Label, string Icon, string Url)[] links = Model == null ? [] : new (string Label, string Icon, string Url)[]
+    {
+        ("Facebook", "bi-facebook", Model.FacebookLink),
+        ("Google", "bi-google", Model.GoogleLink),
+        ("Twitter / X", "bi-twitter-x", Model.TwitterLink),
+        ("YouTube", "bi-youtube", Model.YoutubeLink),
+        ("Instagram", "bi-instagram", Model.InstgramLink)
+    };
+}
 
-<div class="container-fluid page-body-wrapper">
-    <div class="main-panel">
-        <div class="content-wrapper">
+@if (Model != null)
+{
+    @section PageActions {
+        <a class="btn btn-primary" asp-controller="Settings" asp-action="Edit"><i class="bi bi-pencil" aria-hidden="true"></i> Edit settings</a>
+    }
+}
 
-            <!-- Header -->
-            <div class="page-header d-flex justify-content-between align-items-center">
-                <h3 class="page-title">Website Settings</h3>
-                <a asp-controller="Settings" asp-action="Edit" class="btn btn-primary">
-                    <i class="mdi mdi-pencil"></i> Edit
-                </a>
-            </div>
-
-            <!-- Card View -->
-            <div class="card mt-3">
-                <div class="card-body">
-                    <h4 class="card-title">General Information</h4>
-                    <div class="row mb-2">
-                        <div class="col-sm-4 font-weight-bold">Website Name:</div>
-                        <div class="col-sm-8">@Model.WebsiteName</div>
-                    </div>
-                    <div class="row mb-2">
-                        <div class="col-sm-4 font-weight-bold">Description:</div>
-                        <div class="col-sm-8">@Model.WebsiteDescription</div>
-                    </div>
-                    <div class="row mb-2">
-                        <div class="col-sm-4 font-weight-bold">Facebook:</div>
-                        <div class="col-sm-8"><a href="@Model.FacebookLink" target="_blank">@Model.FacebookLink</a></div>
-                    </div>
-                    <div class="row mb-2">
-                        <div class="col-sm-4 font-weight-bold">Google:</div>
-                        <div class="col-sm-8"><a href="@Model.GoogleLink" target="_blank">@Model.GoogleLink</a></div>
-                    </div>
-                    <div class="row mb-2">
-                        <div class="col-sm-4 font-weight-bold">Twitter:</div>
-                        <div class="col-sm-8"><a href="@Model.TwitterLink" target="_blank">@Model.TwitterLink</a></div>
-                    </div>
-                    <div class="row mb-2">
-                        <div class="col-sm-4 font-weight-bold">Youtube:</div>
-                        <div class="col-sm-8"><a href="@Model.YoutubeLink" target="_blank">@Model.YoutubeLink</a></div>
-                    </div>
-                    <div class="row mb-2">
-                        <div class="col-sm-4 font-weight-bold">Instagram:</div>
-                        <div class="col-sm-8"><a href="@Model.InstgramLink" target="_blank">@Model.InstgramLink</a></div>
-                    </div>
-                    <div class="row mb-2">
-                        <div class="col-sm-4 font-weight-bold">Contact Number:</div>
-                        <div class="col-sm-8">@Model.ContactNumber</div>
-                    </div>
+@if (Model == null)
+{
+    <section class="admin-card">
+        <div class="empty-state">
+            <i class="bi bi-sliders" aria-hidden="true"></i>
+            <h2>No settings saved yet</h2>
+            <p>The settings table is empty, so the store uses its built-in name and hides the banners. The current backend only updates an existing settings row, so the first row has to be added to the database before this page can save changes.</p>
+        </div>
+    </section>
+}
+else
+{
+    <div class="row g-4">
+        <div class="col-lg-7">
+            <section class="admin-card" aria-labelledby="general-title">
+                <div class="admin-card-header"><h2 id="general-title">General</h2></div>
+                <div class="admin-card-body">
+                    <dl class="detail-list">
+                        <dt>Store name</dt><dd>@Model.WebsiteName</dd>
+                        <dt>Description</dt><dd>@Model.WebsiteDescription</dd>
+                        <dt>Contact number</dt><dd>@Model.ContactNumber</dd>
+                    </dl>
                 </div>
-            </div>
-
-
-            <!-- Image Blocks Section -->
-            <div class="row mt-4">
-                <!-- Logo -->
-                <div class="col-md-4 mb-3">
-                    <div class="card text-center">
-                        <div class="card-header font-weight-bold">Logo</div>
-                        <div class="card-body">
-                            <img src="~/Uploads/Settings/@Model.Logo" alt="Website Logo" class="img-fluid rounded shadow-sm" />
-                        </div>
-                    </div>
+            </section>
+            <section class="admin-card" aria-labelledby="social-title">
+                <div class="admin-card-header"><h2 id="social-title">Social links</h2></div>
+                <div class="admin-card-body">
+                    <dl class="detail-list">
+                        @foreach (var link in links)
+                        {
+                            <dt><i class="bi @link.Icon" aria-hidden="true"></i> @link.Label</dt>
+                            <dd>
+                                @if (string.IsNullOrWhiteSpace(link.Url))
+                                {
+                                    <span class="text-body-secondary">Not set</span>
+                                }
+                                else
+                                {
+                                    <a href="@link.Url" target="_blank" rel="noopener" class="text-break">@link.Url</a>
+                                }
+                            </dd>
+                        }
+                    </dl>
                 </div>
-
-                <!-- Middle Banner -->
-                <div class="col-md-4 mb-3">
-                    <div class="card text-center">
-                        <div class="card-header font-weight-bold">Middle Banner</div>
-                        <div class="card-body">
-                            <img src="~/Uploads/Settings/@Model.MiddleBanner" alt="Middle Banner" class="img-fluid rounded shadow-sm" />
-                        </div>
-                    </div>
+            </section>
+        </div>
+        <div class="col-lg-5">
+            <section class="admin-card" aria-labelledby="images-title">
+                <div class="admin-card-header"><h2 id="images-title">Images</h2></div>
+                <div class="admin-card-body d-grid gap-3">
+                    @foreach (var (label, file, banner) in new[] { ("Logo", Model.Logo, false), ("Middle banner", Model.MiddleBanner, true), ("Last banner", Model.LastBanner, true) })
+                    {
+                        <figure class="mb-0">
+                            <figcaption class="form-label">@label</figcaption>
+                            <div class="image-preview @(banner ? "is-banner" : null)">
+                                @if (string.IsNullOrEmpty(file))
+                                {
+                                    <span class="image-preview-empty"><i class="bi bi-image" aria-hidden="true"></i>Not set</span>
+                                }
+                                else
+                                {
+                                    <img src="~/Uploads/Settings/@file" alt="@label" />
+                                }
+                            </div>
+                        </figure>
+                    }
                 </div>
-
-                <!-- Last Banner -->
-                <div class="col-md-4 mb-3">
-                    <div class="card text-center">
-                        <div class="card-header font-weight-bold">Last Banner</div>
-                        <div class="card-body">
-                            <img src="~/Uploads/Settings/@Model.LastBanner" alt="Last Banner" class="img-fluid rounded shadow-sm" />
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-
+            </section>
         </div>
     </div>
-</div>
-
+}

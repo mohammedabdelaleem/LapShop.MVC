@@ -1,84 +1,120 @@
-﻿@model TbSettings
-
+@model TbSettings
 @{
-    ViewData["Title"] = "Edit Settings";
+    ViewData["Title"] = "Edit site settings";
+    ViewData["Subtitle"] = "Changes appear across the store as soon as you save.";
+    ViewData["ParentTitle"] = "Site settings";
+    ViewData["ParentUrl"] = Url.Action("List", "Settings", new { area = "Admin" });
+    var images = new (string Label, string Name, string File, bool Banner)[]
+    {
+        ("Logo", "LogoFile", Model?.Logo, false),
+        ("Middle banner", "MiddleBannerFile", Model?.MiddleBanner, true),
+        ("Last banner", "LastBannerFile", Model?.LastBanner, true)
+    };
 }
 
-<div class="container mt-4">
-    <h2>Edit Website Settings</h2>
-    <hr />
+@if (Model == null)
+{
+    <div class="alert alert-warning">There is no settings row yet. Saving will fail until the first row exists in the database.</div>
+}
 
-    <form asp-action="Save" asp-controller="Settings" method="post" enctype="multipart/form-data">
-        <input asp-for="Id" hidden />
-        <div class="form-group">
-            <label asp-for="WebsiteName"></label>
-            <input asp-for="WebsiteName" class="form-control" required />
-            <span asp-validation-for="WebsiteName" class="text-danger"></span>
+<form asp-action="Save" asp-controller="Settings" method="post" enctype="multipart/form-data">
+    <input asp-for="Id" hidden />
+    <div asp-validation-summary="ModelOnly"></div>
+
+    <div class="row g-4">
+        <div class="col-lg-7">
+            <section class="admin-card" aria-labelledby="general-edit-title">
+                <div class="admin-card-header"><h2 id="general-edit-title">General</h2></div>
+                <div class="admin-card-body">
+                    <div class="mb-3">
+                        <label asp-for="WebsiteName" class="form-label">Store name</label>
+                        <input asp-for="WebsiteName" class="form-control" required />
+                        <span asp-validation-for="WebsiteName" class="text-danger"></span>
+                    </div>
+                    <div class="mb-3">
+                        <label asp-for="WebsiteDescription" class="form-label">Description</label>
+                        <textarea asp-for="WebsiteDescription" class="form-control" rows="3" required></textarea>
+                        <span asp-validation-for="WebsiteDescription" class="text-danger"></span>
+                    </div>
+                    <div>
+                        <label asp-for="ContactNumber" class="form-label">Contact number</label>
+                        <input asp-for="ContactNumber" class="form-control" required />
+                        <span asp-validation-for="ContactNumber" class="text-danger"></span>
+                    </div>
+                </div>
+            </section>
+
+            <section class="admin-card" aria-labelledby="social-edit-title">
+                <div class="admin-card-header"><h2 id="social-edit-title">Social links</h2></div>
+                <div class="admin-card-body">
+                    <div class="row g-3">
+                        <div class="col-md-6">
+                            <label asp-for="FacebookLink" class="form-label"><i class="bi bi-facebook" aria-hidden="true"></i> Facebook</label>
+                            <input asp-for="FacebookLink" class="form-control" required />
+                            <span asp-validation-for="FacebookLink" class="text-danger"></span>
+                        </div>
+                        <div class="col-md-6">
+                            <label asp-for="GoogleLink" class="form-label"><i class="bi bi-google" aria-hidden="true"></i> Google</label>
+                            <input asp-for="GoogleLink" class="form-control" required />
+                            <span asp-validation-for="GoogleLink" class="text-danger"></span>
+                        </div>
+                        <div class="col-md-6">
+                            <label asp-for="TwitterLink" class="form-label"><i class="bi bi-twitter-x" aria-hidden="true"></i> Twitter / X</label>
+                            <input asp-for="TwitterLink" class="form-control" required />
+                            <span asp-validation-for="TwitterLink" class="text-danger"></span>
+                        </div>
+                        <div class="col-md-6">
+                            <label asp-for="YoutubeLink" class="form-label"><i class="bi bi-youtube" aria-hidden="true"></i> YouTube</label>
+                            <input asp-for="YoutubeLink" class="form-control" required />
+                            <span asp-validation-for="YoutubeLink" class="text-danger"></span>
+                        </div>
+                        <div class="col-md-6">
+                            <label asp-for="InstgramLink" class="form-label"><i class="bi bi-instagram" aria-hidden="true"></i> Instagram</label>
+                            <input asp-for="InstgramLink" class="form-control" required />
+                            <span asp-validation-for="InstgramLink" class="text-danger"></span>
+                        </div>
+                    </div>
+                </div>
+            </section>
         </div>
 
-   
-        <div class="form-group">
-            <label asp-for="WebsiteDescription"></label>
-            <textarea asp-for="WebsiteDescription" class="form-control" required></textarea>
-            <span asp-validation-for="WebsiteDescription" class="text-danger"></span>
+        <div class="col-lg-5">
+            <section class="admin-card sticky-aside" aria-labelledby="images-edit-title">
+                <div class="admin-card-header">
+                    <div>
+                        <h2 id="images-edit-title">Images</h2>
+                        <p>Leave a file empty to keep the current image.</p>
+                    </div>
+                </div>
+                <div class="admin-card-body d-grid gap-4">
+                    @foreach (var image in images)
+                    {
+                        <div>
+                            <span class="form-label d-block">@image.Label</span>
+                            <div class="image-preview @(image.Banner ? "is-banner" : null) mb-2" id="preview-@image.Name">
+                                @if (string.IsNullOrEmpty(image.File))
+                                {
+                                    <span class="image-preview-empty"><i class="bi bi-image" aria-hidden="true"></i>Not set</span>
+                                }
+                                else
+                                {
+                                    <img src="~/Uploads/Settings/@image.File" alt="Current @image.Label.ToLowerInvariant()" />
+                                }
+                            </div>
+                            <input type="file" name="@image.Name" class="form-control" accept=".jpg,.jpeg,.png,.gif,.webp"
+                                   aria-label="@image.Label file" data-image-preview="#preview-@image.Name" />
+                        </div>
+                    }
+                </div>
+                <div class="admin-card-footer form-actions">
+                    <button type="submit" class="btn btn-primary flex-grow-1"><i class="bi bi-check2" aria-hidden="true"></i> Save changes</button>
+                    <a asp-action="List" asp-controller="Settings" class="btn btn-secondary-soft">Cancel</a>
+                </div>
+            </section>
         </div>
+    </div>
+</form>
 
-        <div class="form-group">
-            <label asp-for="FacebookLink"></label>
-            <input asp-for="FacebookLink" class="form-control" required />
-        </div>
-
-        <div class="form-group">
-            <label asp-for="GoogleLink"></label>
-            <input asp-for="GoogleLink" class="form-control" required />
-        </div>
-        
-        <div class="form-group">
-            <label asp-for="TwitterLink"></label>
-            <input asp-for="TwitterLink" class="form-control" required />
-        </div>
-
-        <div class="form-group">
-            <label asp-for="YoutubeLink"></label>
-            <input asp-for="YoutubeLink" class="form-control" required />
-        </div>
-
-        <div class="form-group">
-            <label asp-for="InstgramLink"></label>
-            <input asp-for="InstgramLink" class="form-control" required/>
-        </div>
-
-        <div class="form-group">
-            <label asp-for="ContactNumber"></label>
-            <input asp-for="ContactNumber" class="form-control" required />
-
-        </div>
-
-        <hr />
-        <h4>Images</h4>
-
-        <!-- Logo Upload -->
-        <div class="form-group">
-            <label>Logo</label><br />
-            <img src="@Model.Logo" alt="Logo" class="img-thumbnail mb-2" style="max-height:100px;" />
-            <input type="file" name="LogoFile" class="form-control-file" />
-        </div>
-
-        <!-- Middle Banner Upload -->
-        <div class="form-group">
-            <label>Middle Banner</label><br />
-            <img src="@Model.MiddleBanner" alt="Middle Banner" class="img-thumbnail mb-2" style="max-height:100px;" />
-            <input type="file" name="MiddleBannerFile" class="form-control-file" />
-        </div>
-
-        <!-- Last Banner Upload -->
-        <div class="form-group">
-            <label>Last Banner</label><br />
-            <img src="@Model.LastBanner" alt="Last Banner" class="img-thumbnail mb-2" style="max-height:100px;" />
-            <input type="file" name="LastBannerFile" class="form-control-file" />
-        </div>
-
-        <button type="submit" class="btn btn-success">Save Changes</button>
-        <a asp-action="Index" asp-controller="Setting" class="btn btn-secondary">Cancel</a>
-    </form>
-</div>
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}
